@@ -1,0 +1,1 @@
+Copy of web/ so GitHub Pages can also serve it with Source = Deploy from a branch, /docs. Regenerate with: npm run build:web && cp -r web/. docs/
