@@ -108,7 +108,7 @@ export class UI {
         <div><dt>Output</dt><dd data-live="out">–</dd></div>
         <div><dt>Stability</dt><dd><b data-live="stab">–</b><small class="dim" data-live="stabnote"></small></dd></div>
       </dl>
-      <p class="dim sm">Population, food, development and output come from a simple simulation with assumed starting values. They are model estimates, not historical figures. Stability responds to food shortage, crowding and economic conditions; taxes, rulers and war are not modelled yet.</p>
+      <p class="dim sm">${this.game.world.econ.projected ? "This campaign was upgraded from an older save: its population and economy are a model projection from 610, not a record of the campaign. " : ""}Population, food, development and output come from a simple simulation with assumed starting values. They are model estimates, not historical figures. Stability responds to food shortage, crowding and economic conditions; taxes, rulers and war are not modelled yet.</p>
       <h3>Trade connections</h3>${tradeHtml}
       <h3>Neighbours</h3><div class="chips">${neigh.map((x) => `<button class="chip" data-act="goto" data-id="${x.p.id}">${esc(short(x.p.name))}</button>`).join("") || '<span class="dim">None</span>'}</div>
       <h3>About this record</h3>
@@ -187,7 +187,7 @@ export class UI {
     b.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((x) => x.addEventListener("click", async () => { try { await this.store.remove(x.dataset.del!); } catch { /* ignore */ } this.openMenu(); }));
     $("exportBtn").addEventListener("click", () => this.exportSave());
     $("importBtn").addEventListener("click", () => $<HTMLInputElement>("importFile").click());
-    $<HTMLInputElement>("importFile").addEventListener("change", async (ev) => { const f = (ev.target as HTMLInputElement).files?.[0]; if (!f) return; try { this.game.load(await f.text()); this.afterWorldReplaced(); this.closeModal(); this.toast(`Imported · ${this.game.date().text}`); this.hooks.autosave(); } catch (e) { this.toast(`Could not import: ${(e as Error).message}`); } });
+    $<HTMLInputElement>("importFile").addEventListener("change", async (ev) => { const f = (ev.target as HTMLInputElement).files?.[0]; if (!f) return; try { this.game.load(await f.text()); this.afterWorldReplaced(); this.closeModal(); this.toast(this.game.takeNotice() || `Imported · ${this.game.date().text}`); this.hooks.autosave(); } catch (e) { this.toast(`Could not import: ${(e as Error).message}`); } });
     $("updBtn").addEventListener("click", async () => { $("updBtn").setAttribute("disabled", ""); this.toast(await this.hooks.checkUpdate()); $("updBtn").removeAttribute("disabled"); });
     $("newGame").addEventListener("click", () => { if (confirm("Start a new game at 1 January 610? Unsaved progress is lost.")) { this.game.reset(); this.afterWorldReplaced(); this.closeModal(); this.toast("New game started"); } });
   }
@@ -201,7 +201,7 @@ export class UI {
     catch { this.toast("Could not save in this browser mode"); return false; }
   }
   async load(slot: string) {
-    try { const s = await this.store.read(slot); if (!s) { this.toast("Nothing to load"); return false; } this.game.load(s); this.afterWorldReplaced(); this.toast(`Loaded · ${this.game.date().text}`); return true; }
+    try { const s = await this.store.read(slot); if (!s) { this.toast("Nothing to load"); return false; } this.game.load(s); this.afterWorldReplaced(); this.toast(this.game.takeNotice() || `Loaded · ${this.game.date().text}`); return true; }
     catch (e) { this.toast(`Could not load: ${(e as Error).message}`); return false; }
   }
   afterWorldReplaced() { this.setSpeed(0); this.hooks.onLoaded(); this.updateClock(); this.updateLegend(); if (this.selected) this.renderPanel(); }

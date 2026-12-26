@@ -1,0 +1,350 @@
+TAP version 13
+#   5000 provinces (economy) x 365 ticks: 16 ms
+# Subtest: same seed => identical state hash after 2000 ticks
+ok 1 - same seed => identical state hash after 2000 ticks
+  ---
+  duration_ms: 30.262726
+  type: 'test'
+  ...
+# Subtest: different seed => different state
+ok 2 - different seed => different state
+  ---
+  duration_ms: 9.923244
+  type: 'test'
+  ...
+# Subtest: save mid-run, load, continue => identical to uninterrupted run
+ok 3 - save mid-run, load, continue => identical to uninterrupted run
+  ---
+  duration_ms: 12.10613
+  type: 'test'
+  ...
+# Subtest: commands change ownership and emit events
+ok 4 - commands change ownership and emit events
+  ---
+  duration_ms: 0.36004
+  type: 'test'
+  ...
+# Subtest: calendar: tick 0 is 1 Jan 610; year boundaries
+ok 5 - calendar: tick 0 is 1 Jan 610; year boundaries
+  ---
+  duration_ms: 1.246364
+  type: 'test'
+  ...
+# Subtest: scales: 5000 provinces x 365 ticks runs (no hard limit)
+ok 6 - scales: 5000 provinces x 365 ticks runs (no hard limit)
+  ---
+  duration_ms: 31.52626
+  type: 'test'
+  ...
+# Subtest: map can grow past 150 provinces: old ids untouched, new ids default, sim and saves keep working
+ok 7 - map can grow past 150 provinces: old ids untouched, new ids default, sim and saves keep working
+  ---
+  duration_ms: 2.985567
+  type: 'test'
+  ...
+# Subtest: food balance: one month matches the formulas exactly (no granary, harvest 1)
+ok 8 - food balance: one month matches the formulas exactly (no granary, harvest 1)
+  ---
+  duration_ms: 2.120562
+  type: 'test'
+  ...
+# Subtest: food shortage: granary is drawn first, then ratio falls below 1 and population declines
+ok 9 - food shortage: granary is drawn first, then ratio falls below 1 and population declines
+  ---
+  duration_ms: 0.486444
+  type: 'test'
+  ...
+# Subtest: famine event fires once when food ratio crosses below the threshold
+ok 10 - famine event fires once when food ratio crosses below the threshold
+  ---
+  duration_ms: 0.217056
+  type: 'test'
+  ...
+# Subtest: growth: well-fed province grows, slows near capacity and never exceeds it materially; starved province shrinks
+ok 11 - growth: well-fed province grows, slows near capacity and never exceeds it materially; starved province shrinks
+  ---
+  duration_ms: 41.036293
+  type: 'test'
+  ...
+# Subtest: population is a pure function of data and seed: same seed identical hash, different seed differs (harvest RNG)
+ok 12 - population is a pure function of data and seed: same seed identical hash, different seed differs (harvest RNG)
+  ---
+  duration_ms: 25.719035
+  type: 'test'
+  ...
+# Subtest: distress migration moves people to a neighbour with room and conserves the total
+ok 13 - distress migration moves people to a neighbour with room and conserves the total
+  ---
+  duration_ms: 0.338639
+  type: 'test'
+  ...
+# Subtest: no migration when no neighbour has spare capacity
+ok 14 - no migration when no neighbour has spare capacity
+  ---
+  duration_ms: 0.988238
+  type: 'test'
+  ...
+# Subtest: economic output = food + materials (+ transit commerce) and falls with a bad harvest
+ok 15 - economic output = food + materials (+ transit commerce) and falls with a bad harvest
+  ---
+  duration_ms: 0.254646
+  type: 'test'
+  ...
+# Subtest: trade connects to the economy: flow through a province adds commerce output, and surplus/deficit is exposed for trade
+ok 16 - trade connects to the economy: flow through a province adds commerce output, and surplus/deficit is exposed for trade
+  ---
+  duration_ms: 1.190966
+  type: 'test'
+  ...
+# Subtest: stability target: monotonic in food and crowding, bounded, and ignores causes that are not modelled
+ok 17 - stability target: monotonic in food and crowding, bounded, and ignores causes that are not modelled
+  ---
+  duration_ms: 0.140942
+  type: 'test'
+  ...
+# Subtest: stability falls under famine, recovers when food returns, moves at most 3 points a month, and is NOT a random walk
+ok 18 - stability falls under famine, recovers when food returns, moves at most 3 points a month, and is NOT a random walk
+  ---
+  duration_ms: 0.743926
+  type: 'test'
+  ...
+# Subtest: stability feeds trade security: a famine province lowers the security of its trade edges
+ok 19 - stability feeds trade security: a famine province lowers the security of its trade edges
+  ---
+  duration_ms: 1.404924
+  type: 'test'
+  ...
+# Subtest: 900-year synthetic run stays finite and bounded; state size and save size do not grow
+ok 20 - 900-year synthetic run stays finite and bounded; state size and save size do not grow
+  ---
+  duration_ms: 635.588627
+  type: 'test'
+  ...
+# Subtest: save/load mid-run: identical hash, and continuing is identical to never having saved (economy included)
+ok 21 - save/load mid-run: identical hash, and continuing is identical to never having saved (economy included)
+  ---
+  duration_ms: 2.638629
+  type: 'test'
+  ...
+# Subtest: schema v2 -> v3 migration: v2 save loads, keeps tick/owners/trade, economy starts uninitialised, and the game then initialises it
+ok 22 - schema v2 -> v3 migration: v2 save loads, keeps tick/owners/trade, economy starts uninitialised, and the game then initialises it
+  ---
+  duration_ms: 171.488894
+  type: 'test'
+  ...
+# Subtest: real data: 150 provinces populated from model assumptions, total in the sanity band, 100 simulated years stay sane, Game save/load exact
+ok 23 - real data: 150 provinces populated from model assumptions, total in the sanity band, 100 simulated years stay sane, Game save/load exact
+  ---
+  duration_ms: 3664.455992
+  type: 'test'
+  ...
+# Subtest: ingest clips to bbox, keeps holes, filters places, handles case-insensitive keys
+ok 24 - ingest clips to bbox, keeps holes, filters places, handles case-insensitive keys
+  ---
+  duration_ms: 39.434192
+  type: 'test'
+  ...
+# Subtest: Europe supplements: duplicates of global lakes/rivers are dropped, distinct ones kept
+ok 25 - Europe supplements: duplicates of global lakes/rivers are dropped, distinct ones kept
+  ---
+  duration_ms: 25.952585
+  type: 'test'
+  ...
+# Subtest: decodeRle round-trips runs, including runs longer than 65535 split in two
+ok 26 - decodeRle round-trips runs, including runs longer than 65535 split in two
+  ---
+  duration_ms: 1.641149
+  type: 'test'
+  ...
+# Subtest: built map data is internally consistent (provinces, raster, borders, ownership, trade)
+ok 27 - built map data is internally consistent (provinces, raster, borders, ownership, trade)
+  ---
+  duration_ms: 114.220591
+  type: 'test'
+  ...
+# Subtest: projection round-trips and the game builds, runs a year and keeps trade flowing
+ok 28 - projection round-trips and the game builds, runs a year and keeps trade flowing
+  ---
+  duration_ms: 106.350898
+  type: 'test'
+  ...
+# Subtest: save/load through the game wrapper restores state exactly; a map that grew still accepts old saves
+ok 29 - save/load through the game wrapper restores state exactly; a map that grew still accepts old saves
+  ---
+  duration_ms: 62.734586
+  type: 'test'
+  ...
+# Subtest: fixtures are genuine schema-v2 files
+ok 30 - fixtures are genuine schema-v2 files
+  ---
+  duration_ms: 1.434061
+  type: 'test'
+  ...
+# Subtest: upgrade v2_tick0.json: keeps date, owners, closures and infrastructure; economy is a flagged projection, not 610 values under a later date
+ok 31 - upgrade v2_tick0.json: keeps date, owners, closures and infrastructure; economy is a flagged projection, not 610 values under a later date
+  ---
+  duration_ms: 1819.010639
+  type: 'test'
+  ...
+# Subtest: upgrade v2_tick400.json: keeps date, owners, closures and infrastructure; economy is a flagged projection, not 610 values under a later date
+ok 32 - upgrade v2_tick400.json: keeps date, owners, closures and infrastructure; economy is a flagged projection, not 610 values under a later date
+  ---
+  duration_ms: 1950.909778
+  type: 'test'
+  ...
+# Subtest: upgrade v2_tick_year810_closed_edge.json: keeps date, owners, closures and infrastructure; economy is a flagged projection, not 610 values under a later date
+ok 33 - upgrade v2_tick_year810_closed_edge.json: keeps date, owners, closures and infrastructure; economy is a flagged projection, not 610 values under a later date
+  ---
+  duration_ms: 8883.232813
+  type: 'test'
+  ...
+# Subtest: migration conserves people and never overfills a receiver (500 random worlds)
+ok 34 - migration conserves people and never overfills a receiver (500 random worlds)
+  ---
+  duration_ms: 26.060137
+  type: 'test'
+  ...
+# Subtest: several starving provinces around one receiver cannot overfill it (regression)
+ok 35 - several starving provinces around one receiver cannot overfill it (regression)
+  ---
+  duration_ms: 0.285724
+  type: 'test'
+  ...
+# Subtest: growth: one month changes total population by exactly sum(pop*g*dt) when migration is off
+ok 36 - growth: one month changes total population by exactly sum(pop*g*dt) when migration is off
+  ---
+  duration_ms: 0.394392
+  type: 'test'
+  ...
+# Subtest: damaged or hand-edited saves are rejected, never loaded
+ok 37 - damaged or hand-edited saves are rejected, never loaded
+  ---
+  duration_ms: 0.994533
+  type: 'test'
+  ...
+# Subtest: fuzz: 40 random worlds with extreme capacities, fills and adjacency stay finite and in range every month for 300 years
+ok 38 - fuzz: 40 random worlds with extreme capacities, fills and adjacency stay finite and in range every month for 300 years
+  ---
+  duration_ms: 1510.36985
+  type: 'test'
+  ...
+# Subtest: real map, 6 seeds x 900 years economy-only: every value finite and in range at every month; full game one seed at every year
+ok 39 - real map, 6 seeds x 900 years economy-only: every value finite and in range at every month; full game one seed at every year
+  ---
+  duration_ms: 37454.222757
+  type: 'test'
+  ...
+# Subtest: econ data is internally reproducible: econ.json == provinces_610.json, and every pop0 follows the documented formula
+ok 40 - econ data is internally reproducible: econ.json == provinces_610.json, and every pop0 follows the documented formula
+  ---
+  duration_ms: 2.292641
+  type: 'test'
+  ...
+# Subtest: baseline: light flow takes the cheaper route only (heavier flow congests it, see below)
+ok 41 - baseline: light flow takes the cheaper route only (heavier flow congests it, see below)
+  ---
+  duration_ms: 1.69564
+  type: 'test'
+  ...
+# Subtest: instability on the main route moves trade to the alternative, and a route-shift event is emitted
+ok 42 - instability on the main route moves trade to the alternative, and a route-shift event is emitted
+  ---
+  duration_ms: 0.351187
+  type: 'test'
+  ...
+# Subtest: war closure via command reroutes; infrastructure builds up on the route actually used
+ok 43 - war closure via command reroutes; infrastructure builds up on the route actually used
+  ---
+  duration_ms: 3.595447
+  type: 'test'
+  ...
+# Subtest: congestion: a large volume splits across both routes
+ok 44 - congestion: a large volume splits across both routes
+  ---
+  duration_ms: 0.226544
+  type: 'test'
+  ...
+# Subtest: maritime seasons: a monsoon-window sea route is used in season and avoided out of season
+ok 45 - maritime seasons: a monsoon-window sea route is used in season and avoided out of season
+  ---
+  duration_ms: 0.20345
+  type: 'test'
+  ...
+# Subtest: trade state is deterministic and survives save/load
+ok 46 - trade state is deterministic and survives save/load
+  ---
+  duration_ms: 9.503778
+  type: 'test'
+  ...
+# Subtest: old v1 saves load (trade state added by migration)
+ok 47 - old v1 saves load (trade state added by migration)
+  ---
+  duration_ms: 0.372208
+  type: 'test'
+  ...
+# Subtest: real network: China to Constantinople has a route, and closing the Hexi corridor forces a different, non-Hexi route
+ok 48 - real network: China to Constantinople has a route, and closing the Hexi corridor forces a different, non-Hexi route
+  ---
+  duration_ms: 0.618351
+  type: 'test'
+  ...
+# Subtest: real network: instability in the oasis states shifts the Tarim crossing between northern and southern branches
+ok 49 - real network: instability in the oasis states shifts the Tarim crossing between northern and southern branches
+  ---
+  duration_ms: 0.356068
+  type: 'test'
+  ...
+# Subtest: real network: Indian Ocean crossing prefers the coastal route out of the monsoon window
+ok 50 - real network: Indian Ocean crossing prefers the coastal route out of the monsoon window
+  ---
+  duration_ms: 0.406441
+  type: 'test'
+  ...
+# Subtest: real network simulation runs a year with several flows and records route shifts when a war closes a route
+ok 51 - real network simulation runs a year with several flows and records route shifts when a war closes a route
+  ---
+  duration_ms: 34.946882
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57553.488039
+# -------------------------------------------------------------------------------------------
+# file                  | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------------------------------
+# src                   |        |          |         | 
+#  app                  |        |          |         | 
+#   game.ts             |  94.68 |    86.84 |   91.67 | 1 56-59
+#  core                 |        |          |         | 
+#   calendar.ts         |  94.74 |   100.00 |  100.00 | 1
+#   hash.ts             |  90.91 |   100.00 |  100.00 | 1
+#   rng.ts              |  60.00 |   100.00 |   50.00 | 1 8-10
+#  mapdata              |        |          |         | 
+#   types.ts            |  95.56 |    93.75 |  100.00 | 1-3 84
+#  persist              |        |          |         | 
+#   save.ts             | 100.00 |    94.74 |  100.00 | 
+#  sim                  |        |          |         | 
+#   economy.ts          | 100.00 |    87.25 |  100.00 | 
+#   index.ts            | 100.00 |   100.00 |  100.00 | 
+#   sim.ts              | 100.00 |    91.67 |  100.00 | 
+#   state.ts            |  97.56 |   100.00 |  100.00 | 31
+#   systems.ts          |  40.00 |   100.00 |  100.00 | 1 3-4
+#   trade.ts            | 100.00 |    91.89 |  100.00 | 
+#   types.ts            |  12.73 |   100.00 |  100.00 | 1 4-17 19-32 34-41 43-45 47-50 52-55
+# tests                 |        |          |         | 
+#  determinism.test.ts  | 100.00 |   100.00 |  100.00 | 
+#  economy.test.ts      | 100.00 |   100.00 |  100.00 | 
+#  helpers.ts           | 100.00 |   100.00 |  100.00 | 
+#  ingest.test.ts       | 100.00 |   100.00 |  100.00 | 
+#  mapdata.test.ts      | 100.00 |   100.00 |  100.00 | 
+#  review.test.ts       |  99.19 |    98.59 |  100.00 | 1
+#  trade.test.ts        | 100.00 |   100.00 |  100.00 | 
+# -------------------------------------------------------------------------------------------
+# all files             |  95.19 |    94.48 |   98.71 | 
+# -------------------------------------------------------------------------------------------

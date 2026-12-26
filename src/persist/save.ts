@@ -31,7 +31,18 @@ const MIGRATIONS: Record<number, (s: Record<string, unknown>) => Record<string, 
  *  which also replaces v2 stability (a random walk with no meaning) by the causal model's balance point. */
 function econV3(n: number): Record<string, unknown> {
   const z = () => new Array(n).fill(0), one = () => new Array(n).fill(1);
-  return { ready: 0, pop: z(), dev: z(), stock: z(), harvest: one(), foodRatio: one(), output: z(), surplus: z(), stabTarget: new Array(n).fill(50) };
+  return { ready: 0, projected: 0, pop: z(), dev: z(), stock: z(), harvest: one(), foodRatio: one(), output: z(), surplus: z(), stabTarget: new Array(n).fill(50) };
+}
+
+/** Reject saves whose economy or stability contain NaN/Infinity or out-of-range values (hand-edited or damaged files). */
+function validateEcon(w: WorldState): void {
+  const e = w.econ, bad = (what: string): never => { throw new Error(`Save is corrupt: ${what}`); };
+  for (let i = 0; i < w.provinceCount; i++) {
+    const st = w.provinceStability[i]!; if (!Number.isFinite(st) || st < 0 || st > 100) bad("stability out of range");
+    for (const k of ["pop", "stock", "output", "foodRatio", "harvest"] as const) { const v = e[k][i]!; if (!Number.isFinite(v) || v < 0) bad(`${k} invalid`); }
+    for (const k of ["dev", "stabTarget"] as const) { const v = e[k][i]!; if (!Number.isFinite(v) || v < 0 || v > 100) bad(`${k} out of range`); }
+    if (!Number.isFinite(e.surplus[i]!)) bad("surplus invalid");
+  }
 }
 
 export function deserialize(json: string): WorldState {
@@ -51,5 +62,6 @@ export function deserialize(json: string): WorldState {
   for (const [k, Ctor] of Object.entries(ECON_TYPED)) ec[k] = Ctor.from(ec[k] as number[]);
   const n = Number(s.provinceCount);
   for (const k of Object.keys(ECON_TYPED)) if ((ec[k] as ArrayLike<number>).length !== n) throw new Error("Save is corrupt: economy size mismatch");
+  validateEcon(s as unknown as WorldState);
   return s as unknown as WorldState;
 }

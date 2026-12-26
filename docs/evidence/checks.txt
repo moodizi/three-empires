@@ -1,0 +1,9 @@
+TSC_OK
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 57553.488039
+# tests                 |        |          |         | 

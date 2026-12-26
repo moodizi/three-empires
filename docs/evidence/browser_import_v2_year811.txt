@@ -1,0 +1,4 @@
+fresh game total pop (M): 124
+after importing a genuine v2 save from 5 Feb 811 AD: {"date":"5 February 811 AD","schema":3,"projected":1,"closedEdges":1,"popM":140.8,"devMean":58.6}
+toast: Save upgraded: population and economy for 811 AD are a model projection from 610 (older saves had none).
+errors: []

@@ -1,6 +1,6 @@
 /** Thin wrapper that wires the portable simulation to loaded map data. No rendering or DOM here. */
 import { dateFromTick } from "../core/calendar";
-import { applyCommand, buildEconData, buildTradeGraph, createEconomySystem, createTradeSystem, createWorld, growWorld, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
+import { applyCommand, buildEconData, buildTradeGraph, createEconomySystem, createTradeSystem, createWorld, growWorld, run, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
 import { SYSTEMS } from "../sim/systems";
 import { deserialize, serialize } from "../persist/save";
 import type { MapData } from "../mapdata/types";
@@ -71,6 +71,24 @@ export class Game {
     if (w.provinceCount > this.provinceCount) throw new Error("This save has more provinces than the loaded map.");
     if (w.trade.edgeCount !== this.graph.edgeCount) throw new Error("This save was made with a different trade network.");
     if (w.provinceCount < this.provinceCount) growWorld(w, this.provinceCount);
-    this.world = w; if (!w.econ.ready) this.settleNew(); else this.settleTrade();
+    this.world = w;
+    if (!w.econ.ready) this.projectLegacy(); else this.settleTrade();
+  }
+  /** Set when load() upgraded a pre-M2 save; read once by the UI via takeNotice(). */
+  private notice = "";
+  takeNotice(): string { const n = this.notice; this.notice = ""; return n; }
+  /**
+   * A schema-v2 save has no population or economy. Seeding it with the 610 values would show 610 numbers under a later date, so instead the economy is
+   * PROJECTED: a scratch world from the same seed is advanced economy-only from 1 Jan 610 to the save's tick (trade flows frozen at their initial values),
+   * and its economy/stability replace the placeholders. Ownership, trade state (closures, infrastructure, flows) and the date are the save's own.
+   * The result is a model projection, flagged with econ.projected = 1; it is NOT a record of what happened in that campaign (v2 recorded none of it).
+   */
+  private projectLegacy() {
+    const w = this.world, tick = w.tick;
+    const fresh = this.newWorld(w.seed); this.world = fresh; this.settleNew();
+    run(fresh, tick, [this.econSys]);
+    w.econ = fresh.econ; w.econ.projected = 1; w.provinceStability = fresh.provinceStability; w.rngState = fresh.rngState;
+    this.world = w; this.settleTrade();
+    this.notice = tick > 0 ? `Save upgraded: population and economy for ${this.date().year} AD are a model projection from 610 (older saves had none).` : "";
   }
 }

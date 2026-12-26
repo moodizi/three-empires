@@ -20,6 +20,7 @@ export interface WorldState {
  *  Static inputs (capacities, starting values) are DATA (EconData in economy.ts), not state. */
 export interface EconState {
   ready: number;           // 1 once initEconomy() has run for this world (a migrated v2 save starts at 0)
+  projected: number;       // 1 if this world's economy was PROJECTED from the 610 model when a pre-M2 (schema v2) save was upgraded; 0 if it was simulated natively
   pop: Float64Array;       // people
   dev: Float32Array;       // development index 0..100 (land improvement, irrigation, storage, tools): scales production
   stock: Float32Array;     // food granary, in rations (1 ration = one person's food for one year)

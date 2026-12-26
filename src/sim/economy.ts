@@ -68,6 +68,9 @@ export function buildEconData(inp: EconInput): EconData {
     capMarine: new Float64Array(n), capMaterials: new Float64Array(n), cluster: new Int16Array(n), clusterCount: 1, adjOffset: new Int32Array(n + 1), adj: new Int32Array(0) };
   for (const p of inp.provinces) {
     const i = p.id - 1; if (i < 0 || i >= n) throw new Error(`econ record for unknown province ${p.id}`);
+    for (const v of [p.pop0, p.dev0, p.capFarm, p.capPastoral, p.capMarine, p.capMaterials]) if (!Number.isFinite(v) || v < 0) throw new Error(`econ record ${p.id} has a non-finite or negative value`);
+    if (p.dev0 > 100) throw new Error(`econ record ${p.id}: development above 100`);
+    if (p.pop0 > 0 && p.capFarm + p.capPastoral + p.capMarine <= 0) throw new Error(`econ record ${p.id}: population without any food capacity`);
     d.pop0[i] = p.pop0; d.dev0[i] = p.dev0; d.capFarm[i] = p.capFarm; d.capPastoral[i] = p.capPastoral; d.capMarine[i] = p.capMarine; d.capMaterials[i] = p.capMaterials;
     d.cluster[i] = p.cluster ?? 0; if ((p.cluster ?? 0) + 1 > d.clusterCount) d.clusterCount = (p.cluster ?? 0) + 1;
   }
@@ -114,6 +117,29 @@ export function initEconomy(state: WorldState, d: EconData, transit?: Float64Arr
     e.stabTarget[i] = tgt; state.provinceStability[i] = tgt;
   }
   e.ready = 1;
+}
+
+
+/**
+ * Distress migration: a province with food ratio < 1 sends pop*MIG_MAX*(1-ratio)*dt people to adjacent provinces with ratio >= 1 and room,
+ * split in proportion to room. Room is tracked live (pop + inflow already assigned this month), so several senders cannot overfill one receiver
+ * beyond MIG_SPARE*capacity. Senders are processed in index order (deterministic). Applies the result to `pop` in place; `delta` is scratch.
+ * Total population is conserved (sum of deltas is 0 up to floating-point rounding) and no province drops below POP_FLOOR through migration.
+ */
+export function migrateDistress(d: EconData, pop: Float64Array, ratio: ArrayLike<number>, k0: ArrayLike<number>, dt: number, delta: Float64Array): void {
+  const n = d.provinceCount; delta.fill(0);
+  const room = (q: number) => (ratio[q]! >= 1 ? Math.max(0, ECON.MIG_SPARE * k0[q]! - pop[q]! - delta[q]!) : 0);
+  for (let i = 0; i < n; i++) {
+    const p = pop[i]!, r = ratio[i]!; if (r >= 1 || p <= ECON.POP_FLOOR) continue;
+    let roomTotal = 0;
+    for (let j = d.adjOffset[i]!; j < d.adjOffset[i + 1]!; j++) roomTotal += room(d.adj[j]!);
+    if (roomTotal <= 0) continue;
+    const moved = Math.min(p * ECON.MIG_MAX * (1 - r) * dt, ECON.MIG_FRACTION * roomTotal, p - ECON.POP_FLOOR);
+    if (!(moved > 0)) continue;
+    delta[i] = delta[i]! - moved;
+    for (let j = d.adjOffset[i]!; j < d.adjOffset[i + 1]!; j++) { const q = d.adj[j]!, sp = room(q); if (sp > 0) delta[q] = delta[q]! + moved * sp / roomTotal; }
+  }
+  for (let i = 0; i < n; i++) if (delta[i]) pop[i] = pop[i]! + delta[i]!;
 }
 
 /** Sum of trade flow touching each province (half of each edge's flow to each endpoint's province). */
@@ -167,18 +193,8 @@ export function createEconomySystem(d: EconData, graph?: TradeGraph): EconomySys
       e.pop[i] = Math.max(ECON.POP_FLOOR, pop * (1 + g * dt));
       e.surplus[i] = prod - pop;
     }
-    // stage 4: distress migration (conserves people; flows computed from the post-growth snapshot, applied together)
-    for (let i = 0; i < n; i++) {
-      const pop = e.pop[i]!, ratio = e.foodRatio[i]!; if (ratio >= 1 || pop <= ECON.POP_FLOOR) continue;
-      let spareTotal = 0;
-      for (let j = d.adjOffset[i]!; j < d.adjOffset[i + 1]!; j++) { const q = d.adj[j]!; if (e.foodRatio[q]! >= 1) spareTotal += Math.max(0, ECON.MIG_SPARE * k0s[q]! - e.pop[q]!); }
-      if (spareTotal <= 0) continue;
-      const want = pop * ECON.MIG_MAX * (1 - ratio) * dt, moved = Math.min(want, ECON.MIG_FRACTION * spareTotal, pop - ECON.POP_FLOOR);
-      if (moved <= 0) continue;
-      delta[i] = delta[i]! - moved;
-      for (let j = d.adjOffset[i]!; j < d.adjOffset[i + 1]!; j++) { const q = d.adj[j]!; if (e.foodRatio[q]! >= 1) { const sp = Math.max(0, ECON.MIG_SPARE * k0s[q]! - e.pop[q]!); delta[q] = delta[q]! + moved * sp / spareTotal; } }
-    }
-    for (let i = 0; i < n; i++) if (delta[i]) e.pop[i] = e.pop[i]! + delta[i]!;
+    // stage 4: distress migration (conserves people)
+    migrateDistress(d, e.pop, e.foodRatio, k0s, dt, delta);
     // stages 5-6: output, causal stability
     for (let i = 0; i < n; i++) {
       const k0 = k0s[i]!, pop = e.pop[i]!; if (k0 <= 0 || pop <= 0) continue;

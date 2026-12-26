@@ -6,7 +6,7 @@ export function emptyTrade(edgeCount: number): TradeState {
 }
 
 export function emptyEcon(n: number): EconState {
-  return { ready: 0, pop: new Float64Array(n), dev: new Float32Array(n), stock: new Float32Array(n), harvest: new Float32Array(n).fill(1),
+  return { ready: 0, projected: 0, pop: new Float64Array(n), dev: new Float32Array(n), stock: new Float32Array(n), harvest: new Float32Array(n).fill(1),
     foodRatio: new Float32Array(n).fill(1), output: new Float32Array(n), surplus: new Float32Array(n), stabTarget: new Float32Array(n).fill(50) };
 }
 
@@ -35,7 +35,7 @@ export function growWorld(state: WorldState, newCount: number): void {
   const stab = new Float32Array(newCount).fill(50); stab.set(state.provinceStability);
   const e = emptyEcon(newCount), o = state.econ;
   for (const k of ["pop", "dev", "stock", "harvest", "foodRatio", "output", "surplus", "stabTarget"] as const) (e[k] as Float64Array).set(o[k] as Float64Array);
-  e.ready = o.ready; state.econ = e;
+  e.ready = o.ready; e.projected = o.projected; state.econ = e;
   state.provinceOwner = owner; state.provinceStability = stab; state.provinceCount = newCount;
   void old;
 }
