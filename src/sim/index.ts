@@ -1,4 +1,5 @@
 export * from "./types";
-export { createWorld, growWorld, emptyTrade } from "./state";
+export { createWorld, growWorld, emptyTrade, emptyEcon } from "./state";
+export * from "./economy";
 export * from "./trade";
 export { step, run, applyCommand } from "./sim";

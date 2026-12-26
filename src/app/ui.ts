@@ -16,6 +16,9 @@ const CONF_HELP: Record<Confidence, string> = {
 const badge = (c: Confidence) => `<span class="badge c-${c}" title="${esc(CONF_HELP[c])}">${CONF_TEXT[c]}</span>`;
 const KIND_LABEL: Record<string, string> = { empire: "Empire", kingdom: "Kingdom", stateless: "Stateless lands", khaganate: "Khaganate", caliphate: "Caliphate", confederation: "Confederation", city: "City-state" };
 
+/** Rounded to about 3 significant figures: avoids implying precision the model does not have. */
+function fmtPop(x: number): string { if (x >= 1e6) return `${(x / 1e6).toPrecision(3)} M`; if (x >= 1e3) return `${Math.round(x / 1e3 * (x >= 1e5 ? 1 : 10)) / (x >= 1e5 ? 1 : 10)} k`; return String(Math.round(x)); }
+
 export class UI {
   selected = 0; focus = 0; overlays: Overlays = { political: true, terrain: false, trade: false };
   private liveTimer = 0; private panelOpen = false; private collapsed = false;
@@ -98,9 +101,14 @@ export class UI {
         <div><dt>Terrain</dt><dd>${esc(TERRAIN_LABEL[p.terrain] ?? p.terrain)}</dd></div>
         <div><dt>Area</dt><dd>≈ ${Math.round(p.area_km2 / 1000).toLocaleString("en")}k km²</dd></div>
         <div><dt>Coast</dt><dd>${p.coastal ? "Yes" : "Inland"}</dd></div>
-        <div><dt>Population</dt><dd class="dim" title="Population is not simulated yet (milestone 2).">Not modelled yet</dd></div>
-        <div><dt>Stability</dt><dd><b data-live="stab">–</b><small class="dim"> placeholder</small></dd></div>
+        <div><dt>Population</dt><dd><b data-live="pop">–</b><small class="dim"> modelled</small></dd></div>
+        <div><dt>Density</dt><dd data-live="dens">–</dd></div>
+        <div><dt>Development</dt><dd data-live="dev">–</dd></div>
+        <div><dt>Food supply</dt><dd data-live="food">–</dd></div>
+        <div><dt>Output</dt><dd data-live="out">–</dd></div>
+        <div><dt>Stability</dt><dd><b data-live="stab">–</b><small class="dim" data-live="stabnote"></small></dd></div>
       </dl>
+      <p class="dim sm">Population, food, development and output come from a simple simulation with assumed starting values. They are model estimates, not historical figures. Stability responds to food shortage, crowding and economic conditions; taxes, rulers and war are not modelled yet.</p>
       <h3>Trade connections</h3>${tradeHtml}
       <h3>Neighbours</h3><div class="chips">${neigh.map((x) => `<button class="chip" data-act="goto" data-id="${x.p.id}">${esc(short(x.p.name))}</button>`).join("") || '<span class="dim">None</span>'}</div>
       <h3>About this record</h3>
@@ -115,7 +123,14 @@ export class UI {
       const w = this.game.world, t = w.trade; const p = this.selected;
       for (const el of $("panelBody").querySelectorAll<HTMLElement>("[data-live]")) {
         const k = el.dataset.live, e = Number(el.dataset.e);
-        if (k === "stab") el.textContent = String(w.provinceStability[p - 1] ?? "–");
+        const i = p - 1, ec = w.econ;
+        if (k === "stab") el.textContent = (w.provinceStability[i] ?? 0).toFixed(0);
+        else if (k === "stabnote") el.textContent = ` → tends to ${(ec.stabTarget[i] ?? 0).toFixed(0)}`;
+        else if (k === "pop") el.textContent = `≈ ${fmtPop(ec.pop[i] ?? 0)}`;
+        else if (k === "dens") el.textContent = `≈ ${((ec.pop[i] ?? 0) / Math.max(1, this.game.data.provinceById.get(p)?.area_km2 ?? 1)).toFixed(1)} per km²`;
+        else if (k === "dev") el.textContent = `${(ec.dev[i] ?? 0).toFixed(0)} / 100`;
+        else if (k === "food") { const r = ec.foodRatio[i] ?? 1; el.textContent = r >= 1.05 ? `Surplus (${Math.round(r * 100)}% of need)` : r >= 0.95 ? "Adequate" : r >= 0.7 ? `Shortage (${Math.round(r * 100)}% of need)` : `Famine (${Math.round(r * 100)}% of need)`; }
+        else if (k === "out") el.textContent = `${fmtPop((ec.output[i] ?? 0) * 1)} value/yr · ${((ec.output[i] ?? 0) / Math.max(1, ec.pop[i] ?? 1)).toFixed(2)} per person`;
         else if (k === "sec") el.textContent = `${t.security[e]}%`;
         else if (k === "flow") el.textContent = t.flow[e]! > 0.01 ? t.flow[e]!.toFixed(1) : "none";
         else if (k === "status") { el.textContent = t.closed[e] ? "Closed" : t.flow[e]! > 0.01 ? "Carrying trade" : "Idle"; el.className = t.closed[e] ? "st closed" : t.flow[e]! > 0.01 ? "st active" : "st idle"; }
@@ -165,7 +180,7 @@ export class UI {
       <h3>Backup</h3><div class="row2"><button class="btn" id="exportBtn">Export save</button><button class="btn" id="importBtn">Import save</button></div><input type="file" id="importFile" accept=".json,application/json" hidden>
       <p class="dim sm">Exports the current game as a file you can keep or move to another device. Browsers can clear site storage, so export anything you care about.</p>
       <h3>About this build</h3><p class="dim sm">Build ${esc(this.hooks.build())}. ${esc(this.hooks.offline())}</p><button class="btn wide" id="updBtn">Check for updates</button>
-      <p class="dim sm">Map: Natural Earth 1:10m coastlines, lakes and rivers (modern geography, reference only). Provinces, polities and trade nodes are this project's own estimates; none are marked as documented yet. Population, economy and armies are not simulated yet.</p>`);
+      <p class="dim sm">Map: Natural Earth 1:10m coastlines, lakes and rivers (modern geography, reference only). Provinces, polities and trade nodes are this project's own estimates; none are marked as documented yet. Population, food and a simple provincial economy are simulated from assumed starting values (not historical data); armies and diplomacy are not simulated yet.</p>`);
     const b = $("modalBody");
     b.querySelectorAll<HTMLButtonElement>("[data-save]").forEach((x) => x.addEventListener("click", async () => { await this.save(x.dataset.save!); this.openMenu(); }));
     b.querySelectorAll<HTMLButtonElement>("[data-load]").forEach((x) => x.addEventListener("click", async () => { if (await this.load(x.dataset.load!)) this.closeModal(); }));

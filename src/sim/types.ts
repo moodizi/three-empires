@@ -1,5 +1,5 @@
 /** WorldState: the single source of truth. Plain data only (numbers, strings, typed arrays) so it is portable to any engine. */
-export const STATE_SCHEMA_VERSION = 2;
+export const STATE_SCHEMA_VERSION = 3;
 
 export interface WorldState {
   schemaVersion: number;
@@ -9,9 +9,25 @@ export interface WorldState {
   provinceCount: number;
   /** Per-province, indexed by province id. Sized from data, never a hard-coded limit. */
   provinceOwner: Uint16Array;      // country id; 0 = unowned
-  provinceStability: Uint8Array;   // 0..100 (M0 placeholder system; real model arrives in M2)
+  provinceStability: Float32Array; // 0..100, causal model since M2 (see economy.ts); read by the trade system as route security
+  /** Provincial population, food and economy (M2). */
+  econ: EconState;
   /** Dynamic trade-network state. Topology (nodes/edges) is static data; only per-edge conditions live here. */
   trade: TradeState;
+}
+
+/** Provincial economy state (schema v3). All per-province arrays are indexed by province id - 1 and have fixed size: no growth over time.
+ *  Static inputs (capacities, starting values) are DATA (EconData in economy.ts), not state. */
+export interface EconState {
+  ready: number;           // 1 once initEconomy() has run for this world (a migrated v2 save starts at 0)
+  pop: Float64Array;       // people
+  dev: Float32Array;       // development index 0..100 (land improvement, irrigation, storage, tools): scales production
+  stock: Float32Array;     // food granary, in rations (1 ration = one person's food for one year)
+  harvest: Float32Array;   // this year's harvest multiplier (seeded RNG, drawn each 1 January)
+  foodRatio: Float32Array; // food available / food needed in the last month (1 = exactly fed)
+  output: Float32Array;    // economic output index, value units per year (food + materials + transit commerce)
+  surplus: Float32Array;   // annual food production minus population need: >0 exportable, <0 import need (the trade hook)
+  stabTarget: Float32Array;// stability the causes currently pull toward (for display and tests)
 }
 
 export interface TradeState {
@@ -29,6 +45,7 @@ export type Command =
 
 export type SimEvent =
   | { type: "OWNER_CHANGED"; tick: number; province: number; from: number; to: number }
+  | { type: "FAMINE"; tick: number; province: number; ratio: number }
   | { type: "TRADE_ROUTE_SHIFT"; tick: number; demand: number; from: number; to: number; oldSig: number; newSig: number };
 
 export interface System {
