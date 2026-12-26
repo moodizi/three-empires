@@ -1,0 +1,68 @@
+/** Thin wrapper that wires the portable simulation to loaded map data. No rendering or DOM here. */
+import { dateFromTick } from "../core/calendar";
+import { applyCommand, buildTradeGraph, createTradeSystem, createWorld, growWorld, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type WorldState } from "../sim";
+import { SYSTEMS } from "../sim/systems";
+import { deserialize, serialize } from "../persist/save";
+import type { MapData } from "../mapdata/types";
+
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const SPEEDS = [0, 3, 10, 30];   // game days per real second (index 0 = paused)
+
+export class Game {
+  world: WorldState; graph: TradeGraph; systems: System[]; demands: TradeDemand[]; private tradeSys: TradeSystem;
+  speed = 0; private acc = 0; shifts: { tick: number; text: string }[] = [];
+  readonly provinceCount: number;
+  constructor(readonly data: MapData, seed = 610) {
+    this.provinceCount = data.maxId;
+    const g = data.trade.graph;
+    this.graph = buildTradeGraph({ nodeProvince: g.nodes.map((n) => n.province), edges: g.edges });
+    const idx = new Map(g.nodes.map((n, i) => [n.id, i] as const));
+    this.demands = data.trade.demands.demands.map((d) => { const f = idx.get(d.from), t = idx.get(d.to); if (f === undefined || t === undefined) throw new Error(`demand references unknown node: ${d.from} -> ${d.to}`); return { from: f, to: t, volume: d.volume }; });
+    this.tradeSys = createTradeSystem(this.graph, this.demands); this.systems = [...SYSTEMS, this.tradeSys];
+    this.world = this.newWorld(seed); this.settleTrade();
+  }
+  private tagIndex() { return new Map(this.data.countries.map((c, i) => [c.tag, i + 1] as const)); }
+  newWorld(seed: number): WorldState {
+    const tags = this.tagIndex(); const owner = new Uint16Array(this.provinceCount);
+    for (const [id, rec] of Object.entries(this.data.ownership)) { const t = tags.get(rec.owner); if (t === undefined) throw new Error(`unknown polity ${rec.owner}`); owner[Number(id) - 1] = t; }
+    const w = createWorld(seed, this.provinceCount, owner, this.graph.edgeCount); w.provinceStability.fill(70); return w;
+  }
+  reset(seed = 610) { this.world = this.newWorld(seed); this.shifts = []; this.acc = 0; this.settleTrade(); }
+  /** Compute current security and flows so overlays are meaningful before time advances. */
+  settleTrade() { const ev: SimEvent[] = []; this.tradeSys.update(this.world, ev, false); }
+  date() { const d = dateFromTick(this.world.tick); return { ...d, text: `${d.day} ${MONTHS[d.month - 1]} ${d.year} AD` }; }
+  /** Apply an order now (no day passes). Orders that change the trade network recompute routes immediately. */
+  command(c: Command): SimEvent[] {
+    const ev: SimEvent[] = []; applyCommand(this.world, c, ev);
+    if (c.type === "SET_EDGE_CLOSED") this.tradeSys.update(this.world, ev, false);
+    this.note(ev); return ev;
+  }
+  /** Advance by whole ticks; returns the events produced. */
+  advance(ticks: number): SimEvent[] {
+    const all: SimEvent[] = [];
+    for (let i = 0; i < ticks; i++) all.push(...step(this.world, [], this.systems));
+    this.note(all); return all;
+  }
+  /** Real-time driver: dtMs of wall time -> ticks according to speed. */
+  frame(dtMs: number): { ticks: number; events: SimEvent[] } {
+    if (!this.speed) return { ticks: 0, events: [] };
+    this.acc += Math.min(dtMs, 250) * SPEEDS[this.speed]! / 1000; const n = Math.min(60, Math.floor(this.acc)); this.acc -= n;
+    return { ticks: n, events: n ? this.advance(n) : [] };
+  }
+  private note(events: SimEvent[]) {
+    const nodes = this.data.trade.graph.nodes;
+    for (const e of events) if (e.type === "TRADE_ROUTE_SHIFT") {
+      const d = this.demands[e.demand]!; const a = nodes[d.from]!.name.replace(/\s*\(.*\)/, ""), b = nodes[d.to]!.name.replace(/\s*\(.*\)/, "");
+      this.shifts.unshift({ tick: e.tick, text: `${a} \u2192 ${b}: route changed` }); if (this.shifts.length > 8) this.shifts.pop();
+    }
+  }
+  save(): string { return serialize(this.world); }
+  /** Replace the world from a save. Throws with a readable message if the save cannot be used with the loaded map. */
+  load(json: string) {
+    const w = deserialize(json);
+    if (w.provinceCount > this.provinceCount) throw new Error("This save has more provinces than the loaded map.");
+    if (w.trade.edgeCount !== this.graph.edgeCount) throw new Error("This save was made with a different trade network.");
+    if (w.provinceCount < this.provinceCount) growWorld(w, this.provinceCount);
+    this.world = w; this.settleTrade();
+  }
+}

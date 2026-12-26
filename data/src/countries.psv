@@ -1,0 +1,50 @@
+# tag|name|kind|color|confidence|note
+BYZ|Byzantine (Eastern Roman) Empire|empire|#6b3fa0|consensus|
+SAS|Sasanian Empire|empire|#1f9e89|consensus|
+VIS|Visigothic Kingdom|kingdom|#d4a017|consensus|
+NEU|Neustria|kingdom|#3a6ea5|consensus|Frankish sub-kingdom.
+AUS|Austrasia|kingdom|#4f8fcf|consensus|Frankish sub-kingdom.
+BUR|Burgundy|kingdom|#2b4c7e|consensus|Frankish sub-kingdom.
+LOM|Lombard Kingdom|kingdom|#7a9e3a|consensus|
+ASX|Anglo-Saxon Kingdoms|confederation|#b5651d|approximate|Several kingdoms merged at this resolution.
+NOR|Northumbria|kingdom|#8b4a2b|consensus|
+BRY|British Kingdoms|confederation|#c2788a|approximate|
+IRL|Irish Kingdoms|confederation|#2e8b3d|approximate|
+AVR|Avar Khaganate|khaganate|#a83232|consensus|
+WTK|Western Turkic Khaganate|khaganate|#e08e0b|consensus|
+ETK|Eastern Turkic Khaganate|khaganate|#8e5b2b|consensus|
+SUI|Sui Dynasty|empire|#c0392b|consensus|
+GOG|Goguryeo|kingdom|#d35490|consensus|
+BAE|Baekje|kingdom|#e0a0c0|consensus|
+SIL|Silla|kingdom|#6fa8dc|consensus|
+TUY|Tuyuhun|khaganate|#7d6608|consensus|
+TIB|Yarlung Tibet|kingdom|#b03a8f|approximate|Early Yarlung state; poorly documented before the 620s.
+KSH|Kashmir|kingdom|#5dade2|approximate|
+SND|Rai Sindh|kingdom|#e67e22|consensus|
+KAB|Gandhara and Kabul rulers|principalities|#af7ac5|disputed|
+HAR|Pushyabhuti Kingdom (Thanesar and Kanyakubja)|kingdom|#f1c40f|consensus|
+LGU|Later Guptas of Magadha|kingdom|#48c9b0|approximate|
+GAU|Gauda|kingdom|#58d68d|approximate|
+KAM|Kamarupa|kingdom|#82e0aa|approximate|
+MAI|Maitraka Kingdom of Valabhi|kingdom|#f5b041|approximate|
+RAJ|Malwa and Rajasthan principalities|principalities|#dc7633|approximate|
+CLK|Chalukya Kingdom of Badami|kingdom|#ec7063|consensus|
+KAL|Kalachuri Kingdom|kingdom|#cd6155|approximate|
+AKP|Andhra and Kalinga principalities|principalities|#bb8fce|approximate|
+PAL|Pallava Kingdom|kingdom|#7fb3d5|consensus|
+KER|Kerala principalities|principalities|#76d7c4|approximate|
+SRI|Anuradhapura Kingdom|kingdom|#f7dc6f|consensus|
+GAO|Gaochang|kingdom|#7e8cc0|consensus|
+KUC|Kucha|kingdom|#d7bde2|consensus|
+SHU|Shule (Kashgar)|kingdom|#f9e79f|consensus|
+KHO|Khotan|kingdom|#abebc6|consensus|
+SOG|Sogdian city-states|city_states|#f0b27a|consensus|
+KHW|Khwarezm|kingdom|#2e86c1|consensus|
+FER|Ferghana|kingdom|#f8c471|consensus|
+CHH|Chach|city_states|#d98880|consensus|
+TOK|Tokharistan principalities|principalities|#c39bd3|approximate|
+AXU|Kingdom of Aksum|kingdom|#117a65|consensus|
+NUB|Nubian kingdoms|kingdom|#b9770e|approximate|
+BER|Berber kingdoms|confederation|#a04000|approximate|
+GEO|Georgian principalities|principalities|#1abc9c|approximate|
+TRB|Stateless and tribal lands|stateless|#9e9e9e|approximate|No central state at this resolution; tribal confederations may form polities during play.

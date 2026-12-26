@@ -1,0 +1,2410 @@
+{
+"format": "three-empires-provinces",
+"version": 1,
+"provinces": [
+{
+"key": "eur_gallaecia",
+"name": "Gallaecia and Cantabria",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+-7.8,
+42.0
+],
+"seat": "Bracara (Braga)",
+"reach_deg": 3.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Former Suebic kingdom, Visigothic since 585; Basque and Cantabrian fringes only loosely held.",
+"id": 1
+},
+{
+"key": "eur_tarraconensis",
+"name": "Tarraconensis (Ebro and Catalonia)",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+-0.9,
+41.6
+],
+"seat": "Caesaraugusta (Zaragoza)",
+"reach_deg": 4.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Visigothic north-east; Mediterranean ports.",
+"id": 2
+},
+{
+"key": "eur_toledo",
+"name": "Carpetania and Lusitania (Toledo)",
+"region": "EUR",
+"terrain": "plateau",
+"seed": [
+-4.0,
+39.5
+],
+"seat": "Toletum (Toledo)",
+"reach_deg": 4.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Toledo was the Visigothic royal seat in this period.",
+"id": 3
+},
+{
+"key": "eur_baetica",
+"name": "Baetica and Spania",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+-5.9,
+37.6
+],
+"seat": "Hispalis (Seville)",
+"reach_deg": 3.5,
+"basis": "PGST",
+"confidence": "approximate",
+"note": "Includes the Byzantine province of Spania on the south-east coast (held into the 620s, approximate), not separable at this resolution.",
+"id": 4
+},
+{
+"key": "eur_neustria",
+"name": "Neustria (Paris and Soissons)",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+2.4,
+49.0
+],
+"seat": "Paris",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Frankish sub-kingdom.",
+"id": 5
+},
+{
+"key": "eur_austrasia",
+"name": "Austrasia (Metz, Reims, Rhineland)",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+5.5,
+49.6
+],
+"seat": "Metz",
+"reach_deg": 3.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Frankish sub-kingdom; royal residences moved between cities.",
+"id": 6
+},
+{
+"key": "eur_burgundy",
+"name": "Burgundy and Provence (Rhone corridor)",
+"region": "EUR",
+"terrain": "river",
+"seed": [
+4.8,
+45.8
+],
+"seat": "Lugdunum (Lyon)",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Marseille and Arles anchor Mediterranean trade.",
+"id": 7
+},
+{
+"key": "eur_aquitaine",
+"name": "Aquitaine and Gascony",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+0.3,
+44.3
+],
+"seat": "Burdigala and Tolosa",
+"reach_deg": 4.0,
+"basis": "PGS",
+"confidence": "disputed",
+"note": "Divided between Frankish kings; Gascon (Vasconic) autonomy.",
+"id": 8
+},
+{
+"key": "eur_septimania",
+"name": "Septimania (Narbonne)",
+"region": "EUR",
+"terrain": "coast",
+"seed": [
+2.9,
+43.2
+],
+"seat": "Narbo (Narbonne)",
+"reach_deg": 2.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Visigothic Gaul.",
+"id": 9
+},
+{
+"key": "eur_armorica",
+"name": "Armorica (Brittany)",
+"region": "EUR",
+"terrain": "coast",
+"seed": [
+-2.8,
+48.1
+],
+"seat": "Vannes and Rennes",
+"reach_deg": 2.5,
+"basis": "PS",
+"confidence": "disputed",
+"note": "Breton settlements; Frankish overlordship nominal.",
+"id": 10
+},
+{
+"key": "eur_england",
+"name": "Southern and Midland England",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+-1.0,
+52.0
+],
+"seat": "Canterbury and London",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Anglo-Saxon kingdoms (Kent, Wessex, Essex, East Anglia, Mercia) merged at this resolution.",
+"id": 11
+},
+{
+"key": "eur_northumbria",
+"name": "Northumbria and the North",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+-1.8,
+54.8
+],
+"seat": "Bamburgh and York",
+"reach_deg": 3.5,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Bernicia and Deira; Lowland Scotland. Highlands not separated.",
+"id": 12
+},
+{
+"key": "eur_britain_west",
+"name": "Wales and the British West",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+-3.8,
+52.4
+],
+"seat": "Deganwy (Gwynedd)",
+"reach_deg": 3.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Welsh kingdoms, Dumnonia, Cumbria.",
+"id": 13
+},
+{
+"key": "eur_ireland",
+"name": "Ireland",
+"region": "EUR",
+"terrain": "island",
+"seed": [
+-7.8,
+53.2
+],
+"seat": "Tara",
+"reach_deg": 3.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Gaelic kingdoms under a nominal high kingship.",
+"id": 14
+},
+{
+"key": "eur_lombardy",
+"name": "Lombard Po Valley",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+9.5,
+45.3
+],
+"seat": "Ticinum (Pavia) and Mediolanum (Milan)",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Lombard kingdom; Friuli duchy at Cividale.",
+"id": 15
+},
+{
+"key": "eur_ravenna",
+"name": "Exarchate of Ravenna",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+12.2,
+44.4
+],
+"seat": "Ravenna",
+"reach_deg": 2.0,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Byzantine; Pentapolis and Venetian lagoon coast.",
+"id": 16
+},
+{
+"key": "eur_rome",
+"name": "Rome and Naples",
+"region": "EUR",
+"terrain": "coast",
+"seed": [
+12.6,
+41.8
+],
+"seat": "Rome",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Byzantine duchy of Rome and Naples.",
+"id": 17
+},
+{
+"key": "eur_benevento",
+"name": "Spoleto and Benevento",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+14.8,
+41.2
+],
+"seat": "Beneventum",
+"reach_deg": 3.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Lombard southern duchies; Byzantine Apulia, Calabria and Otranto not separable here.",
+"id": 18
+},
+{
+"key": "eur_sicily",
+"name": "Sicily",
+"region": "EUR",
+"terrain": "island",
+"seed": [
+14.2,
+37.5
+],
+"seat": "Syracuse",
+"reach_deg": 2.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Byzantine.",
+"id": 19
+},
+{
+"key": "eur_sardinia",
+"name": "Sardinia and Corsica",
+"region": "EUR",
+"terrain": "island",
+"seed": [
+9.0,
+40.0
+],
+"seat": "Caralis (Cagliari)",
+"reach_deg": 2.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Byzantine; Corsica attaches by island rule.",
+"id": 20
+},
+{
+"key": "eur_saxony",
+"name": "Frisia and Saxony",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+9.0,
+53.0
+],
+"seat": "(tribal)",
+"reach_deg": 3.5,
+"basis": "P",
+"confidence": "approximate",
+"note": "Frisian and Saxon tribal lands under Frankish pressure.",
+"id": 21
+},
+{
+"key": "eur_alamannia",
+"name": "Alamannia, Bavaria and Thuringia",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+11.0,
+48.7
+],
+"seat": "Augsburg region",
+"reach_deg": 4.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Autonomous duchies under Frankish overlordship; assigned to Austrasia as a simplification.",
+"id": 22
+},
+{
+"key": "eur_scandinavia",
+"name": "Southern Scandinavia",
+"region": "EUR",
+"terrain": "forest",
+"seed": [
+13.0,
+57.5
+],
+"seat": "(tribal)",
+"reach_deg": 5.0,
+"basis": "P",
+"confidence": "approximate",
+"note": "Jutland, Danish isles, Gotaland.",
+"id": 23
+},
+{
+"key": "eur_baltic",
+"name": "Baltic and Vistula lands",
+"region": "EUR",
+"terrain": "forest",
+"seed": [
+20.0,
+52.5
+],
+"seat": "(tribal)",
+"reach_deg": 6.0,
+"basis": "P",
+"confidence": "approximate",
+"note": "Slavic and Baltic tribes in the Vistula-Oder basin.",
+"id": 24
+},
+{
+"key": "eur_pannonia",
+"name": "Avar Pannonia",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+19.5,
+47.0
+],
+"seat": "(Avar ring camps)",
+"reach_deg": 3.0,
+"basis": "PS",
+"confidence": "approximate",
+"note": "Avar Khaganate heartland between Danube and Tisza.",
+"id": 25
+},
+{
+"key": "eur_carpathia",
+"name": "Carpathians and Dacia",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+25.0,
+46.0
+],
+"seat": "(tribal)",
+"reach_deg": 4.0,
+"basis": "P",
+"confidence": "approximate",
+"note": "Slavic settlements under Avar overlordship; Transylvania and Wallachia.",
+"id": 26
+},
+{
+"key": "eur_dalmatia",
+"name": "Dalmatia",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+16.5,
+43.8
+],
+"seat": "Salona",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Byzantine coast; interior under Avar and Slav pressure in this period.",
+"id": 27
+},
+{
+"key": "eur_epirus",
+"name": "Epirus and Illyria",
+"region": "EUR",
+"terrain": "mountain",
+"seed": [
+20.0,
+40.8
+],
+"seat": "Dyrrhachium",
+"reach_deg": 2.5,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Western terminus of the Via Egnatia.",
+"id": 28
+},
+{
+"key": "eur_moesia",
+"name": "Moesia and Dardania",
+"region": "EUR",
+"terrain": "hills",
+"seed": [
+22.0,
+43.4
+],
+"seat": "Naissus and Serdica",
+"reach_deg": 3.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Byzantine Danube frontier under Slav and Avar pressure.",
+"id": 29
+},
+{
+"key": "eur_scythia_minor",
+"name": "Scythia Minor and Lower Moesia",
+"region": "EUR",
+"terrain": "plain",
+"seed": [
+27.5,
+44.0
+],
+"seat": "Tomis and Marcianopolis",
+"reach_deg": 2.5,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Black Sea west coast and Danube delta.",
+"id": 30
+},
+{
+"key": "byz_constantinople",
+"name": "Constantinople",
+"region": "BYZ",
+"terrain": "coast",
+"seed": [
+28.98,
+41.1
+],
+"seat": "Constantinople",
+"reach_deg": 1.0,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Imperial capital.",
+"id": 31
+},
+{
+"key": "byz_thrace",
+"name": "Thrace",
+"region": "BYZ",
+"terrain": "plain",
+"seed": [
+26.5,
+41.5
+],
+"seat": "Adrianople",
+"reach_deg": 2.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Capital hinterland.",
+"id": 32
+},
+{
+"key": "byz_macedonia",
+"name": "Macedonia and Thessaly",
+"region": "BYZ",
+"terrain": "hills",
+"seed": [
+22.5,
+40.5
+],
+"seat": "Thessalonica",
+"reach_deg": 2.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Second city of the Balkans; Via Egnatia.",
+"id": 33
+},
+{
+"key": "byz_hellas",
+"name": "Hellas and Peloponnese",
+"region": "BYZ",
+"terrain": "hills",
+"seed": [
+22.4,
+37.9
+],
+"seat": "Corinth and Athens",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Slavic infiltration begins in this period.",
+"id": 34
+},
+{
+"key": "byz_crete",
+"name": "Crete and the Aegean",
+"region": "BYZ",
+"terrain": "island",
+"seed": [
+24.9,
+35.2
+],
+"seat": "Gortyn",
+"reach_deg": 2.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Aegean islands attach by island rule.",
+"id": 35
+},
+{
+"key": "byz_bithynia",
+"name": "Bithynia and Paphlagonia",
+"region": "BYZ",
+"terrain": "hills",
+"seed": [
+30.5,
+40.5
+],
+"seat": "Nicomedia",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 36
+},
+{
+"key": "byz_asia",
+"name": "Asia (Aegean Anatolia)",
+"region": "BYZ",
+"terrain": "coast",
+"seed": [
+28.0,
+38.3
+],
+"seat": "Ephesus",
+"reach_deg": 2.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "",
+"id": 37
+},
+{
+"key": "byz_galatia",
+"name": "Galatia and Phrygia",
+"region": "BYZ",
+"terrain": "plateau",
+"seed": [
+32.0,
+39.5
+],
+"seat": "Ancyra",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 38
+},
+{
+"key": "byz_lycaonia",
+"name": "Lycaonia and Pisidia",
+"region": "BYZ",
+"terrain": "plateau",
+"seed": [
+32.5,
+37.9
+],
+"seat": "Iconium",
+"reach_deg": 2.5,
+"basis": "PS",
+"confidence": "approximate",
+"note": "",
+"id": 39
+},
+{
+"key": "byz_lycia",
+"name": "Lycia and Pamphylia",
+"region": "BYZ",
+"terrain": "coast",
+"seed": [
+30.8,
+36.9
+],
+"seat": "Attalia",
+"reach_deg": 2.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 40
+},
+{
+"key": "byz_cilicia",
+"name": "Cilicia and Isauria",
+"region": "BYZ",
+"terrain": "mountain",
+"seed": [
+35.0,
+37.0
+],
+"seat": "Tarsus",
+"reach_deg": 2.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "",
+"id": 41
+},
+{
+"key": "byz_cappadocia",
+"name": "Cappadocia",
+"region": "BYZ",
+"terrain": "plateau",
+"seed": [
+35.5,
+38.6
+],
+"seat": "Caesarea Mazaca",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 42
+},
+{
+"key": "byz_pontus",
+"name": "Pontus and Armenia Minor",
+"region": "BYZ",
+"terrain": "mountain",
+"seed": [
+38.5,
+40.6
+],
+"seat": "Trapezus (Trebizond)",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "",
+"id": 43
+},
+{
+"key": "byz_cyprus",
+"name": "Cyprus",
+"region": "BYZ",
+"terrain": "island",
+"seed": [
+33.4,
+35.0
+],
+"seat": "Constantia (Salamis)",
+"reach_deg": 1.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "",
+"id": 44
+},
+{
+"key": "ind_sindh",
+"name": "Sindh",
+"region": "IND",
+"terrain": "river",
+"seed": [
+68.8,
+26.5
+],
+"seat": "Aror",
+"reach_deg": 5.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Rai dynasty.",
+"id": 45
+},
+{
+"key": "ind_gandhara",
+"name": "Gandhara and Kabul",
+"region": "IND",
+"terrain": "mountain",
+"seed": [
+69.5,
+34.0
+],
+"seat": "Peshawar and Kabul",
+"reach_deg": 4.5,
+"basis": "PGT",
+"confidence": "disputed",
+"note": "Post-Hephthalite successor rulers under Turkic overlordship; poorly documented.",
+"id": 46
+},
+{
+"key": "ind_punjab",
+"name": "Punjab",
+"region": "IND",
+"terrain": "plain",
+"seed": [
+74.5,
+32.0
+],
+"seat": "Sakala (Sialkot)",
+"reach_deg": 3.0,
+"basis": "PS",
+"confidence": "disputed",
+"note": "Control around 610 is uncertain.",
+"id": 47
+},
+{
+"key": "ind_kashmir",
+"name": "Kashmir",
+"region": "IND",
+"terrain": "mountain",
+"seed": [
+74.8,
+34.0
+],
+"seat": "Srinagar",
+"reach_deg": 2.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 48
+},
+{
+"key": "ind_thanesar",
+"name": "Thanesar and Delhi region",
+"region": "IND",
+"terrain": "plain",
+"seed": [
+77.0,
+29.5
+],
+"seat": "Sthanvishvara (Thanesar)",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Pushyabhuti kingdom.",
+"id": 49
+},
+{
+"key": "ind_kanyakubja",
+"name": "Kanyakubja and the Doab",
+"region": "IND",
+"terrain": "plain",
+"seed": [
+80.0,
+27.0
+],
+"seat": "Kanyakubja (Kannauj)",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Maukhari kingdom; Harsha rules from 606.",
+"id": 50
+},
+{
+"key": "ind_magadha",
+"name": "Magadha and Bihar",
+"region": "IND",
+"terrain": "plain",
+"seed": [
+85.0,
+25.5
+],
+"seat": "Pataliputra",
+"reach_deg": 4.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Later Guptas.",
+"id": 51
+},
+{
+"key": "ind_gauda",
+"name": "Gauda and Bengal",
+"region": "IND",
+"terrain": "marsh",
+"seed": [
+88.5,
+24.0
+],
+"seat": "Karnasuvarna",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 52
+},
+{
+"key": "ind_kamarupa",
+"name": "Kamarupa (Assam)",
+"region": "IND",
+"terrain": "forest",
+"seed": [
+91.5,
+26.2
+],
+"seat": "Pragjyotishpura",
+"reach_deg": 3.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 53
+},
+{
+"key": "ind_gujarat",
+"name": "Gujarat and Saurashtra",
+"region": "IND",
+"terrain": "coast",
+"seed": [
+72.0,
+22.0
+],
+"seat": "Valabhi",
+"reach_deg": 2.5,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Maitrakas.",
+"id": 54
+},
+{
+"key": "ind_malwa",
+"name": "Malwa and Rajasthan",
+"region": "IND",
+"terrain": "plateau",
+"seed": [
+75.0,
+24.5
+],
+"seat": "Ujjayini (Ujjain)",
+"reach_deg": 3.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Fragmented principalities.",
+"id": 55
+},
+{
+"key": "ind_chalukya",
+"name": "Deccan (Chalukya core)",
+"region": "IND",
+"terrain": "plateau",
+"seed": [
+75.5,
+16.0
+],
+"seat": "Vatapi (Badami)",
+"reach_deg": 4.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 56
+},
+{
+"key": "ind_vidarbha",
+"name": "Vidarbha and the Narmada",
+"region": "IND",
+"terrain": "plateau",
+"seed": [
+79.0,
+21.0
+],
+"seat": "Nagpur region",
+"reach_deg": 4.5,
+"basis": "PS",
+"confidence": "approximate",
+"note": "",
+"id": 57
+},
+{
+"key": "ind_andhra",
+"name": "Andhra and Kalinga coast",
+"region": "IND",
+"terrain": "coast",
+"seed": [
+82.5,
+17.5
+],
+"seat": "Pishtapura",
+"reach_deg": 5.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 58
+},
+{
+"key": "ind_tamil",
+"name": "Tamil country",
+"region": "IND",
+"terrain": "plain",
+"seed": [
+79.0,
+11.5
+],
+"seat": "Kanchipuram and Madurai",
+"reach_deg": 3.0,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Pallava north; Pandya and Chola lands.",
+"id": 59
+},
+{
+"key": "ind_kerala",
+"name": "Kerala and the Malabar coast",
+"region": "IND",
+"terrain": "coast",
+"seed": [
+76.4,
+10.4
+],
+"seat": "Muziris",
+"reach_deg": 2.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 60
+},
+{
+"key": "ind_ceylon",
+"name": "Ceylon (Lanka)",
+"region": "IND",
+"terrain": "island",
+"seed": [
+80.7,
+7.8
+],
+"seat": "Anuradhapura",
+"reach_deg": 1.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "",
+"id": 61
+},
+{
+"key": "lev_antioch",
+"name": "Syria Prima (Antioch)",
+"region": "LEV",
+"terrain": "coast",
+"seed": [
+36.2,
+36.2
+],
+"seat": "Antioch",
+"reach_deg": 2.0,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Great metropolis of the Byzantine east.",
+"id": 62
+},
+{
+"key": "lev_damascus",
+"name": "Phoenicia and Damascus",
+"region": "LEV",
+"terrain": "hills",
+"seed": [
+35.9,
+33.8
+],
+"seat": "Damascus",
+"reach_deg": 2.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 63
+},
+{
+"key": "lev_euphratensis",
+"name": "Euphratensis and Osrhoene",
+"region": "LEV",
+"terrain": "plain",
+"seed": [
+38.5,
+36.7
+],
+"seat": "Hierapolis and Edessa",
+"reach_deg": 2.5,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 64
+},
+{
+"key": "lev_steppe",
+"name": "Syrian steppe and Ghassanid marches",
+"region": "LEV",
+"terrain": "desert",
+"seed": [
+38.3,
+34.5
+],
+"seat": "Rusafa and Palmyra",
+"reach_deg": 3.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Arab client frontier.",
+"id": 65
+},
+{
+"key": "lev_palestine",
+"name": "Palaestina",
+"region": "LEV",
+"terrain": "hills",
+"seed": [
+35.1,
+32.0
+],
+"seat": "Caesarea and Jerusalem",
+"reach_deg": 1.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 66
+},
+{
+"key": "lev_transjordan",
+"name": "Arabia Petraea and Transjordan",
+"region": "LEV",
+"terrain": "desert",
+"seed": [
+36.0,
+31.0
+],
+"seat": "Bosra and Petra",
+"reach_deg": 2.5,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 67
+},
+{
+"key": "lev_alexandria",
+"name": "Alexandria and the western Delta",
+"region": "LEV",
+"terrain": "coast",
+"seed": [
+30.2,
+31.0
+],
+"seat": "Alexandria",
+"reach_deg": 1.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "",
+"id": 68
+},
+{
+"key": "lev_pelusium",
+"name": "Eastern Delta and Sinai",
+"region": "LEV",
+"terrain": "desert",
+"seed": [
+32.2,
+30.8
+],
+"seat": "Pelusium and Clysma",
+"reach_deg": 2.5,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Clysma links the Nile to the Red Sea.",
+"id": 69
+},
+{
+"key": "lev_babylon",
+"name": "Memphis, Fayum and Babylon-in-Egypt",
+"region": "LEV",
+"terrain": "river",
+"seed": [
+31.2,
+29.8
+],
+"seat": "Babylon fortress",
+"reach_deg": 1.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Fustat does not yet exist.",
+"id": 70
+},
+{
+"key": "lev_middle_egypt",
+"name": "Middle Egypt",
+"region": "LEV",
+"terrain": "river",
+"seed": [
+30.8,
+28.0
+],
+"seat": "Oxyrhynchus",
+"reach_deg": 1.5,
+"basis": "PS",
+"confidence": "approximate",
+"note": "",
+"id": 71
+},
+{
+"key": "lev_thebaid",
+"name": "Thebaid",
+"region": "LEV",
+"terrain": "river",
+"seed": [
+32.6,
+25.5
+],
+"seat": "Thebes and Syene",
+"reach_deg": 2.5,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 72
+},
+{
+"key": "lev_nubia",
+"name": "Nubia (Nobatia, Makuria, Alodia)",
+"region": "LEV",
+"terrain": "river",
+"seed": [
+30.5,
+19.5
+],
+"seat": "Dongola",
+"reach_deg": 6.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Christianised Nubian kingdoms.",
+"id": 73
+},
+{
+"key": "lev_axum",
+"name": "Aksum and the Red Sea Horn",
+"region": "LEV",
+"terrain": "mountain",
+"seed": [
+38.7,
+14.0
+],
+"seat": "Axum",
+"reach_deg": 5.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Kingdom of Aksum.",
+"id": 74
+},
+{
+"key": "cas_sogdiana",
+"name": "Sogdiana (Samarkand)",
+"region": "CAS",
+"terrain": "oasis",
+"seed": [
+67.0,
+39.7
+],
+"seat": "Samarkand",
+"reach_deg": 2.0,
+"basis": "PST",
+"confidence": "consensus",
+"note": "",
+"id": 75
+},
+{
+"key": "cas_bukhara",
+"name": "Bukhara and Nakhshab",
+"region": "CAS",
+"terrain": "oasis",
+"seed": [
+64.8,
+39.2
+],
+"seat": "Bukhara",
+"reach_deg": 2.0,
+"basis": "PST",
+"confidence": "consensus",
+"note": "",
+"id": 76
+},
+{
+"key": "cas_khwarezm",
+"name": "Khwarezm",
+"region": "CAS",
+"terrain": "oasis",
+"seed": [
+60.5,
+41.5
+],
+"seat": "Kath",
+"reach_deg": 3.0,
+"basis": "PST",
+"confidence": "consensus",
+"note": "",
+"id": 77
+},
+{
+"key": "cas_ferghana",
+"name": "Ferghana",
+"region": "CAS",
+"terrain": "plain",
+"seed": [
+71.5,
+40.8
+],
+"seat": "Kasan and Akhsikath",
+"reach_deg": 2.0,
+"basis": "PST",
+"confidence": "consensus",
+"note": "",
+"id": 78
+},
+{
+"key": "cas_chach",
+"name": "Chach (Tashkent)",
+"region": "CAS",
+"terrain": "plain",
+"seed": [
+69.3,
+41.3
+],
+"seat": "Chach",
+"reach_deg": 2.0,
+"basis": "PST",
+"confidence": "consensus",
+"note": "",
+"id": 79
+},
+{
+"key": "cas_tokharistan",
+"name": "Tokharistan (Bactria)",
+"region": "CAS",
+"terrain": "mountain",
+"seed": [
+67.5,
+37.2
+],
+"seat": "Balkh",
+"reach_deg": 3.5,
+"basis": "PST",
+"confidence": "approximate",
+"note": "",
+"id": 80
+},
+{
+"key": "cas_semirechye",
+"name": "Semirechye (Seven Rivers)",
+"region": "CAS",
+"terrain": "steppe",
+"seed": [
+75.5,
+43.0
+],
+"seat": "Suyab",
+"reach_deg": 5.5,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 81
+},
+{
+"key": "cas_otrar",
+"name": "Syr Darya and Kazakh steppe",
+"region": "CAS",
+"terrain": "steppe",
+"seed": [
+65.5,
+45.0
+],
+"seat": "Otrar",
+"reach_deg": 8.0,
+"basis": "PT",
+"confidence": "approximate",
+"note": "",
+"id": 82
+},
+{
+"key": "cas_turfan",
+"name": "Turfan and Hami (Gaochang)",
+"region": "CAS",
+"terrain": "oasis",
+"seed": [
+89.2,
+42.9
+],
+"seat": "Gaochang",
+"reach_deg": 4.5,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "",
+"id": 83
+},
+{
+"key": "cas_kucha",
+"name": "Kucha and Karasahr",
+"region": "CAS",
+"terrain": "oasis",
+"seed": [
+83.0,
+41.7
+],
+"seat": "Kucha",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "",
+"id": 84
+},
+{
+"key": "cas_kashgar",
+"name": "Kashgar and Yarkand",
+"region": "CAS",
+"terrain": "oasis",
+"seed": [
+76.0,
+39.4
+],
+"seat": "Shule (Kashgar)",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "",
+"id": 85
+},
+{
+"key": "cas_khotan",
+"name": "Khotan",
+"region": "CAS",
+"terrain": "oasis",
+"seed": [
+80.0,
+37.1
+],
+"seat": "Yutian (Khotan)",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "",
+"id": 86
+},
+{
+"key": "chn_guanzhong",
+"name": "Guanzhong (Daxing)",
+"region": "CHN",
+"terrain": "plain",
+"seed": [
+108.9,
+34.3
+],
+"seat": "Daxing (Chang'an)",
+"reach_deg": 4.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Sui capital Daxing.",
+"id": 87
+},
+{
+"key": "chn_luoyang",
+"name": "Central Plain (Luoyang)",
+"region": "CHN",
+"terrain": "plain",
+"seed": [
+112.5,
+34.7
+],
+"seat": "Dongdu (Luoyang)",
+"reach_deg": 4.0,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Eastern capital founded c. 605.",
+"id": 88
+},
+{
+"key": "chn_hedong",
+"name": "Hedong (Taiyuan)",
+"region": "CHN",
+"terrain": "hills",
+"seed": [
+112.4,
+37.7
+],
+"seat": "Taiyuan",
+"reach_deg": 4.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 89
+},
+{
+"key": "chn_hebei",
+"name": "Hebei plain",
+"region": "CHN",
+"terrain": "plain",
+"seed": [
+115.0,
+37.5
+],
+"seat": "Wei and Ye",
+"reach_deg": 4.5,
+"basis": "PS",
+"confidence": "approximate",
+"note": "",
+"id": 90
+},
+{
+"key": "chn_youzhou",
+"name": "Youzhou and Liaoxi",
+"region": "CHN",
+"terrain": "plain",
+"seed": [
+117.5,
+40.0
+],
+"seat": "Zhuojun",
+"reach_deg": 4.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Northeast frontier base for the Goguryeo campaigns (612-614).",
+"id": 91
+},
+{
+"key": "chn_shandong",
+"name": "Shandong",
+"region": "CHN",
+"terrain": "plain",
+"seed": [
+118.0,
+36.5
+],
+"seat": "Jinan and Linzi",
+"reach_deg": 4.0,
+"basis": "PS",
+"confidence": "approximate",
+"note": "",
+"id": 92
+},
+{
+"key": "chn_huainan",
+"name": "Huai and the Grand Canal",
+"region": "CHN",
+"terrain": "river",
+"seed": [
+119.0,
+32.5
+],
+"seat": "Jiangdu (Yangzhou)",
+"reach_deg": 4.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Grand Canal built c. 605-610.",
+"id": 93
+},
+{
+"key": "chn_jiangnan",
+"name": "Jiangnan (Lower Yangtze)",
+"region": "CHN",
+"terrain": "marsh",
+"seed": [
+120.2,
+30.5
+],
+"seat": "Hangzhou and Wu",
+"reach_deg": 4.0,
+"basis": "PST",
+"confidence": "approximate",
+"note": "Jiankang was razed after 589.",
+"id": 94
+},
+{
+"key": "chn_middle_yangtze",
+"name": "Middle Yangtze",
+"region": "CHN",
+"terrain": "river",
+"seed": [
+112.5,
+30.7
+],
+"seat": "Jiangling",
+"reach_deg": 4.5,
+"basis": "PST",
+"confidence": "approximate",
+"note": "",
+"id": 95
+},
+{
+"key": "chn_gan_xiang",
+"name": "Gan and Xiang valleys",
+"region": "CHN",
+"terrain": "hills",
+"seed": [
+114.0,
+28.0
+],
+"seat": "Hongzhou and Changsha",
+"reach_deg": 4.5,
+"basis": "PS",
+"confidence": "approximate",
+"note": "",
+"id": 96
+},
+{
+"key": "chn_sichuan",
+"name": "Sichuan basin",
+"region": "CHN",
+"terrain": "plain",
+"seed": [
+104.5,
+30.5
+],
+"seat": "Chengdu",
+"reach_deg": 4.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "",
+"id": 97
+},
+{
+"key": "chn_yunnan",
+"name": "Southwest (Yunnan and Guizhou)",
+"region": "CHN",
+"terrain": "mountain",
+"seed": [
+102.7,
+25.0
+],
+"seat": "Kunming region",
+"reach_deg": 5.0,
+"basis": "P",
+"confidence": "approximate",
+"note": "Tribal lands outside direct Sui administration.",
+"id": 98
+},
+{
+"key": "chn_lingnan",
+"name": "Lingnan (Guangzhou)",
+"region": "CHN",
+"terrain": "coast",
+"seed": [
+113.3,
+23.3
+],
+"seat": "Nanhai (Guangzhou)",
+"reach_deg": 4.5,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Southern port and gateway to the sea routes.",
+"id": 99
+},
+{
+"key": "chn_fujian",
+"name": "Fujian coast",
+"region": "CHN",
+"terrain": "coast",
+"seed": [
+118.6,
+25.5
+],
+"seat": "Fuzhou and Quanzhou",
+"reach_deg": 3.5,
+"basis": "PT",
+"confidence": "approximate",
+"note": "",
+"id": 100
+},
+{
+"key": "chn_hexi",
+"name": "Hexi Corridor",
+"region": "CHN",
+"terrain": "oasis",
+"seed": [
+100.5,
+38.9
+],
+"seat": "Ganzhou and Liangzhou",
+"reach_deg": 4.5,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Silk Road gateway.",
+"id": 101
+},
+{
+"key": "chn_longyou",
+"name": "Longyou (Lanzhou)",
+"region": "CHN",
+"terrain": "hills",
+"seed": [
+104.0,
+35.8
+],
+"seat": "Lanzhou",
+"reach_deg": 4.5,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Frontier with Tuyuhun.",
+"id": 102
+},
+{
+"key": "chn_ordos",
+"name": "Ordos and the northern frontier",
+"region": "CHN",
+"terrain": "steppe",
+"seed": [
+109.0,
+39.5
+],
+"seat": "Shuofang",
+"reach_deg": 4.5,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Sui and Turkic frontier.",
+"id": 103
+},
+{
+"key": "kor_goguryeo",
+"name": "Goguryeo (Pyongyang and Liaodong)",
+"region": "KOR",
+"terrain": "hills",
+"seed": [
+125.0,
+40.0
+],
+"seat": "Pyongyang",
+"reach_deg": 4.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 104
+},
+{
+"key": "kor_baekje",
+"name": "Baekje",
+"region": "KOR",
+"terrain": "plain",
+"seed": [
+126.9,
+36.2
+],
+"seat": "Sabi (Buyeo)",
+"reach_deg": 2.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 105
+},
+{
+"key": "kor_silla",
+"name": "Silla",
+"region": "KOR",
+"terrain": "hills",
+"seed": [
+128.8,
+35.8
+],
+"seat": "Gyeongju",
+"reach_deg": 2.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 106
+},
+{
+"key": "irn_khuzestan",
+"name": "Khuzestan",
+"region": "IRN",
+"terrain": "plain",
+"seed": [
+48.4,
+32.2
+],
+"seat": "Susa and Gundeshapur",
+"reach_deg": 1.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 107
+},
+{
+"key": "irn_fars",
+"name": "Fars (Persis)",
+"region": "IRN",
+"terrain": "plateau",
+"seed": [
+52.9,
+29.9
+],
+"seat": "Istakhr",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Ancestral region of the Sasanian dynasty.",
+"id": 108
+},
+{
+"key": "irn_kerman",
+"name": "Kerman and Makran",
+"region": "IRN",
+"terrain": "desert",
+"seed": [
+57.1,
+30.3
+],
+"seat": "Bardsir",
+"reach_deg": 5.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 109
+},
+{
+"key": "irn_sistan",
+"name": "Sistan and Zabulistan",
+"region": "IRN",
+"terrain": "desert",
+"seed": [
+61.9,
+31.0
+],
+"seat": "Zaranj",
+"reach_deg": 6.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "",
+"id": 110
+},
+{
+"key": "irn_media",
+"name": "Media (Hamadan)",
+"region": "IRN",
+"terrain": "plateau",
+"seed": [
+48.5,
+34.8
+],
+"seat": "Hamadan (Ecbatana)",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "",
+"id": 111
+},
+{
+"key": "irn_isfahan",
+"name": "Isfahan and Jibal",
+"region": "IRN",
+"terrain": "plateau",
+"seed": [
+51.7,
+32.6
+],
+"seat": "Gay (Isfahan)",
+"reach_deg": 3.5,
+"basis": "PS",
+"confidence": "approximate",
+"note": "",
+"id": 112
+},
+{
+"key": "irn_rayy",
+"name": "Rayy and Qumis",
+"region": "IRN",
+"terrain": "plateau",
+"seed": [
+51.4,
+35.6
+],
+"seat": "Rayy",
+"reach_deg": 2.5,
+"basis": "PT",
+"confidence": "approximate",
+"note": "",
+"id": 113
+},
+{
+"key": "irn_azerbaijan",
+"name": "Adurbadagan (Azerbaijan)",
+"region": "IRN",
+"terrain": "mountain",
+"seed": [
+46.5,
+37.5
+],
+"seat": "Ganzak",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "consensus",
+"note": "Site of a major Zoroastrian fire temple.",
+"id": 114
+},
+{
+"key": "irn_tabaristan",
+"name": "Tabaristan and Gurgan",
+"region": "IRN",
+"terrain": "forest",
+"seed": [
+53.0,
+36.6
+],
+"seat": "Amol and Gurgan",
+"reach_deg": 2.5,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Caspian lowlands; local autonomy.",
+"id": 115
+},
+{
+"key": "irn_nishapur",
+"name": "Abarshahr (Nishapur)",
+"region": "IRN",
+"terrain": "plateau",
+"seed": [
+58.8,
+36.2
+],
+"seat": "Nishapur",
+"reach_deg": 4.0,
+"basis": "PGST",
+"confidence": "approximate",
+"note": "",
+"id": 116
+},
+{
+"key": "irn_marw",
+"name": "Marw and Hari (Merv and Herat)",
+"region": "IRN",
+"terrain": "oasis",
+"seed": [
+62.2,
+37.6
+],
+"seat": "Marw",
+"reach_deg": 3.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Eastern frontier of Khorasan.",
+"id": 117
+},
+{
+"key": "arb_hejaz",
+"name": "Hejaz (Mecca and Yathrib)",
+"region": "ARB",
+"terrain": "desert",
+"seed": [
+40.0,
+22.0
+],
+"seat": "Mecca and Yathrib",
+"reach_deg": 4.5,
+"basis": "ST",
+"confidence": "consensus",
+"note": "Caravan and pilgrimage centres; tribal oligarchies.",
+"id": 118
+},
+{
+"key": "arb_najd",
+"name": "Najd and Yamama",
+"region": "ARB",
+"terrain": "desert",
+"seed": [
+46.5,
+24.5
+],
+"seat": "Hajr (Yamama)",
+"reach_deg": 4.0,
+"basis": "S",
+"confidence": "approximate",
+"note": "",
+"id": 119
+},
+{
+"key": "arb_hail",
+"name": "Jabal Tayy and Qasim",
+"region": "ARB",
+"terrain": "desert",
+"seed": [
+42.0,
+27.5
+],
+"seat": "Hail",
+"reach_deg": 3.0,
+"basis": "S",
+"confidence": "approximate",
+"note": "",
+"id": 120
+},
+{
+"key": "arb_dumat",
+"name": "Dumat and northern Arabia",
+"region": "ARB",
+"terrain": "desert",
+"seed": [
+39.5,
+30.0
+],
+"seat": "Dumat al-Jandal",
+"reach_deg": 4.0,
+"basis": "S",
+"confidence": "approximate",
+"note": "",
+"id": 121
+},
+{
+"key": "arb_asir",
+"name": "Asir, Najran and Tihama",
+"region": "ARB",
+"terrain": "mountain",
+"seed": [
+43.5,
+18.0
+],
+"seat": "Najran",
+"reach_deg": 3.0,
+"basis": "ST",
+"confidence": "approximate",
+"note": "",
+"id": 122
+},
+{
+"key": "arb_yemen",
+"name": "Yemen (Himyar)",
+"region": "ARB",
+"terrain": "mountain",
+"seed": [
+44.2,
+15.3
+],
+"seat": "Sanaa",
+"reach_deg": 3.0,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Under Sasanian control from c. 570 (approximate).",
+"id": 123
+},
+{
+"key": "arb_hadramawt",
+"name": "Hadramawt and Mahra",
+"region": "ARB",
+"terrain": "desert",
+"seed": [
+48.5,
+16.0
+],
+"seat": "Shibam and Shabwa",
+"reach_deg": 4.0,
+"basis": "ST",
+"confidence": "approximate",
+"note": "Incense and Indian Ocean coast.",
+"id": 124
+},
+{
+"key": "arb_oman",
+"name": "Oman",
+"region": "ARB",
+"terrain": "coast",
+"seed": [
+57.0,
+23.5
+],
+"seat": "Sohar",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Sasanian presence on the coast (approximate).",
+"id": 125
+},
+{
+"key": "arb_hasa",
+"name": "Bahrain and Hasa",
+"region": "ARB",
+"terrain": "coast",
+"seed": [
+49.8,
+26.2
+],
+"seat": "Hajar and Qatif",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Sasanian Gulf province (approximate).",
+"id": 126
+},
+{
+"key": "mag_africa",
+"name": "Africa Proconsularis (Carthage)",
+"region": "MAG",
+"terrain": "coast",
+"seed": [
+9.8,
+36.4
+],
+"seat": "Carthage",
+"reach_deg": 3.0,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Exarchate of Africa.",
+"id": 127
+},
+{
+"key": "mag_numidia",
+"name": "Numidia and Byzacena",
+"region": "MAG",
+"terrain": "hills",
+"seed": [
+7.5,
+35.8
+],
+"seat": "Cirta and Theveste",
+"reach_deg": 4.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 128
+},
+{
+"key": "mag_mauretania",
+"name": "Western Maghreb (Mauretania)",
+"region": "MAG",
+"terrain": "mountain",
+"seed": [
+-2.0,
+34.2
+],
+"seat": "Altava and Volubilis",
+"reach_deg": 7.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "Berber kingdoms.",
+"id": 129
+},
+{
+"key": "mag_tripolitania",
+"name": "Tripolitania",
+"region": "MAG",
+"terrain": "coast",
+"seed": [
+13.5,
+32.6
+],
+"seat": "Oea and Leptis Magna",
+"reach_deg": 3.5,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "",
+"id": 130
+},
+{
+"key": "mag_cyrenaica",
+"name": "Cyrenaica",
+"region": "MAG",
+"terrain": "hills",
+"seed": [
+21.8,
+32.5
+],
+"seat": "Cyrene and Apollonia",
+"reach_deg": 3.5,
+"basis": "PG",
+"confidence": "consensus",
+"note": "",
+"id": 131
+},
+{
+"key": "mag_fezzan",
+"name": "Fezzan and the Sahara",
+"region": "MAG",
+"terrain": "desert",
+"seed": [
+13.0,
+26.5
+],
+"seat": "Garama",
+"reach_deg": 6.0,
+"basis": "T",
+"confidence": "approximate",
+"note": "Garamantian oases, declining.",
+"id": 132
+},
+{
+"key": "mes_asoristan",
+"name": "Asoristan (Ctesiphon)",
+"region": "MES",
+"terrain": "plain",
+"seed": [
+44.5,
+33.2
+],
+"seat": "Ctesiphon (Veh-Ardashir)",
+"reach_deg": 2.5,
+"basis": "PGST",
+"confidence": "consensus",
+"note": "Sasanian capital region.",
+"id": 133
+},
+{
+"key": "mes_hira",
+"name": "Hira and the Lower Euphrates",
+"region": "MES",
+"terrain": "plain",
+"seed": [
+44.3,
+31.8
+],
+"seat": "Hira",
+"reach_deg": 2.5,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Lakhmid kingdom abolished c. 602 (approximate).",
+"id": 134
+},
+{
+"key": "mes_meshan",
+"name": "Meshan and the Lower Tigris",
+"region": "MES",
+"terrain": "marsh",
+"seed": [
+47.3,
+31.0
+],
+"seat": "Charax and Forat",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Gulf port approaches.",
+"id": 135
+},
+{
+"key": "mes_adiabene",
+"name": "Adiabene (Erbil)",
+"region": "MES",
+"terrain": "hills",
+"seed": [
+43.8,
+36.0
+],
+"seat": "Arbela",
+"reach_deg": 2.5,
+"basis": "PG",
+"confidence": "consensus",
+"note": "",
+"id": 136
+},
+{
+"key": "mes_jazira",
+"name": "Jazira (Nisibis)",
+"region": "MES",
+"terrain": "plain",
+"seed": [
+41.3,
+36.8
+],
+"seat": "Nisibis and Singara",
+"reach_deg": 3.0,
+"basis": "PGS",
+"confidence": "approximate",
+"note": "Frontier with Byzantine Dara and Amida.",
+"id": 137
+},
+{
+"key": "mes_garmai",
+"name": "Beth Garmai and Shahrazur",
+"region": "MES",
+"terrain": "hills",
+"seed": [
+44.6,
+35.4
+],
+"seat": "Karkha (Kirkuk)",
+"reach_deg": 2.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 138
+},
+{
+"key": "cau_armenia_byz",
+"name": "Byzantine Armenia",
+"region": "CAU",
+"terrain": "mountain",
+"seed": [
+41.3,
+39.9
+],
+"seat": "Theodosiopolis (Karin)",
+"reach_deg": 2.5,
+"basis": "PG",
+"confidence": "consensus",
+"note": "",
+"id": 139
+},
+{
+"key": "cau_persarmenia",
+"name": "Persarmenia (Dvin)",
+"region": "CAU",
+"terrain": "mountain",
+"seed": [
+44.5,
+40.0
+],
+"seat": "Dvin",
+"reach_deg": 2.5,
+"basis": "PG",
+"confidence": "consensus",
+"note": "",
+"id": 140
+},
+{
+"key": "cau_iberia",
+"name": "Iberia and Lazica (Georgia)",
+"region": "CAU",
+"terrain": "mountain",
+"seed": [
+43.9,
+41.9
+],
+"seat": "Mtskheta and Archaeopolis",
+"reach_deg": 2.5,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 141
+},
+{
+"key": "cau_albania",
+"name": "Caucasian Albania",
+"region": "CAU",
+"terrain": "plain",
+"seed": [
+47.3,
+40.7
+],
+"seat": "Partaw and Derbent",
+"reach_deg": 2.5,
+"basis": "PGT",
+"confidence": "approximate",
+"note": "Sasanian client kingdom.",
+"id": 142
+},
+{
+"key": "pon_crimea",
+"name": "Crimea and Cherson",
+"region": "PON",
+"terrain": "coast",
+"seed": [
+34.0,
+45.0
+],
+"seat": "Cherson (Chersonesos)",
+"reach_deg": 2.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Byzantine outposts.",
+"id": 143
+},
+{
+"key": "pon_dnieper",
+"name": "Dnieper and Dniester steppe",
+"region": "PON",
+"terrain": "steppe",
+"seed": [
+32.5,
+48.5
+],
+"seat": "(nomad)",
+"reach_deg": 6.0,
+"basis": "P",
+"confidence": "approximate",
+"note": "",
+"id": 144
+},
+{
+"key": "pon_volga",
+"name": "Don and Volga steppe",
+"region": "PON",
+"terrain": "steppe",
+"seed": [
+44.5,
+47.5
+],
+"seat": "(nomad)",
+"reach_deg": 8.0,
+"basis": "P",
+"confidence": "approximate",
+"note": "",
+"id": 145
+},
+{
+"key": "ste_mongolia",
+"name": "Mongolian steppe (Eastern Turks)",
+"region": "STE",
+"terrain": "steppe",
+"seed": [
+103.0,
+46.5
+],
+"seat": "Otuken region",
+"reach_deg": 10.0,
+"basis": "PT",
+"confidence": "approximate",
+"note": "",
+"id": 146
+},
+{
+"key": "ste_manchuria",
+"name": "Manchuria (Khitan, Shiwei, Mohe)",
+"region": "STE",
+"terrain": "forest",
+"seed": [
+124.0,
+46.0
+],
+"seat": "(tribal)",
+"reach_deg": 6.0,
+"basis": "P",
+"confidence": "approximate",
+"note": "",
+"id": 147
+},
+{
+"key": "tib_yarlung",
+"name": "Yarlung and Central Tibet",
+"region": "TIB",
+"terrain": "plateau",
+"seed": [
+91.5,
+29.5
+],
+"seat": "Yarlung valley",
+"reach_deg": 6.0,
+"basis": "PG",
+"confidence": "approximate",
+"note": "",
+"id": 148
+},
+{
+"key": "tib_tuyuhun",
+"name": "Tuyuhun (Qinghai)",
+"region": "TIB",
+"terrain": "plateau",
+"seed": [
+99.5,
+36.3
+],
+"seat": "Fusi",
+"reach_deg": 5.0,
+"basis": "PG",
+"confidence": "consensus",
+"note": "",
+"id": 149
+},
+{
+"key": "sea_jiaozhi",
+"name": "Jiaozhi (Tonkin)",
+"region": "SEA",
+"terrain": "plain",
+"seed": [
+105.8,
+21.2
+],
+"seat": "Songping (Hanoi)",
+"reach_deg": 3.0,
+"basis": "PGT",
+"confidence": "consensus",
+"note": "Sui province.",
+"id": 150
+}
+],
+"sources": [
+"NE10"
+],
+"note": "Seeds placed at approximate historical seats; coordinates from modern geography."
+}

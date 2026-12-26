@@ -1,0 +1,10 @@
+{
+"_note": "PLACEHOLDER test demands used to exercise the dynamic route model. Volumes are arbitrary units, NOT historical estimates. Replaced by market-driven demand in M5.",
+"demands": [
+{"from": "cn_changan", "to": "byz_constantinople", "volume": 12},
+{"from": "cn_guangzhou", "to": "lev_alexandria", "volume": 8},
+{"from": "ind_muziris", "to": "mes_ctesiphon", "volume": 6},
+{"from": "cas_samarkand", "to": "lev_antioch", "volume": 5},
+{"from": "arb_aden", "to": "lev_alexandria", "volume": 4}
+]
+}

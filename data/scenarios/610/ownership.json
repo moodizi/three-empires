@@ -1,0 +1,907 @@
+{
+"format": "three-empires-ownership",
+"scenario": "610",
+"start_year": 610,
+"ownership": {
+"1": {
+"key": "eur_gallaecia",
+"owner": "VIS",
+"confidence": "consensus",
+"note": ""
+},
+"2": {
+"key": "eur_tarraconensis",
+"owner": "VIS",
+"confidence": "consensus",
+"note": ""
+},
+"3": {
+"key": "eur_toledo",
+"owner": "VIS",
+"confidence": "consensus",
+"note": ""
+},
+"4": {
+"key": "eur_baetica",
+"owner": "VIS",
+"confidence": "approximate",
+"note": "Byzantine enclave of Spania not represented."
+},
+"5": {
+"key": "eur_neustria",
+"owner": "NEU",
+"confidence": "consensus",
+"note": ""
+},
+"6": {
+"key": "eur_austrasia",
+"owner": "AUS",
+"confidence": "consensus",
+"note": ""
+},
+"7": {
+"key": "eur_burgundy",
+"owner": "BUR",
+"confidence": "consensus",
+"note": ""
+},
+"8": {
+"key": "eur_aquitaine",
+"owner": "BUR",
+"confidence": "disputed",
+"note": "Frankish kings shared Aquitaine; assignment is a placeholder."
+},
+"9": {
+"key": "eur_septimania",
+"owner": "VIS",
+"confidence": "consensus",
+"note": ""
+},
+"10": {
+"key": "eur_armorica",
+"owner": "TRB",
+"confidence": "disputed",
+"note": "Breton chiefdoms; nominal Frankish overlordship."
+},
+"11": {
+"key": "eur_england",
+"owner": "ASX",
+"confidence": "approximate",
+"note": ""
+},
+"12": {
+"key": "eur_northumbria",
+"owner": "NOR",
+"confidence": "approximate",
+"note": "Highland Scotland is not under Northumbrian rule; resolution limit."
+},
+"13": {
+"key": "eur_britain_west",
+"owner": "BRY",
+"confidence": "approximate",
+"note": ""
+},
+"14": {
+"key": "eur_ireland",
+"owner": "IRL",
+"confidence": "approximate",
+"note": ""
+},
+"15": {
+"key": "eur_lombardy",
+"owner": "LOM",
+"confidence": "consensus",
+"note": ""
+},
+"16": {
+"key": "eur_ravenna",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"17": {
+"key": "eur_rome",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"18": {
+"key": "eur_benevento",
+"owner": "LOM",
+"confidence": "approximate",
+"note": "Byzantine south-east coast not represented."
+},
+"19": {
+"key": "eur_sicily",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"20": {
+"key": "eur_sardinia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"21": {
+"key": "eur_saxony",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"22": {
+"key": "eur_alamannia",
+"owner": "AUS",
+"confidence": "disputed",
+"note": "Frankish overlordship over autonomous duchies."
+},
+"23": {
+"key": "eur_scandinavia",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"24": {
+"key": "eur_baltic",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"25": {
+"key": "eur_pannonia",
+"owner": "AVR",
+"confidence": "consensus",
+"note": ""
+},
+"26": {
+"key": "eur_carpathia",
+"owner": "TRB",
+"confidence": "approximate",
+"note": "Slavic settlement under Avar overlordship."
+},
+"27": {
+"key": "eur_dalmatia",
+"owner": "BYZ",
+"confidence": "approximate",
+"note": ""
+},
+"28": {
+"key": "eur_epirus",
+"owner": "BYZ",
+"confidence": "approximate",
+"note": ""
+},
+"29": {
+"key": "eur_moesia",
+"owner": "BYZ",
+"confidence": "approximate",
+"note": "Contested frontier."
+},
+"30": {
+"key": "eur_scythia_minor",
+"owner": "BYZ",
+"confidence": "approximate",
+"note": "Contested frontier."
+},
+"31": {
+"key": "byz_constantinople",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"32": {
+"key": "byz_thrace",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"33": {
+"key": "byz_macedonia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"34": {
+"key": "byz_hellas",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"35": {
+"key": "byz_crete",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"36": {
+"key": "byz_bithynia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"37": {
+"key": "byz_asia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"38": {
+"key": "byz_galatia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"39": {
+"key": "byz_lycaonia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"40": {
+"key": "byz_lycia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"41": {
+"key": "byz_cilicia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"42": {
+"key": "byz_cappadocia",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"43": {
+"key": "byz_pontus",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"44": {
+"key": "byz_cyprus",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"45": {
+"key": "ind_sindh",
+"owner": "SND",
+"confidence": "consensus",
+"note": ""
+},
+"46": {
+"key": "ind_gandhara",
+"owner": "KAB",
+"confidence": "disputed",
+"note": ""
+},
+"47": {
+"key": "ind_punjab",
+"owner": "HAR",
+"confidence": "disputed",
+"note": ""
+},
+"48": {
+"key": "ind_kashmir",
+"owner": "KSH",
+"confidence": "approximate",
+"note": ""
+},
+"49": {
+"key": "ind_thanesar",
+"owner": "HAR",
+"confidence": "consensus",
+"note": ""
+},
+"50": {
+"key": "ind_kanyakubja",
+"owner": "HAR",
+"confidence": "consensus",
+"note": ""
+},
+"51": {
+"key": "ind_magadha",
+"owner": "LGU",
+"confidence": "approximate",
+"note": ""
+},
+"52": {
+"key": "ind_gauda",
+"owner": "GAU",
+"confidence": "approximate",
+"note": ""
+},
+"53": {
+"key": "ind_kamarupa",
+"owner": "KAM",
+"confidence": "approximate",
+"note": ""
+},
+"54": {
+"key": "ind_gujarat",
+"owner": "MAI",
+"confidence": "approximate",
+"note": ""
+},
+"55": {
+"key": "ind_malwa",
+"owner": "RAJ",
+"confidence": "approximate",
+"note": ""
+},
+"56": {
+"key": "ind_chalukya",
+"owner": "CLK",
+"confidence": "consensus",
+"note": ""
+},
+"57": {
+"key": "ind_vidarbha",
+"owner": "KAL",
+"confidence": "approximate",
+"note": ""
+},
+"58": {
+"key": "ind_andhra",
+"owner": "AKP",
+"confidence": "approximate",
+"note": ""
+},
+"59": {
+"key": "ind_tamil",
+"owner": "PAL",
+"confidence": "approximate",
+"note": "Pandya and Chola lands in the south are not separate at this resolution."
+},
+"60": {
+"key": "ind_kerala",
+"owner": "KER",
+"confidence": "approximate",
+"note": ""
+},
+"61": {
+"key": "ind_ceylon",
+"owner": "SRI",
+"confidence": "consensus",
+"note": ""
+},
+"62": {
+"key": "lev_antioch",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": "Sasanian conquest of the east begins in the 610s (event layer)."
+},
+"63": {
+"key": "lev_damascus",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"64": {
+"key": "lev_euphratensis",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"65": {
+"key": "lev_steppe",
+"owner": "BYZ",
+"confidence": "approximate",
+"note": "Arab clients; real control is thin."
+},
+"66": {
+"key": "lev_palestine",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"67": {
+"key": "lev_transjordan",
+"owner": "BYZ",
+"confidence": "approximate",
+"note": ""
+},
+"68": {
+"key": "lev_alexandria",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"69": {
+"key": "lev_pelusium",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"70": {
+"key": "lev_babylon",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"71": {
+"key": "lev_middle_egypt",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"72": {
+"key": "lev_thebaid",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"73": {
+"key": "lev_nubia",
+"owner": "NUB",
+"confidence": "approximate",
+"note": ""
+},
+"74": {
+"key": "lev_axum",
+"owner": "AXU",
+"confidence": "consensus",
+"note": ""
+},
+"75": {
+"key": "cas_sogdiana",
+"owner": "SOG",
+"confidence": "consensus",
+"note": "Under Western Turkic suzerainty."
+},
+"76": {
+"key": "cas_bukhara",
+"owner": "SOG",
+"confidence": "approximate",
+"note": ""
+},
+"77": {
+"key": "cas_khwarezm",
+"owner": "KHW",
+"confidence": "consensus",
+"note": ""
+},
+"78": {
+"key": "cas_ferghana",
+"owner": "FER",
+"confidence": "consensus",
+"note": ""
+},
+"79": {
+"key": "cas_chach",
+"owner": "CHH",
+"confidence": "consensus",
+"note": ""
+},
+"80": {
+"key": "cas_tokharistan",
+"owner": "TOK",
+"confidence": "approximate",
+"note": "Western Turkic overlordship."
+},
+"81": {
+"key": "cas_semirechye",
+"owner": "WTK",
+"confidence": "approximate",
+"note": ""
+},
+"82": {
+"key": "cas_otrar",
+"owner": "WTK",
+"confidence": "approximate",
+"note": ""
+},
+"83": {
+"key": "cas_turfan",
+"owner": "GAO",
+"confidence": "consensus",
+"note": ""
+},
+"84": {
+"key": "cas_kucha",
+"owner": "KUC",
+"confidence": "consensus",
+"note": ""
+},
+"85": {
+"key": "cas_kashgar",
+"owner": "SHU",
+"confidence": "consensus",
+"note": ""
+},
+"86": {
+"key": "cas_khotan",
+"owner": "KHO",
+"confidence": "consensus",
+"note": ""
+},
+"87": {
+"key": "chn_guanzhong",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"88": {
+"key": "chn_luoyang",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"89": {
+"key": "chn_hedong",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"90": {
+"key": "chn_hebei",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"91": {
+"key": "chn_youzhou",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"92": {
+"key": "chn_shandong",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"93": {
+"key": "chn_huainan",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"94": {
+"key": "chn_jiangnan",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"95": {
+"key": "chn_middle_yangtze",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"96": {
+"key": "chn_gan_xiang",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"97": {
+"key": "chn_sichuan",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"98": {
+"key": "chn_yunnan",
+"owner": "TRB",
+"confidence": "approximate",
+"note": "Outside direct Sui administration."
+},
+"99": {
+"key": "chn_lingnan",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"100": {
+"key": "chn_fujian",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"101": {
+"key": "chn_hexi",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"102": {
+"key": "chn_longyou",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+},
+"103": {
+"key": "chn_ordos",
+"owner": "SUI",
+"confidence": "approximate",
+"note": "Frontier zone contested with the Eastern Turks."
+},
+"104": {
+"key": "kor_goguryeo",
+"owner": "GOG",
+"confidence": "consensus",
+"note": ""
+},
+"105": {
+"key": "kor_baekje",
+"owner": "BAE",
+"confidence": "consensus",
+"note": ""
+},
+"106": {
+"key": "kor_silla",
+"owner": "SIL",
+"confidence": "consensus",
+"note": ""
+},
+"107": {
+"key": "irn_khuzestan",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"108": {
+"key": "irn_fars",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"109": {
+"key": "irn_kerman",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"110": {
+"key": "irn_sistan",
+"owner": "SAS",
+"confidence": "approximate",
+"note": ""
+},
+"111": {
+"key": "irn_media",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"112": {
+"key": "irn_isfahan",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"113": {
+"key": "irn_rayy",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"114": {
+"key": "irn_azerbaijan",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"115": {
+"key": "irn_tabaristan",
+"owner": "SAS",
+"confidence": "approximate",
+"note": "Local autonomy."
+},
+"116": {
+"key": "irn_nishapur",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"117": {
+"key": "irn_marw",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"118": {
+"key": "arb_hejaz",
+"owner": "TRB",
+"confidence": "consensus",
+"note": "Tribal oligarchies and caravan cities."
+},
+"119": {
+"key": "arb_najd",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"120": {
+"key": "arb_hail",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"121": {
+"key": "arb_dumat",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"122": {
+"key": "arb_asir",
+"owner": "TRB",
+"confidence": "disputed",
+"note": "Najran area may have been under Sasanian-backed Yemen."
+},
+"123": {
+"key": "arb_yemen",
+"owner": "SAS",
+"confidence": "approximate",
+"note": ""
+},
+"124": {
+"key": "arb_hadramawt",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"125": {
+"key": "arb_oman",
+"owner": "SAS",
+"confidence": "approximate",
+"note": ""
+},
+"126": {
+"key": "arb_hasa",
+"owner": "SAS",
+"confidence": "approximate",
+"note": ""
+},
+"127": {
+"key": "mag_africa",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"128": {
+"key": "mag_numidia",
+"owner": "BYZ",
+"confidence": "approximate",
+"note": ""
+},
+"129": {
+"key": "mag_mauretania",
+"owner": "BER",
+"confidence": "approximate",
+"note": ""
+},
+"130": {
+"key": "mag_tripolitania",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"131": {
+"key": "mag_cyrenaica",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"132": {
+"key": "mag_fezzan",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"133": {
+"key": "mes_asoristan",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"134": {
+"key": "mes_hira",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"135": {
+"key": "mes_meshan",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"136": {
+"key": "mes_adiabene",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"137": {
+"key": "mes_jazira",
+"owner": "SAS",
+"confidence": "approximate",
+"note": "Border with Byzantine Dara and Amida is simplified."
+},
+"138": {
+"key": "mes_garmai",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"139": {
+"key": "cau_armenia_byz",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"140": {
+"key": "cau_persarmenia",
+"owner": "SAS",
+"confidence": "consensus",
+"note": ""
+},
+"141": {
+"key": "cau_iberia",
+"owner": "GEO",
+"confidence": "approximate",
+"note": "Under Sasanian or Byzantine influence at different times."
+},
+"142": {
+"key": "cau_albania",
+"owner": "SAS",
+"confidence": "approximate",
+"note": "Client kingdom; vassalage modelled in a later milestone."
+},
+"143": {
+"key": "pon_crimea",
+"owner": "BYZ",
+"confidence": "consensus",
+"note": ""
+},
+"144": {
+"key": "pon_dnieper",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"145": {
+"key": "pon_volga",
+"owner": "WTK",
+"confidence": "disputed",
+"note": ""
+},
+"146": {
+"key": "ste_mongolia",
+"owner": "ETK",
+"confidence": "approximate",
+"note": ""
+},
+"147": {
+"key": "ste_manchuria",
+"owner": "TRB",
+"confidence": "approximate",
+"note": ""
+},
+"148": {
+"key": "tib_yarlung",
+"owner": "TIB",
+"confidence": "approximate",
+"note": ""
+},
+"149": {
+"key": "tib_tuyuhun",
+"owner": "TUY",
+"confidence": "consensus",
+"note": ""
+},
+"150": {
+"key": "sea_jiaozhi",
+"owner": "SUI",
+"confidence": "consensus",
+"note": ""
+}
+}
+}

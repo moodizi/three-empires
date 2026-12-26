@@ -1,0 +1,398 @@
+{
+"format": "three-empires-countries",
+"version": 1,
+"countries": [
+{
+"tag": "BYZ",
+"name": "Byzantine (Eastern Roman) Empire",
+"kind": "empire",
+"color": "#6b3fa0",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "SAS",
+"name": "Sasanian Empire",
+"kind": "empire",
+"color": "#1f9e89",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "VIS",
+"name": "Visigothic Kingdom",
+"kind": "kingdom",
+"color": "#d4a017",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "NEU",
+"name": "Neustria",
+"kind": "kingdom",
+"color": "#3a6ea5",
+"confidence": "consensus",
+"note": "Frankish sub-kingdom."
+},
+{
+"tag": "AUS",
+"name": "Austrasia",
+"kind": "kingdom",
+"color": "#4f8fcf",
+"confidence": "consensus",
+"note": "Frankish sub-kingdom."
+},
+{
+"tag": "BUR",
+"name": "Burgundy",
+"kind": "kingdom",
+"color": "#2b4c7e",
+"confidence": "consensus",
+"note": "Frankish sub-kingdom."
+},
+{
+"tag": "LOM",
+"name": "Lombard Kingdom",
+"kind": "kingdom",
+"color": "#7a9e3a",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "ASX",
+"name": "Anglo-Saxon Kingdoms",
+"kind": "confederation",
+"color": "#b5651d",
+"confidence": "approximate",
+"note": "Several kingdoms merged at this resolution."
+},
+{
+"tag": "NOR",
+"name": "Northumbria",
+"kind": "kingdom",
+"color": "#8b4a2b",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "BRY",
+"name": "British Kingdoms",
+"kind": "confederation",
+"color": "#c2788a",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "IRL",
+"name": "Irish Kingdoms",
+"kind": "confederation",
+"color": "#2e8b3d",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "AVR",
+"name": "Avar Khaganate",
+"kind": "khaganate",
+"color": "#a83232",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "WTK",
+"name": "Western Turkic Khaganate",
+"kind": "khaganate",
+"color": "#e08e0b",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "ETK",
+"name": "Eastern Turkic Khaganate",
+"kind": "khaganate",
+"color": "#8e5b2b",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "SUI",
+"name": "Sui Dynasty",
+"kind": "empire",
+"color": "#c0392b",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "GOG",
+"name": "Goguryeo",
+"kind": "kingdom",
+"color": "#d35490",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "BAE",
+"name": "Baekje",
+"kind": "kingdom",
+"color": "#e0a0c0",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "SIL",
+"name": "Silla",
+"kind": "kingdom",
+"color": "#6fa8dc",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "TUY",
+"name": "Tuyuhun",
+"kind": "khaganate",
+"color": "#7d6608",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "TIB",
+"name": "Yarlung Tibet",
+"kind": "kingdom",
+"color": "#b03a8f",
+"confidence": "approximate",
+"note": "Early Yarlung state; poorly documented before the 620s."
+},
+{
+"tag": "KSH",
+"name": "Kashmir",
+"kind": "kingdom",
+"color": "#5dade2",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "SND",
+"name": "Rai Sindh",
+"kind": "kingdom",
+"color": "#e67e22",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "KAB",
+"name": "Gandhara and Kabul rulers",
+"kind": "principalities",
+"color": "#af7ac5",
+"confidence": "disputed",
+"note": ""
+},
+{
+"tag": "HAR",
+"name": "Pushyabhuti Kingdom (Thanesar and Kanyakubja)",
+"kind": "kingdom",
+"color": "#f1c40f",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "LGU",
+"name": "Later Guptas of Magadha",
+"kind": "kingdom",
+"color": "#48c9b0",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "GAU",
+"name": "Gauda",
+"kind": "kingdom",
+"color": "#58d68d",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "KAM",
+"name": "Kamarupa",
+"kind": "kingdom",
+"color": "#82e0aa",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "MAI",
+"name": "Maitraka Kingdom of Valabhi",
+"kind": "kingdom",
+"color": "#f5b041",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "RAJ",
+"name": "Malwa and Rajasthan principalities",
+"kind": "principalities",
+"color": "#dc7633",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "CLK",
+"name": "Chalukya Kingdom of Badami",
+"kind": "kingdom",
+"color": "#ec7063",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "KAL",
+"name": "Kalachuri Kingdom",
+"kind": "kingdom",
+"color": "#cd6155",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "AKP",
+"name": "Andhra and Kalinga principalities",
+"kind": "principalities",
+"color": "#bb8fce",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "PAL",
+"name": "Pallava Kingdom",
+"kind": "kingdom",
+"color": "#7fb3d5",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "KER",
+"name": "Kerala principalities",
+"kind": "principalities",
+"color": "#76d7c4",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "SRI",
+"name": "Anuradhapura Kingdom",
+"kind": "kingdom",
+"color": "#f7dc6f",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "GAO",
+"name": "Gaochang",
+"kind": "kingdom",
+"color": "#7e8cc0",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "KUC",
+"name": "Kucha",
+"kind": "kingdom",
+"color": "#d7bde2",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "SHU",
+"name": "Shule (Kashgar)",
+"kind": "kingdom",
+"color": "#f9e79f",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "KHO",
+"name": "Khotan",
+"kind": "kingdom",
+"color": "#abebc6",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "SOG",
+"name": "Sogdian city-states",
+"kind": "city_states",
+"color": "#f0b27a",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "KHW",
+"name": "Khwarezm",
+"kind": "kingdom",
+"color": "#2e86c1",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "FER",
+"name": "Ferghana",
+"kind": "kingdom",
+"color": "#f8c471",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "CHH",
+"name": "Chach",
+"kind": "city_states",
+"color": "#d98880",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "TOK",
+"name": "Tokharistan principalities",
+"kind": "principalities",
+"color": "#c39bd3",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "AXU",
+"name": "Kingdom of Aksum",
+"kind": "kingdom",
+"color": "#117a65",
+"confidence": "consensus",
+"note": ""
+},
+{
+"tag": "NUB",
+"name": "Nubian kingdoms",
+"kind": "kingdom",
+"color": "#b9770e",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "BER",
+"name": "Berber kingdoms",
+"kind": "confederation",
+"color": "#a04000",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "GEO",
+"name": "Georgian principalities",
+"kind": "principalities",
+"color": "#1abc9c",
+"confidence": "approximate",
+"note": ""
+},
+{
+"tag": "TRB",
+"name": "Stateless and tribal lands",
+"kind": "stateless",
+"color": "#9e9e9e",
+"confidence": "approximate",
+"note": "No central state at this resolution; tribal confederations may form polities during play."
+}
+]
+}

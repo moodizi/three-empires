@@ -1,0 +1,165 @@
+{
+ "bounds": [
+  -12.0,
+  5.0,
+  135.0,
+  60.0
+ ],
+ "inputs": {
+  "ne_10m_land": {
+   "features": 11,
+   "kept": 1271
+  },
+  "ne_10m_minor_islands": {
+   "features": 2795,
+   "kept": 482
+  },
+  "ne_10m_lakes": {
+   "features": 1355,
+   "kept": 398
+  },
+  "ne_10m_lakes_europe": {
+   "features": 767,
+   "kept": 446
+  },
+  "ne_10m_rivers_lake_centerlines": {
+   "features": 1455,
+   "kept": 915
+  },
+  "ne_10m_rivers_europe": {
+   "features": 1325,
+   "kept": 1187
+  },
+  "ne_10m_geography_regions_polys": {
+   "features": 1047,
+   "kept": 630
+  },
+  "ne_10m_populated_places_simple": {
+   "features": 7342,
+   "kept": 3293
+  }
+ },
+ "outputs": {
+  "land": {
+   "items": 1753,
+   "bytes": 446280
+  },
+  "lakes": {
+   "items": 841,
+   "bytes": 264407
+  },
+  "rivers": {
+   "items": 2091,
+   "bytes": 685828
+  },
+  "regions": {
+   "items": 630,
+   "bytes": 438693
+  },
+  "places": {
+   "items": 3293,
+   "bytes": 550972
+  }
+ },
+ "reservoirs_flagged": [
+  "(unnamed)",
+  "Ataturk Barajt",
+  "Baidagang Shuiku",
+  "Bhadra Reservoir",
+  "Bhumphol K. K. Nam",
+  "Bratsk Reservoir",
+  "Buhayrat al-Assad",
+  "Buhayrat ath Tharthar",
+  "Chao Nen Dam",
+  "Cheboksary Reservoir",
+  "Danjiangkou Shuiku",
+  "Embalse de Buend\u00eda",
+  "Embalse de Cala",
+  "Embalse de Entrepeas",
+  "Embalse de Garc\u00eda de Sola",
+  "Embalse de Orellana",
+  "Gandhi Sagar Dam",
+  "Gobind Sagar Reservoir",
+  "Gorky Reservoir",
+  "Guanting Shuiku",
+  "Hinakud Dam",
+  "Ivankovo Reservoir",
+  "Kainji Reservoir",
+  "Kakhovka Reservoir",
+  "Kama Reservoir",
+  "Kapchagay Reservoir",
+  "Kaptai Lake",
+  "Kauno marios",
+  "Keban Baraji",
+  "Khashm el Girba Dam",
+  "Kiev Reservoir",
+  "Kostroma Reservoir",
+  "Krasnodarsk Reservoir",
+  "Krasnoyarsk Reservoir",
+  "Kremenchuk Reservoir",
+  "Krishna Raja Sagar",
+  "Lac de Buyo",
+  "Lac de Kossou",
+  "Lake Habbaniyah",
+  "Lake Il'Men'",
+  "Lake Nasser",
+  "Lake Volta",
+  "Lake Zaysan",
+  "Lough Mask",
+  "Lundevatnet",
+  "M'Bakaou Reservoir",
+  "Mingevir Reservoir",
+  "Nagarjuna Sagar Dam",
+  "Nam Ngum Reservoir",
+  "Nizhnekamsk Reservoir",
+  "Novosibirsk Reservoir",
+  "Obanbori Qayroqum",
+  "Ozero Kubenskoye",
+  "Roseires Reservoir",
+  "Rybinsk Reservoir",
+  "Saksak Dagi",
+  "Samara Reservoir",
+  "Saratov Reservoir",
+  "Senanayake Samudra",
+  "Shardara Bgeni",
+  "Sheksinskoe Reservoir",
+  "Siri Kit Dam",
+  "Stanley Reservoir",
+  "Supung Reservoir",
+  "Tarbela Dam",
+  "Toktogul Suu Saktagychy",
+  "Tsimlyansk Reservoir",
+  "Tungabhadra",
+  "Ubolratna Reservoir",
+  "Uglich Reservoir",
+  "Ust-Ilimsk Reservoir",
+  "Veselovskoe Reservoir",
+  "Volgograd Reservoir",
+  "Votkinsk Reservoir",
+  "Xinanjiang Shuiku",
+  "Xinfengjiang Shuiku",
+  "Zeya Reservoir"
+ ],
+ "dedupe": {
+  "lakes_europe_dropped": 3,
+  "rivers_europe_dropped": 11,
+  "lake_names": [
+   "Lago di Como",
+   "Lago di Bolsena",
+   "Lago di Bracciano"
+  ],
+  "river_names": [
+   null,
+   null,
+   "Ilovlya",
+   null,
+   null,
+   "Tohma",
+   null,
+   "Ti\u00e9tar",
+   null,
+   "Volga",
+   null
+  ]
+ }
+}

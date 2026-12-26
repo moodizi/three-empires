@@ -1,0 +1,57 @@
+{
+ "_doc": "Source registry. Every geographic or political record cites source ids from here and carries a confidence level.",
+ "confidence_levels": {
+  "documented": "Attested in primary sources or undisputed in scholarship (e.g. Sui dynasty rules China in 610).",
+  "consensus": "Broad scholarly agreement on the general picture, details approximate.",
+  "disputed": "Serious scholarly disagreement; the game picks one reading and flags it.",
+  "approximate": "Reasonable placement for gameplay; boundaries or numbers are our own estimate.",
+  "conjectural": "Plausible but poorly evidenced; flagged in UI as uncertain."
+ },
+ "sources": [
+  {
+   "id": "NE10",
+   "title": "Natural Earth 1:10m physical and cultural vectors",
+   "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "license": "Public domain",
+   "use": "Modern geography reference: coastlines, lakes, rivers, named regions, populated places. Never used as 610 AD political borders.",
+   "version": "Files received from the project owner on 2026-12-19, WGS84 (CRS84) GeoJSON. Contains min_zoom/min_label fields, so Natural Earth 4.x or later. Exact release not stated inside the files; not recorded further.",
+   "files_imported": [
+    "ne_10m_land",
+    "ne_10m_minor_islands",
+    "ne_10m_lakes_europe",
+    "ne_10m_rivers_lake_centerlines",
+    "ne_10m_rivers_europe",
+    "ne_10m_populated_places_simple",
+    "ne_10m_geography_regions_polys",
+    "ne_10m_lakes"
+   ],
+   "files_missing": [],
+   "caveat": "Modern geography. Some features differ from c. 610: Aral Sea extent, head of the Persian Gulf and Tigris-Euphrates delta, Nile/Po/Yellow River deltas and courses. Handled later by a confidence-tagged historical overrides layer."
+  },
+  {
+   "id": "BARRINGTON",
+   "title": "Barrington Atlas of the Greek and Roman World (Talbert, ed., 2000)",
+   "use": "Ancient place names and locations, Mediterranean world. To be consulted per record before marking documented.",
+   "status": "candidate, not yet consulted in this project"
+  },
+  {
+   "id": "TIB",
+   "title": "Tabula Imperii Byzantini (Austrian Academy of Sciences)",
+   "use": "Byzantine regional geography.",
+   "status": "candidate, not yet consulted in this project"
+  },
+  {
+   "id": "CHIII",
+   "title": "Cambridge History of China vol. 3: Sui and T'ang (Twitchett, ed.)",
+   "use": "Sui/Tang administrative geography.",
+   "status": "candidate, not yet consulted in this project"
+  },
+  {
+   "id": "CHIR",
+   "title": "Cambridge History of Iran vol. 3(1): Seleucid, Parthian and Sasanian Periods (Yarshater, ed.)",
+   "use": "Sasanian provinces.",
+   "status": "candidate, not yet consulted in this project"
+  }
+ ],
+ "_note": "Entries marked 'candidate' are the references we intend to check against; no province record may claim 'documented' for a boundary or name until the specific source has actually been checked."
+}

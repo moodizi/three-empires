@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d130a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Three Empires">
+<title>Three Empires</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="map" aria-label="Map of the world, 610 AD"></canvas>
+  <div class="vignette"></div>
+
+  <header id="topbar">
+    <div class="brand">
+      <svg class="crest" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8"/><circle cx="21" cy="12" r="8"/><circle cx="16" cy="21" r="8"/></svg>
+      <span class="title">Three Empires</span>
+    </div>
+    <div class="clock"><div id="date">1 January 610 AD</div><div id="speeds" role="group" aria-label="Time speed"></div></div>
+    <button id="menuBtn" class="iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <nav id="layers" aria-label="Map layers">
+    <button id="polBtn" class="layer" aria-label="List of polities"><svg viewBox="0 0 24 24"><path d="M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><span>Polities</span></button>
+    <button class="layer" data-layer="political" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 4v17M5 5h11l-2 4 2 4H5"/></svg><span>Political</span></button>
+    <button class="layer" data-layer="terrain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 19l6-10 4 6 3-4 7 8z"/></svg><span>Terrain</span></button>
+    <button class="layer" data-layer="trade" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Trade</span></button>
+  </nav>
+
+  <div id="zoomctl">
+    <button id="zin" class="roundbtn" aria-label="Zoom in">+</button>
+    <button id="zout" class="roundbtn" aria-label="Zoom out">&minus;</button>
+    <button id="zhome" class="roundbtn" aria-label="Show whole map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+
+  <div id="focusBar" class="hidden"><span>Highlighting <b id="focusName"></b></span><button id="focusClear" aria-label="Clear highlight">&#10005;</button></div>
+
+  <aside id="tradeLegend" class="card hidden" aria-label="Trade legend">
+    <h4>Trade routes</h4>
+    <div class="lg"><i class="l land"></i>Overland, carrying trade</div>
+    <div class="lg"><i class="l sea"></i>Sea lane, carrying trade</div>
+    <div class="lg"><i class="l major"></i>Major corridor, idle</div>
+    <div class="lg"><i class="l std"></i>Standard route, idle</div>
+    <div class="lg"><i class="l minor"></i>Minor route, idle</div>
+    <div class="lg"><i class="l shut"></i>Closed</div>
+    <details><summary>About these lines</summary><p class="sm dim">Major corridors are the top quarter of routes by modelled capacity; a pale centre line marks them when busy. Width grows with flow. Reddening = insecurity. Links are schematic connections between trade nodes, not surveyed roads. Flows come from placeholder test demands, not an economy.</p></details>
+    <h4>Recent route changes</h4><ul id="tradeShifts"></ul>
+  </aside>
+
+  <section id="panel" class="sheet hidden" aria-live="polite">
+    <div id="panelHead"><button id="grab" aria-label="Expand or collapse details"><span class="bar"></span></button><span id="panelTitle"></span><button id="panelClose" class="iconbtn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="panelBody"></div>
+  </section>
+
+  <div id="modal" class="hidden"><div class="mcard"><div class="mhead"><h3 id="modalTitle"></h3><button id="modalClose" class="iconbtn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="modalBody"></div></div></div>
+  <div id="toast" role="status"></div>
+  <div id="loading"><svg class="crest big" viewBox="0 0 32 32"><circle cx="11" cy="12" r="8"/><circle cx="21" cy="12" r="8"/><circle cx="16" cy="21" r="8"/></svg><div>Three Empires</div><small>Loading map&hellip;</small></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

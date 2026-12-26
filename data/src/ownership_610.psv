@@ -1,0 +1,151 @@
+# key|owner|confidence|note   (scenario: 610 AD start. Ownership is separate from geometry.)
+eur_gallaecia|VIS|consensus|
+eur_tarraconensis|VIS|consensus|
+eur_toledo|VIS|consensus|
+eur_baetica|VIS|approximate|Byzantine enclave of Spania not represented.
+eur_neustria|NEU|consensus|
+eur_austrasia|AUS|consensus|
+eur_burgundy|BUR|consensus|
+eur_aquitaine|BUR|disputed|Frankish kings shared Aquitaine; assignment is a placeholder.
+eur_septimania|VIS|consensus|
+eur_armorica|TRB|disputed|Breton chiefdoms; nominal Frankish overlordship.
+eur_england|ASX|approximate|
+eur_northumbria|NOR|approximate|Highland Scotland is not under Northumbrian rule; resolution limit.
+eur_britain_west|BRY|approximate|
+eur_ireland|IRL|approximate|
+eur_lombardy|LOM|consensus|
+eur_ravenna|BYZ|consensus|
+eur_rome|BYZ|consensus|
+eur_benevento|LOM|approximate|Byzantine south-east coast not represented.
+eur_sicily|BYZ|consensus|
+eur_sardinia|BYZ|consensus|
+eur_saxony|TRB|approximate|
+eur_alamannia|AUS|disputed|Frankish overlordship over autonomous duchies.
+eur_scandinavia|TRB|approximate|
+eur_baltic|TRB|approximate|
+eur_pannonia|AVR|consensus|
+eur_carpathia|TRB|approximate|Slavic settlement under Avar overlordship.
+eur_dalmatia|BYZ|approximate|
+eur_epirus|BYZ|approximate|
+eur_moesia|BYZ|approximate|Contested frontier.
+eur_scythia_minor|BYZ|approximate|Contested frontier.
+byz_constantinople|BYZ|consensus|
+byz_thrace|BYZ|consensus|
+byz_macedonia|BYZ|consensus|
+byz_hellas|BYZ|consensus|
+byz_crete|BYZ|consensus|
+byz_bithynia|BYZ|consensus|
+byz_asia|BYZ|consensus|
+byz_galatia|BYZ|consensus|
+byz_lycaonia|BYZ|consensus|
+byz_lycia|BYZ|consensus|
+byz_cilicia|BYZ|consensus|
+byz_cappadocia|BYZ|consensus|
+byz_pontus|BYZ|consensus|
+byz_cyprus|BYZ|consensus|
+ind_sindh|SND|consensus|
+ind_gandhara|KAB|disputed|
+ind_punjab|HAR|disputed|
+ind_kashmir|KSH|approximate|
+ind_thanesar|HAR|consensus|
+ind_kanyakubja|HAR|consensus|
+ind_magadha|LGU|approximate|
+ind_gauda|GAU|approximate|
+ind_kamarupa|KAM|approximate|
+ind_gujarat|MAI|approximate|
+ind_malwa|RAJ|approximate|
+ind_chalukya|CLK|consensus|
+ind_vidarbha|KAL|approximate|
+ind_andhra|AKP|approximate|
+ind_tamil|PAL|approximate|Pandya and Chola lands in the south are not separate at this resolution.
+ind_kerala|KER|approximate|
+ind_ceylon|SRI|consensus|
+lev_antioch|BYZ|consensus|Sasanian conquest of the east begins in the 610s (event layer).
+lev_damascus|BYZ|consensus|
+lev_euphratensis|BYZ|consensus|
+lev_steppe|BYZ|approximate|Arab clients; real control is thin.
+lev_palestine|BYZ|consensus|
+lev_transjordan|BYZ|approximate|
+lev_alexandria|BYZ|consensus|
+lev_pelusium|BYZ|consensus|
+lev_babylon|BYZ|consensus|
+lev_middle_egypt|BYZ|consensus|
+lev_thebaid|BYZ|consensus|
+lev_nubia|NUB|approximate|
+lev_axum|AXU|consensus|
+cas_sogdiana|SOG|consensus|Under Western Turkic suzerainty.
+cas_bukhara|SOG|approximate|
+cas_khwarezm|KHW|consensus|
+cas_ferghana|FER|consensus|
+cas_chach|CHH|consensus|
+cas_tokharistan|TOK|approximate|Western Turkic overlordship.
+cas_semirechye|WTK|approximate|
+cas_otrar|WTK|approximate|
+cas_turfan|GAO|consensus|
+cas_kucha|KUC|consensus|
+cas_kashgar|SHU|consensus|
+cas_khotan|KHO|consensus|
+chn_guanzhong|SUI|consensus|
+chn_luoyang|SUI|consensus|
+chn_hedong|SUI|consensus|
+chn_hebei|SUI|consensus|
+chn_youzhou|SUI|consensus|
+chn_shandong|SUI|consensus|
+chn_huainan|SUI|consensus|
+chn_jiangnan|SUI|consensus|
+chn_middle_yangtze|SUI|consensus|
+chn_gan_xiang|SUI|consensus|
+chn_sichuan|SUI|consensus|
+chn_yunnan|TRB|approximate|Outside direct Sui administration.
+chn_lingnan|SUI|consensus|
+chn_fujian|SUI|consensus|
+chn_hexi|SUI|consensus|
+chn_longyou|SUI|consensus|
+chn_ordos|SUI|approximate|Frontier zone contested with the Eastern Turks.
+kor_goguryeo|GOG|consensus|
+kor_baekje|BAE|consensus|
+kor_silla|SIL|consensus|
+irn_khuzestan|SAS|consensus|
+irn_fars|SAS|consensus|
+irn_kerman|SAS|consensus|
+irn_sistan|SAS|approximate|
+irn_media|SAS|consensus|
+irn_isfahan|SAS|consensus|
+irn_rayy|SAS|consensus|
+irn_azerbaijan|SAS|consensus|
+irn_tabaristan|SAS|approximate|Local autonomy.
+irn_nishapur|SAS|consensus|
+irn_marw|SAS|consensus|
+arb_hejaz|TRB|consensus|Tribal oligarchies and caravan cities.
+arb_najd|TRB|approximate|
+arb_hail|TRB|approximate|
+arb_dumat|TRB|approximate|
+arb_asir|TRB|disputed|Najran area may have been under Sasanian-backed Yemen.
+arb_yemen|SAS|approximate|
+arb_hadramawt|TRB|approximate|
+arb_oman|SAS|approximate|
+arb_hasa|SAS|approximate|
+mag_africa|BYZ|consensus|
+mag_numidia|BYZ|approximate|
+mag_mauretania|BER|approximate|
+mag_tripolitania|BYZ|consensus|
+mag_cyrenaica|BYZ|consensus|
+mag_fezzan|TRB|approximate|
+mes_asoristan|SAS|consensus|
+mes_hira|SAS|consensus|
+mes_meshan|SAS|consensus|
+mes_adiabene|SAS|consensus|
+mes_jazira|SAS|approximate|Border with Byzantine Dara and Amida is simplified.
+mes_garmai|SAS|consensus|
+cau_armenia_byz|BYZ|consensus|
+cau_persarmenia|SAS|consensus|
+cau_iberia|GEO|approximate|Under Sasanian or Byzantine influence at different times.
+cau_albania|SAS|approximate|Client kingdom; vassalage modelled in a later milestone.
+pon_crimea|BYZ|consensus|
+pon_dnieper|TRB|approximate|
+pon_volga|WTK|disputed|
+ste_mongolia|ETK|approximate|
+ste_manchuria|TRB|approximate|
+tib_yarlung|TIB|approximate|
+tib_tuyuhun|TUY|consensus|
+sea_jiaozhi|SUI|consensus|

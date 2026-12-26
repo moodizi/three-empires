@@ -1,0 +1,153 @@
+# key|name|region|terrain|seed_lon|seed_lat|seat|reach_deg|basis|confidence|note
+# basis: P=physical G=political/administrative S=settlement T=trade. confidence: consensus|approximate|disputed|conjectural (never 'documented' until a source is checked).
+# Seeds are placed near historical seats; seat is informational. reach_deg limits how far a province can spread (out-of-scope land stays unassigned).
+eur_gallaecia|Gallaecia and Cantabria|EUR|hills|-7.8|42.0|Bracara (Braga)|3.5|PGS|approximate|Former Suebic kingdom, Visigothic since 585; Basque and Cantabrian fringes only loosely held.
+eur_tarraconensis|Tarraconensis (Ebro and Catalonia)|EUR|plain|-0.9|41.6|Caesaraugusta (Zaragoza)|4|PGT|approximate|Visigothic north-east; Mediterranean ports.
+eur_toledo|Carpetania and Lusitania (Toledo)|EUR|plateau|-4.0|39.5|Toletum (Toledo)|4|PGS|consensus|Toledo was the Visigothic royal seat in this period.
+eur_baetica|Baetica and Spania|EUR|plain|-5.9|37.6|Hispalis (Seville)|3.5|PGST|approximate|Includes the Byzantine province of Spania on the south-east coast (held into the 620s, approximate), not separable at this resolution.
+eur_neustria|Neustria (Paris and Soissons)|EUR|plain|2.4|49.0|Paris|3|PGS|consensus|Frankish sub-kingdom.
+eur_austrasia|Austrasia (Metz, Reims, Rhineland)|EUR|hills|5.5|49.6|Metz|3.5|PGS|approximate|Frankish sub-kingdom; royal residences moved between cities.
+eur_burgundy|Burgundy and Provence (Rhone corridor)|EUR|river|4.8|45.8|Lugdunum (Lyon)|3|PGT|approximate|Marseille and Arles anchor Mediterranean trade.
+eur_aquitaine|Aquitaine and Gascony|EUR|plain|0.3|44.3|Burdigala and Tolosa|4|PGS|disputed|Divided between Frankish kings; Gascon (Vasconic) autonomy.
+eur_septimania|Septimania (Narbonne)|EUR|coast|2.9|43.2|Narbo (Narbonne)|2|PGT|consensus|Visigothic Gaul.
+eur_armorica|Armorica (Brittany)|EUR|coast|-2.8|48.1|Vannes and Rennes|2.5|PS|disputed|Breton settlements; Frankish overlordship nominal.
+eur_england|Southern and Midland England|EUR|plain|-1.0|52.0|Canterbury and London|3|PGS|approximate|Anglo-Saxon kingdoms (Kent, Wessex, Essex, East Anglia, Mercia) merged at this resolution.
+eur_northumbria|Northumbria and the North|EUR|hills|-1.8|54.8|Bamburgh and York|3.5|PG|approximate|Bernicia and Deira; Lowland Scotland. Highlands not separated.
+eur_britain_west|Wales and the British West|EUR|hills|-3.8|52.4|Deganwy (Gwynedd)|3|PG|approximate|Welsh kingdoms, Dumnonia, Cumbria.
+eur_ireland|Ireland|EUR|island|-7.8|53.2|Tara|3.5|PGS|consensus|Gaelic kingdoms under a nominal high kingship.
+eur_lombardy|Lombard Po Valley|EUR|plain|9.5|45.3|Ticinum (Pavia) and Mediolanum (Milan)|3|PGS|consensus|Lombard kingdom; Friuli duchy at Cividale.
+eur_ravenna|Exarchate of Ravenna|EUR|plain|12.2|44.4|Ravenna|2|PGST|consensus|Byzantine; Pentapolis and Venetian lagoon coast.
+eur_rome|Rome and Naples|EUR|coast|12.6|41.8|Rome|2.5|PGS|consensus|Byzantine duchy of Rome and Naples.
+eur_benevento|Spoleto and Benevento|EUR|hills|14.8|41.2|Beneventum|3|PG|approximate|Lombard southern duchies; Byzantine Apulia, Calabria and Otranto not separable here.
+eur_sicily|Sicily|EUR|island|14.2|37.5|Syracuse|2|PGS|consensus|Byzantine.
+eur_sardinia|Sardinia and Corsica|EUR|island|9.0|40.0|Caralis (Cagliari)|2|PGS|consensus|Byzantine; Corsica attaches by island rule.
+eur_saxony|Frisia and Saxony|EUR|plain|9.0|53.0|(tribal)|3.5|P|approximate|Frisian and Saxon tribal lands under Frankish pressure.
+eur_alamannia|Alamannia, Bavaria and Thuringia|EUR|hills|11.0|48.7|Augsburg region|4|PG|approximate|Autonomous duchies under Frankish overlordship; assigned to Austrasia as a simplification.
+eur_scandinavia|Southern Scandinavia|EUR|forest|13.0|57.5|(tribal)|5|P|approximate|Jutland, Danish isles, Gotaland.
+eur_baltic|Baltic and Vistula lands|EUR|forest|20.0|52.5|(tribal)|6|P|approximate|Slavic and Baltic tribes in the Vistula-Oder basin.
+eur_pannonia|Avar Pannonia|EUR|plain|19.5|47.0|(Avar ring camps)|3|PS|approximate|Avar Khaganate heartland between Danube and Tisza.
+eur_carpathia|Carpathians and Dacia|EUR|hills|25.0|46.0|(tribal)|4|P|approximate|Slavic settlements under Avar overlordship; Transylvania and Wallachia.
+eur_dalmatia|Dalmatia|EUR|hills|16.5|43.8|Salona|2.5|PGS|approximate|Byzantine coast; interior under Avar and Slav pressure in this period.
+eur_epirus|Epirus and Illyria|EUR|mountain|20.0|40.8|Dyrrhachium|2.5|PGT|approximate|Western terminus of the Via Egnatia.
+eur_moesia|Moesia and Dardania|EUR|hills|22.0|43.4|Naissus and Serdica|3|PG|approximate|Byzantine Danube frontier under Slav and Avar pressure.
+eur_scythia_minor|Scythia Minor and Lower Moesia|EUR|plain|27.5|44.0|Tomis and Marcianopolis|2.5|PGT|approximate|Black Sea west coast and Danube delta.
+byz_constantinople|Constantinople|BYZ|coast|28.98|41.1|Constantinople|1|PGST|consensus|Imperial capital.
+byz_thrace|Thrace|BYZ|plain|26.5|41.5|Adrianople|2|PGS|consensus|Capital hinterland.
+byz_macedonia|Macedonia and Thessaly|BYZ|hills|22.5|40.5|Thessalonica|2|PGT|consensus|Second city of the Balkans; Via Egnatia.
+byz_hellas|Hellas and Peloponnese|BYZ|hills|22.4|37.9|Corinth and Athens|2.5|PGS|approximate|Slavic infiltration begins in this period.
+byz_crete|Crete and the Aegean|BYZ|island|24.9|35.2|Gortyn|2|PGS|consensus|Aegean islands attach by island rule.
+byz_bithynia|Bithynia and Paphlagonia|BYZ|hills|30.5|40.5|Nicomedia|2.5|PGS|consensus|
+byz_asia|Asia (Aegean Anatolia)|BYZ|coast|28.0|38.3|Ephesus|2.5|PGST|consensus|
+byz_galatia|Galatia and Phrygia|BYZ|plateau|32.0|39.5|Ancyra|3|PGS|consensus|
+byz_lycaonia|Lycaonia and Pisidia|BYZ|plateau|32.5|37.9|Iconium|2.5|PS|approximate|
+byz_lycia|Lycia and Pamphylia|BYZ|coast|30.8|36.9|Attalia|2|PGT|approximate|
+byz_cilicia|Cilicia and Isauria|BYZ|mountain|35.0|37.0|Tarsus|2|PGT|consensus|
+byz_cappadocia|Cappadocia|BYZ|plateau|35.5|38.6|Caesarea Mazaca|3|PGS|consensus|
+byz_pontus|Pontus and Armenia Minor|BYZ|mountain|38.5|40.6|Trapezus (Trebizond)|3|PGT|consensus|
+byz_cyprus|Cyprus|BYZ|island|33.4|35.0|Constantia (Salamis)|1.5|PGST|consensus|
+ind_sindh|Sindh|IND|river|68.8|26.5|Aror|5|PGT|consensus|Rai dynasty.
+ind_gandhara|Gandhara and Kabul|IND|mountain|69.5|34.0|Peshawar and Kabul|4.5|PGT|disputed|Post-Hephthalite successor rulers under Turkic overlordship; poorly documented.
+ind_punjab|Punjab|IND|plain|74.5|32.0|Sakala (Sialkot)|3|PS|disputed|Control around 610 is uncertain.
+ind_kashmir|Kashmir|IND|mountain|74.8|34.0|Srinagar|2|PG|approximate|
+ind_thanesar|Thanesar and Delhi region|IND|plain|77.0|29.5|Sthanvishvara (Thanesar)|2.5|PGS|consensus|Pushyabhuti kingdom.
+ind_kanyakubja|Kanyakubja and the Doab|IND|plain|80.0|27.0|Kanyakubja (Kannauj)|3|PGS|consensus|Maukhari kingdom; Harsha rules from 606.
+ind_magadha|Magadha and Bihar|IND|plain|85.0|25.5|Pataliputra|4.5|PGS|approximate|Later Guptas.
+ind_gauda|Gauda and Bengal|IND|marsh|88.5|24.0|Karnasuvarna|3|PGT|approximate|
+ind_kamarupa|Kamarupa (Assam)|IND|forest|91.5|26.2|Pragjyotishpura|3|PG|approximate|
+ind_gujarat|Gujarat and Saurashtra|IND|coast|72.0|22.0|Valabhi|2.5|PGT|approximate|Maitrakas.
+ind_malwa|Malwa and Rajasthan|IND|plateau|75.0|24.5|Ujjayini (Ujjain)|3.5|PGS|approximate|Fragmented principalities.
+ind_chalukya|Deccan (Chalukya core)|IND|plateau|75.5|16.0|Vatapi (Badami)|4.5|PGS|consensus|
+ind_vidarbha|Vidarbha and the Narmada|IND|plateau|79.0|21.0|Nagpur region|4.5|PS|approximate|
+ind_andhra|Andhra and Kalinga coast|IND|coast|82.5|17.5|Pishtapura|5|PGT|approximate|
+ind_tamil|Tamil country|IND|plain|79.0|11.5|Kanchipuram and Madurai|3|PGST|consensus|Pallava north; Pandya and Chola lands.
+ind_kerala|Kerala and the Malabar coast|IND|coast|76.4|10.4|Muziris|2|PGT|approximate|
+ind_ceylon|Ceylon (Lanka)|IND|island|80.7|7.8|Anuradhapura|1.5|PGST|consensus|
+lev_antioch|Syria Prima (Antioch)|LEV|coast|36.2|36.2|Antioch|2|PGST|consensus|Great metropolis of the Byzantine east.
+lev_damascus|Phoenicia and Damascus|LEV|hills|35.9|33.8|Damascus|2|PGT|approximate|
+lev_euphratensis|Euphratensis and Osrhoene|LEV|plain|38.5|36.7|Hierapolis and Edessa|2.5|PG|approximate|
+lev_steppe|Syrian steppe and Ghassanid marches|LEV|desert|38.3|34.5|Rusafa and Palmyra|3|PG|approximate|Arab client frontier.
+lev_palestine|Palaestina|LEV|hills|35.1|32.0|Caesarea and Jerusalem|1.5|PGS|consensus|
+lev_transjordan|Arabia Petraea and Transjordan|LEV|desert|36.0|31.0|Bosra and Petra|2.5|PG|approximate|
+lev_alexandria|Alexandria and the western Delta|LEV|coast|30.2|31.0|Alexandria|1.5|PGST|consensus|
+lev_pelusium|Eastern Delta and Sinai|LEV|desert|32.2|30.8|Pelusium and Clysma|2.5|PGT|approximate|Clysma links the Nile to the Red Sea.
+lev_babylon|Memphis, Fayum and Babylon-in-Egypt|LEV|river|31.2|29.8|Babylon fortress|1.5|PGS|approximate|Fustat does not yet exist.
+lev_middle_egypt|Middle Egypt|LEV|river|30.8|28.0|Oxyrhynchus|1.5|PS|approximate|
+lev_thebaid|Thebaid|LEV|river|32.6|25.5|Thebes and Syene|2.5|PGT|approximate|
+lev_nubia|Nubia (Nobatia, Makuria, Alodia)|LEV|river|30.5|19.5|Dongola|6|PG|approximate|Christianised Nubian kingdoms.
+lev_axum|Aksum and the Red Sea Horn|LEV|mountain|38.7|14.0|Axum|5|PGT|consensus|Kingdom of Aksum.
+cas_sogdiana|Sogdiana (Samarkand)|CAS|oasis|67.0|39.7|Samarkand|2|PST|consensus|
+cas_bukhara|Bukhara and Nakhshab|CAS|oasis|64.8|39.2|Bukhara|2|PST|consensus|
+cas_khwarezm|Khwarezm|CAS|oasis|60.5|41.5|Kath|3|PST|consensus|
+cas_ferghana|Ferghana|CAS|plain|71.5|40.8|Kasan and Akhsikath|2|PST|consensus|
+cas_chach|Chach (Tashkent)|CAS|plain|69.3|41.3|Chach|2|PST|consensus|
+cas_tokharistan|Tokharistan (Bactria)|CAS|mountain|67.5|37.2|Balkh|3.5|PST|approximate|
+cas_semirechye|Semirechye (Seven Rivers)|CAS|steppe|75.5|43.0|Suyab|5.5|PGT|approximate|
+cas_otrar|Syr Darya and Kazakh steppe|CAS|steppe|65.5|45.0|Otrar|8|PT|approximate|
+cas_turfan|Turfan and Hami (Gaochang)|CAS|oasis|89.2|42.9|Gaochang|4.5|PGT|consensus|
+cas_kucha|Kucha and Karasahr|CAS|oasis|83.0|41.7|Kucha|3|PGT|consensus|
+cas_kashgar|Kashgar and Yarkand|CAS|oasis|76.0|39.4|Shule (Kashgar)|3|PGT|consensus|
+cas_khotan|Khotan|CAS|oasis|80.0|37.1|Yutian (Khotan)|3|PGT|consensus|
+chn_guanzhong|Guanzhong (Daxing)|CHN|plain|108.9|34.3|Daxing (Chang'an)|4.5|PGST|consensus|Sui capital Daxing.
+chn_luoyang|Central Plain (Luoyang)|CHN|plain|112.5|34.7|Dongdu (Luoyang)|4|PGST|consensus|Eastern capital founded c. 605.
+chn_hedong|Hedong (Taiyuan)|CHN|hills|112.4|37.7|Taiyuan|4|PGS|consensus|
+chn_hebei|Hebei plain|CHN|plain|115.0|37.5|Wei and Ye|4.5|PS|approximate|
+chn_youzhou|Youzhou and Liaoxi|CHN|plain|117.5|40.0|Zhuojun|4.5|PGS|approximate|Northeast frontier base for the Goguryeo campaigns (612-614).
+chn_shandong|Shandong|CHN|plain|118.0|36.5|Jinan and Linzi|4|PS|approximate|
+chn_huainan|Huai and the Grand Canal|CHN|river|119.0|32.5|Jiangdu (Yangzhou)|4|PGT|approximate|Grand Canal built c. 605-610.
+chn_jiangnan|Jiangnan (Lower Yangtze)|CHN|marsh|120.2|30.5|Hangzhou and Wu|4|PST|approximate|Jiankang was razed after 589.
+chn_middle_yangtze|Middle Yangtze|CHN|river|112.5|30.7|Jiangling|4.5|PST|approximate|
+chn_gan_xiang|Gan and Xiang valleys|CHN|hills|114.0|28.0|Hongzhou and Changsha|4.5|PS|approximate|
+chn_sichuan|Sichuan basin|CHN|plain|104.5|30.5|Chengdu|4.5|PGST|consensus|
+chn_yunnan|Southwest (Yunnan and Guizhou)|CHN|mountain|102.7|25.0|Kunming region|5|P|approximate|Tribal lands outside direct Sui administration.
+chn_lingnan|Lingnan (Guangzhou)|CHN|coast|113.3|23.3|Nanhai (Guangzhou)|4.5|PGT|consensus|Southern port and gateway to the sea routes.
+chn_fujian|Fujian coast|CHN|coast|118.6|25.5|Fuzhou and Quanzhou|3.5|PT|approximate|
+chn_hexi|Hexi Corridor|CHN|oasis|100.5|38.9|Ganzhou and Liangzhou|4.5|PGT|consensus|Silk Road gateway.
+chn_longyou|Longyou (Lanzhou)|CHN|hills|104.0|35.8|Lanzhou|4.5|PG|approximate|Frontier with Tuyuhun.
+chn_ordos|Ordos and the northern frontier|CHN|steppe|109.0|39.5|Shuofang|4.5|PG|approximate|Sui and Turkic frontier.
+kor_goguryeo|Goguryeo (Pyongyang and Liaodong)|KOR|hills|125.0|40.0|Pyongyang|4|PGS|consensus|
+kor_baekje|Baekje|KOR|plain|126.9|36.2|Sabi (Buyeo)|2|PGS|consensus|
+kor_silla|Silla|KOR|hills|128.8|35.8|Gyeongju|2|PGS|consensus|
+irn_khuzestan|Khuzestan|IRN|plain|48.4|32.2|Susa and Gundeshapur|1.5|PGS|consensus|
+irn_fars|Fars (Persis)|IRN|plateau|52.9|29.9|Istakhr|3|PGS|consensus|Ancestral region of the Sasanian dynasty.
+irn_kerman|Kerman and Makran|IRN|desert|57.1|30.3|Bardsir|5|PG|approximate|
+irn_sistan|Sistan and Zabulistan|IRN|desert|61.9|31.0|Zaranj|6|PGT|approximate|
+irn_media|Media (Hamadan)|IRN|plateau|48.5|34.8|Hamadan (Ecbatana)|2.5|PGS|consensus|
+irn_isfahan|Isfahan and Jibal|IRN|plateau|51.7|32.6|Gay (Isfahan)|3.5|PS|approximate|
+irn_rayy|Rayy and Qumis|IRN|plateau|51.4|35.6|Rayy|2.5|PT|approximate|
+irn_azerbaijan|Adurbadagan (Azerbaijan)|IRN|mountain|46.5|37.5|Ganzak|2.5|PGS|consensus|Site of a major Zoroastrian fire temple.
+irn_tabaristan|Tabaristan and Gurgan|IRN|forest|53.0|36.6|Amol and Gurgan|2.5|PG|approximate|Caspian lowlands; local autonomy.
+irn_nishapur|Abarshahr (Nishapur)|IRN|plateau|58.8|36.2|Nishapur|4|PGST|approximate|
+irn_marw|Marw and Hari (Merv and Herat)|IRN|oasis|62.2|37.6|Marw|3.5|PGST|consensus|Eastern frontier of Khorasan.
+arb_hejaz|Hejaz (Mecca and Yathrib)|ARB|desert|40.0|22.0|Mecca and Yathrib|4.5|ST|consensus|Caravan and pilgrimage centres; tribal oligarchies.
+arb_najd|Najd and Yamama|ARB|desert|46.5|24.5|Hajr (Yamama)|4|S|approximate|
+arb_hail|Jabal Tayy and Qasim|ARB|desert|42.0|27.5|Hail|3|S|approximate|
+arb_dumat|Dumat and northern Arabia|ARB|desert|39.5|30.0|Dumat al-Jandal|4|S|approximate|
+arb_asir|Asir, Najran and Tihama|ARB|mountain|43.5|18.0|Najran|3|ST|approximate|
+arb_yemen|Yemen (Himyar)|ARB|mountain|44.2|15.3|Sanaa|3|PGST|consensus|Under Sasanian control from c. 570 (approximate).
+arb_hadramawt|Hadramawt and Mahra|ARB|desert|48.5|16.0|Shibam and Shabwa|4|ST|approximate|Incense and Indian Ocean coast.
+arb_oman|Oman|ARB|coast|57.0|23.5|Sohar|3|PGT|consensus|Sasanian presence on the coast (approximate).
+arb_hasa|Bahrain and Hasa|ARB|coast|49.8|26.2|Hajar and Qatif|3|PGT|approximate|Sasanian Gulf province (approximate).
+mag_africa|Africa Proconsularis (Carthage)|MAG|coast|9.8|36.4|Carthage|3|PGST|consensus|Exarchate of Africa.
+mag_numidia|Numidia and Byzacena|MAG|hills|7.5|35.8|Cirta and Theveste|4|PG|approximate|
+mag_mauretania|Western Maghreb (Mauretania)|MAG|mountain|-2.0|34.2|Altava and Volubilis|7|PG|approximate|Berber kingdoms.
+mag_tripolitania|Tripolitania|MAG|coast|13.5|32.6|Oea and Leptis Magna|3.5|PGT|consensus|
+mag_cyrenaica|Cyrenaica|MAG|hills|21.8|32.5|Cyrene and Apollonia|3.5|PG|consensus|
+mag_fezzan|Fezzan and the Sahara|MAG|desert|13.0|26.5|Garama|6|T|approximate|Garamantian oases, declining.
+mes_asoristan|Asoristan (Ctesiphon)|MES|plain|44.5|33.2|Ctesiphon (Veh-Ardashir)|2.5|PGST|consensus|Sasanian capital region.
+mes_hira|Hira and the Lower Euphrates|MES|plain|44.3|31.8|Hira|2.5|PGS|approximate|Lakhmid kingdom abolished c. 602 (approximate).
+mes_meshan|Meshan and the Lower Tigris|MES|marsh|47.3|31.0|Charax and Forat|3|PGT|approximate|Gulf port approaches.
+mes_adiabene|Adiabene (Erbil)|MES|hills|43.8|36.0|Arbela|2.5|PG|consensus|
+mes_jazira|Jazira (Nisibis)|MES|plain|41.3|36.8|Nisibis and Singara|3|PGS|approximate|Frontier with Byzantine Dara and Amida.
+mes_garmai|Beth Garmai and Shahrazur|MES|hills|44.6|35.4|Karkha (Kirkuk)|2|PG|approximate|
+cau_armenia_byz|Byzantine Armenia|CAU|mountain|41.3|39.9|Theodosiopolis (Karin)|2.5|PG|consensus|
+cau_persarmenia|Persarmenia (Dvin)|CAU|mountain|44.5|40.0|Dvin|2.5|PG|consensus|
+cau_iberia|Iberia and Lazica (Georgia)|CAU|mountain|43.9|41.9|Mtskheta and Archaeopolis|2.5|PG|approximate|
+cau_albania|Caucasian Albania|CAU|plain|47.3|40.7|Partaw and Derbent|2.5|PGT|approximate|Sasanian client kingdom.
+pon_crimea|Crimea and Cherson|PON|coast|34.0|45.0|Cherson (Chersonesos)|2|PGT|consensus|Byzantine outposts.
+pon_dnieper|Dnieper and Dniester steppe|PON|steppe|32.5|48.5|(nomad)|6|P|approximate|
+pon_volga|Don and Volga steppe|PON|steppe|44.5|47.5|(nomad)|8|P|approximate|
+ste_mongolia|Mongolian steppe (Eastern Turks)|STE|steppe|103.0|46.5|Otuken region|10|PT|approximate|
+ste_manchuria|Manchuria (Khitan, Shiwei, Mohe)|STE|forest|124.0|46.0|(tribal)|6|P|approximate|
+tib_yarlung|Yarlung and Central Tibet|TIB|plateau|91.5|29.5|Yarlung valley|6|PG|approximate|
+tib_tuyuhun|Tuyuhun (Qinghai)|TIB|plateau|99.5|36.3|Fusi|5|PG|consensus|
+sea_jiaozhi|Jiaozhi (Tonkin)|SEA|plain|105.8|21.2|Songping (Hanoi)|3|PGT|consensus|Sui province.

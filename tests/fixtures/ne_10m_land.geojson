@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","_note":"SYNTHETIC TEST FIXTURE, not real geography.","features":[
+{"type":"Feature","properties":{"featurecla":"Land","scalerank":0},"geometry":{"type":"Polygon","coordinates":[
+ [[-50,0],[200,0],[200,70],[-50,70],[-50,0]],
+ [[20,20],[30,20],[30,30],[20,30],[20,20]]]}}]}

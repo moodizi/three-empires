@@ -1,0 +1,96 @@
+# id|name|province_key|kind|lon|lat|confidence|note   (kind: market|port|pass). Candidate network v0: not exhaustive, every entry is revisable.
+cn_changan|Daxing (Chang'an)|chn_guanzhong|market|108.95|34.27|consensus|
+cn_luoyang|Luoyang|chn_luoyang|market|112.45|34.67|consensus|
+cn_yangzhou|Yangzhou (Jiangdu)|chn_huainan|market|119.42|32.39|consensus|
+cn_hangzhou|Hangzhou|chn_jiangnan|market|120.17|30.25|consensus|
+cn_chengdu|Chengdu|chn_sichuan|market|104.07|30.66|consensus|
+cn_jiangling|Jiangling|chn_middle_yangtze|market|112.2|30.35|approximate|
+cn_guangzhou|Guangzhou|chn_lingnan|port|113.26|23.13|consensus|
+cn_lanzhou|Lanzhou|chn_longyou|market|103.83|36.06|consensus|
+cn_wuwei|Liangzhou (Wuwei)|chn_hexi|market|102.64|37.93|consensus|
+cn_zhangye|Ganzhou (Zhangye)|chn_hexi|market|100.45|38.93|consensus|
+cn_dunhuang|Dunhuang|chn_hexi|pass|94.66|40.14|consensus|Gateway between China and the Tarim oases.
+cas_hami|Yiwu (Hami)|cas_turfan|pass|93.5|42.8|consensus|
+cas_turfan|Gaochang (Turfan)|cas_turfan|market|89.5|42.9|consensus|
+cas_kucha|Kucha|cas_kucha|market|82.97|41.72|consensus|
+cas_kashgar|Kashgar|cas_kashgar|market|75.99|39.47|consensus|
+cas_khotan|Khotan|cas_khotan|market|79.92|37.11|consensus|
+cas_ferghana|Ferghana (Kasan)|cas_ferghana|market|71.2|41.1|approximate|
+cas_chach|Chach|cas_chach|market|69.28|41.3|approximate|
+cas_suyab|Suyab|cas_semirechye|market|75.2|42.8|approximate|
+cas_otrar|Otrar|cas_otrar|market|68.3|42.85|approximate|Founded or prominent date is uncertain; placeholder for the middle Syr Darya.
+cas_kath|Kath (Khwarezm)|cas_khwarezm|market|60.6|41.6|approximate|
+cas_samarkand|Samarkand|cas_sogdiana|market|66.96|39.65|consensus|
+cas_bukhara|Bukhara|cas_bukhara|market|64.43|39.77|consensus|
+cas_balkh|Balkh|cas_tokharistan|market|66.9|36.76|consensus|
+irn_merv|Marw (Merv)|irn_marw|market|62.17|37.6|consensus|
+irn_nishapur|Nishapur|irn_nishapur|market|58.8|36.2|approximate|
+irn_rayy|Rayy|irn_rayy|market|51.4|35.6|consensus|
+irn_hamadan|Hamadan|irn_media|market|48.5|34.8|consensus|
+irn_istakhr|Istakhr|irn_fars|market|52.9|29.93|consensus|
+irn_rishahr|Rev-Ardashir (Rishahr)|irn_fars|port|50.85|29.0|approximate|Sasanian Gulf port; exact site approximate.
+irn_zaranj|Zaranj|irn_sistan|market|61.86|30.96|approximate|
+irn_ganzak|Ganzak|irn_azerbaijan|market|47.2|36.7|approximate|
+irn_susa|Susa|irn_khuzestan|market|48.25|32.19|consensus|
+mes_ctesiphon|Ctesiphon (Veh-Ardashir)|mes_asoristan|market|44.58|33.09|consensus|
+mes_ubulla|Ubulla and Forat|mes_meshan|port|48.0|30.45|approximate|Head-of-Gulf port area; the coastline has moved since antiquity.
+mes_nisibis|Nisibis|mes_jazira|market|41.22|37.07|consensus|
+cau_dvin|Dvin|cau_persarmenia|market|44.6|40.0|consensus|
+cau_mtskheta|Mtskheta|cau_iberia|market|44.72|41.84|consensus|
+cau_derbent|Derbent|cau_albania|pass|48.3|42.06|consensus|
+cau_theodosiopolis|Theodosiopolis (Karin)|cau_armenia_byz|market|41.27|39.91|consensus|
+byz_constantinople|Constantinople|byz_constantinople|port|28.98|41.01|consensus|
+byz_trebizond|Trapezus (Trebizond)|byz_pontus|port|39.72|41.0|consensus|
+byz_ancyra|Ancyra|byz_galatia|market|32.86|39.93|consensus|
+byz_tarsus|Tarsus|byz_cilicia|market|34.89|36.92|consensus|
+byz_thessalonica|Thessalonica|byz_macedonia|port|22.94|40.64|consensus|
+pon_cherson|Cherson|pon_crimea|port|33.49|44.61|consensus|
+lev_antioch|Antioch|lev_antioch|market|36.16|36.2|consensus|
+lev_damascus|Damascus|lev_damascus|market|36.29|33.51|consensus|
+lev_palmyra|Palmyra|lev_steppe|market|38.27|34.55|consensus|Much reduced by this period.
+lev_edessa|Edessa|lev_euphratensis|market|38.79|37.16|consensus|
+lev_caesarea|Caesarea Maritima|lev_palestine|port|34.89|32.5|consensus|
+lev_bosra|Bosra|lev_transjordan|market|36.48|32.52|consensus|
+lev_aila|Aila|lev_transjordan|port|35.0|29.53|approximate|
+lev_alexandria|Alexandria|lev_alexandria|port|29.92|31.2|consensus|
+lev_pelusium|Pelusium|lev_pelusium|market|32.54|31.04|consensus|
+lev_clysma|Clysma|lev_pelusium|port|32.55|29.97|consensus|
+lev_babylon|Babylon-in-Egypt|lev_babylon|market|31.23|30.01|approximate|
+lev_thebes|Thebes|lev_thebaid|market|32.64|25.7|consensus|
+lev_adulis|Adulis|lev_axum|port|39.65|15.25|consensus|
+lev_axum|Axum|lev_axum|market|38.72|14.13|consensus|
+lev_dongola|Dongola|lev_nubia|market|30.48|19.18|approximate|
+arb_mecca|Mecca|arb_hejaz|market|39.83|21.42|consensus|
+arb_yathrib|Yathrib|arb_hejaz|market|39.61|24.47|consensus|
+arb_dumat|Dumat al-Jandal|arb_dumat|market|39.88|29.81|approximate|
+arb_sanaa|Sanaa|arb_yemen|market|44.2|15.35|consensus|
+arb_aden|Aden|arb_yemen|port|45.03|12.78|consensus|
+arb_sohar|Sohar|arb_oman|port|56.7|24.35|approximate|
+arb_qatif|Qatif and Hajar|arb_hasa|port|50.0|26.55|approximate|
+mag_carthage|Carthage|mag_africa|port|10.32|36.85|consensus|
+mag_leptis|Leptis Magna|mag_tripolitania|port|14.29|32.64|consensus|
+eur_rome|Rome (Ostia)|eur_rome|port|12.5|41.9|consensus|
+eur_ravenna|Ravenna|eur_ravenna|port|12.2|44.42|consensus|
+eur_syracuse|Syracuse|eur_sicily|port|15.29|37.07|consensus|
+eur_marseille|Massalia (Marseille)|eur_burgundy|port|5.37|43.3|consensus|
+eur_narbonne|Narbo (Narbonne)|eur_septimania|port|3.0|43.18|consensus|
+eur_seville|Hispalis (Seville)|eur_baetica|port|-5.99|37.39|consensus|
+eur_lyon|Lugdunum (Lyon)|eur_burgundy|market|4.84|45.76|consensus|
+eur_paris|Paris|eur_neustria|market|2.35|48.86|consensus|
+eur_pavia|Ticinum (Pavia)|eur_lombardy|market|9.15|45.19|consensus|
+eur_salona|Salona|eur_dalmatia|port|16.48|43.54|consensus|
+eur_dyrrhachium|Dyrrhachium|eur_epirus|port|19.45|41.32|consensus|
+ind_peshawar|Purushapura (Peshawar)|ind_gandhara|market|71.58|34.0|consensus|
+ind_aror|Aror|ind_sindh|market|68.88|27.67|consensus|
+ind_debal|Debal|ind_sindh|port|67.45|24.75|approximate|Indus-mouth port; early history uncertain.
+ind_kannauj|Kanyakubja (Kannauj)|ind_kanyakubja|market|79.92|27.05|consensus|
+ind_pataliputra|Pataliputra|ind_magadha|market|85.14|25.61|consensus|
+ind_tamralipti|Tamralipti|ind_gauda|port|87.9|22.3|consensus|
+ind_ujjain|Ujjayini (Ujjain)|ind_malwa|market|75.78|23.18|consensus|
+ind_broach|Bharukaccha (Broach)|ind_gujarat|port|72.8|21.7|consensus|
+ind_badami|Vatapi (Badami)|ind_chalukya|market|75.68|15.92|consensus|
+ind_kanchi|Kanchipuram|ind_tamil|market|79.7|12.83|consensus|
+ind_mamallapuram|Mamallapuram|ind_tamil|port|80.2|12.62|consensus|
+ind_muziris|Muziris|ind_kerala|port|76.2|10.21|consensus|
+ind_mahatittha|Mahatittha (Mantai)|ind_ceylon|port|79.9|8.97|consensus|
+sea_jiaozhi|Jiaozhi (Songping)|sea_jiaozhi|port|105.85|21.03|consensus|

@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"NAME":"TestInside","NAMEASCII":"TestInside","SCALERANK":1,"POP_MAX":1000,"ADM0NAME":"Nowhere"},"geometry":{"type":"Point","coordinates":[40,30]}},
+{"type":"Feature","properties":{"NAME":"TestOutside","SCALERANK":1},"geometry":{"type":"Point","coordinates":[-100,30]}}]}

@@ -1,0 +1,21 @@
+{
+  "name": "three-empires",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.sim.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "lint:boundaries": "node tools/check-boundaries.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run lint:boundaries && npm run typecheck && npm test",
+    "build:data": "python3 -I tools/build_web_data.py",
+    "build:app": "esbuild src/app/main.ts --bundle --format=iife --target=es2020 --minify --outfile=web/app.js",
+    "build:web": "npm run build:app && node tools/assemble_web.mjs",
+    "serve": "python3 -m http.server 8080 --directory web"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "esbuild": "^0.24.0"
+  }
+}

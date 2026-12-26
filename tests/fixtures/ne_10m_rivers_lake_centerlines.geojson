@@ -1,0 +1,2 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"TestRiver","scalerank":1},"geometry":{"type":"LineString","coordinates":[[-20,40],[50,40],[250,40]]}}]}
