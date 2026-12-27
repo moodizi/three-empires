@@ -62,24 +62,100 @@ export interface EconInput {
   provinces: { id: number; pop0: number; dev0: number; capFarm: number; capPastoral: number; capMarine: number; capMaterials: number; cluster?: number }[];
   neighbors: { id: number; neighbors: number[] }[];   // province ids (1-based)
 }
+const MAX_PROVINCES = 65535, MAX_CLUSTER = 32767;   // limits of the typed arrays that hold them (province ids/owners: Uint16, cluster: Int16)
+/**
+ * Builds the static economic inputs. Strict by design: every province 1..provinceCount must have exactly one record, ids must be valid integers,
+ * cluster ids must fit Int16, and neighbour lists must reference existing provinces, have no duplicates or self-references and be symmetric.
+ * Anything else throws an Error naming the offending input. (The real map data satisfies all of this, see tests.)
+ */
 export function buildEconData(inp: EconInput): EconData {
-  const n = inp.provinceCount;
+  const n = inp.provinceCount, bad = (msg: string): never => { throw new Error(`buildEconData: ${msg}`); };
+  if (!Number.isInteger(n) || n < 1 || n > MAX_PROVINCES) bad(`provinceCount must be an integer 1..${MAX_PROVINCES}, got ${n}`);
   const d: EconData = { provinceCount: n, pop0: new Float64Array(n), dev0: new Float32Array(n), capFarm: new Float64Array(n), capPastoral: new Float64Array(n),
     capMarine: new Float64Array(n), capMaterials: new Float64Array(n), cluster: new Int16Array(n), clusterCount: 1, adjOffset: new Int32Array(n + 1), adj: new Int32Array(0) };
+  const seen = new Uint8Array(n);
   for (const p of inp.provinces) {
-    const i = p.id - 1; if (i < 0 || i >= n) throw new Error(`econ record for unknown province ${p.id}`);
-    for (const v of [p.pop0, p.dev0, p.capFarm, p.capPastoral, p.capMarine, p.capMaterials]) if (!Number.isFinite(v) || v < 0) throw new Error(`econ record ${p.id} has a non-finite or negative value`);
-    if (p.dev0 > 100) throw new Error(`econ record ${p.id}: development above 100`);
-    if (p.pop0 > 0 && p.capFarm + p.capPastoral + p.capMarine <= 0) throw new Error(`econ record ${p.id}: population without any food capacity`);
+    if (!Number.isInteger(p.id) || p.id < 1 || p.id > n) bad(`invalid province id ${p.id} (expected an integer 1..${n})`);
+    const i = p.id - 1; if (seen[i]) bad(`duplicate economic record for province ${p.id}`); seen[i] = 1;
+    for (const [k, v] of [["pop0", p.pop0], ["dev0", p.dev0], ["capFarm", p.capFarm], ["capPastoral", p.capPastoral], ["capMarine", p.capMarine], ["capMaterials", p.capMaterials]] as const)
+      if (typeof v !== "number" || !Number.isFinite(v) || v < 0) bad(`province ${p.id}: ${k} must be a finite number >= 0, got ${v}`);
+    if (p.dev0 > 100) bad(`province ${p.id}: dev0 ${p.dev0} is above 100`);
+    if (p.pop0 > 0 && p.capFarm + p.capPastoral + p.capMarine <= 0) bad(`province ${p.id}: population ${p.pop0} without any food capacity`);
+    const c = p.cluster ?? 0;
+    if (!Number.isInteger(c) || c < 0 || c > MAX_CLUSTER) bad(`province ${p.id}: cluster ${c} must be an integer 0..${MAX_CLUSTER} (Int16 storage)`);
     d.pop0[i] = p.pop0; d.dev0[i] = p.dev0; d.capFarm[i] = p.capFarm; d.capPastoral[i] = p.capPastoral; d.capMarine[i] = p.capMarine; d.capMaterials[i] = p.capMaterials;
-    d.cluster[i] = p.cluster ?? 0; if ((p.cluster ?? 0) + 1 > d.clusterCount) d.clusterCount = (p.cluster ?? 0) + 1;
+    d.cluster[i] = c; if (c + 1 > d.clusterCount) d.clusterCount = c + 1;
   }
-  const lists: number[][] = Array.from({ length: n }, () => []);
-  for (const r of inp.neighbors) for (const nb of r.neighbors) { const a = r.id - 1, b = nb - 1; if (a >= 0 && b >= 0 && a < n && b < n && a !== b) { if (!lists[a]!.includes(b)) lists[a]!.push(b); if (!lists[b]!.includes(a)) lists[b]!.push(a); } }
+  const missing: number[] = []; for (let i = 0; i < n; i++) if (!seen[i]) missing.push(i + 1);
+  if (missing.length) bad(`${missing.length} province(s) have no economic record: ${missing.slice(0, 10).join(", ")}${missing.length > 10 ? ", ..." : ""}`);
+  const lists: Set<number>[] = Array.from({ length: n }, () => new Set<number>()), listed = new Uint8Array(n);
+  for (const r of inp.neighbors) {
+    if (!Number.isInteger(r.id) || r.id < 1 || r.id > n) bad(`neighbour record for unknown province ${r.id}`);
+    const a = r.id - 1; if (listed[a]) bad(`duplicate neighbour record for province ${r.id}`); listed[a] = 1;
+    for (const nb of r.neighbors) {
+      if (!Number.isInteger(nb) || nb < 1 || nb > n) bad(`province ${r.id} lists neighbour ${nb}, which is not a province (1..${n})`);
+      if (nb === r.id) bad(`province ${r.id} lists itself as a neighbour`);
+      if (lists[a]!.has(nb - 1)) bad(`province ${r.id} lists neighbour ${nb} twice`);
+      lists[a]!.add(nb - 1);
+    }
+  }
+  for (let a = 0; a < n; a++) for (const b of lists[a]!) if (!lists[b]!.has(a)) bad(`province ${a + 1} lists ${b + 1} as a neighbour but ${b + 1} does not list ${a + 1}`);
   const flat: number[] = [];
-  for (let i = 0; i < n; i++) { lists[i]!.sort((x, y) => x - y); d.adjOffset[i] = flat.length; flat.push(...lists[i]!); }
+  for (let i = 0; i < n; i++) { d.adjOffset[i] = flat.length; flat.push(...[...lists[i]!].sort((x, y) => x - y)); }
   d.adjOffset[n] = flat.length; d.adj = Int32Array.from(flat);
   return d;
+}
+
+/**
+ * Limits derived from the model itself (see the equations above), used to validate saves. Nothing here is a free-standing guess:
+ *  - harvest is clamped to [HARVEST_MIN, HARVEST_MAX] when drawn (or is exactly 1);
+ *  - food ratio = supply/need <= stabMult * harvest * labour-limited production / pop, and production/pop <= HARVEST_MAX / LABOUR_SHARE (2.25);
+ *  - stock is capped at STOCK_CAP * pop when stored; pop can then shrink a little (crowding/famine) before the next clip, hence STOCK_SLACK;
+ *  - a populated province has pop >= POP_FLOOR; nothing can push pop above what the best harvest of a fully developed province produces, and
+ *    POP_CEIL_FACTOR (2) is deliberately loose headroom on that (pop above it would be in famine and could never have arisen from play);
+ *  - development and stability are 0..100 by construction; surplus = production - pop >= -pop.
+ * Float32 storage rounds values, hence F32_EPS.
+ */
+export const ECON_LIMITS = { RATIO_MAX: ECON.HARVEST_MAX / ECON.LABOUR_SHARE, STOCK_SLACK: 1.1, POP_CEIL_FACTOR: 2, F32_EPS: 1e-5 } as const;
+
+/** Model-invariant check of a world's economy + stability arrays. Returns a message naming the offending province/field, or null if valid. */
+export function econInvariantError(w: WorldState): string | null {
+  const e = w.econ, n = w.provinceCount, L = ECON_LIMITS;
+  if (e.ready !== 0 && e.ready !== 1) return `econ.ready must be 0 or 1, got ${e.ready}`;
+  if (e.projected !== 0 && e.projected !== 1) return `econ.projected must be 0 or 1, got ${e.projected}`;
+  if (e.projected === 1 && e.ready !== 1) return "econ.projected is set but the economy is not initialised";
+  for (const k of ["pop", "dev", "stock", "harvest", "foodRatio", "output", "surplus", "stabTarget"] as const) if (e[k].length !== n) return `econ.${k} has ${e[k].length} entries for ${n} provinces`;
+  if (w.provinceStability.length !== n) return `provinceStability has ${w.provinceStability.length} entries for ${n} provinces`;
+  for (let i = 0; i < n; i++) {
+    const id = i + 1, pop = e.pop[i]!, st = w.provinceStability[i]!;
+    for (const [k, v] of [["pop", pop], ["dev", e.dev[i]!], ["stock", e.stock[i]!], ["harvest", e.harvest[i]!], ["foodRatio", e.foodRatio[i]!], ["output", e.output[i]!], ["surplus", e.surplus[i]!], ["stabTarget", e.stabTarget[i]!], ["stability", st]] as const)
+      if (!Number.isFinite(v)) return `province ${id}: ${k} is not finite (${v})`;
+    if (st < 0 || st > 100) return `province ${id}: stability ${st} outside 0..100`;
+    if (e.dev[i]! < 0 || e.dev[i]! > 100) return `province ${id}: dev ${e.dev[i]} outside 0..100`;
+    if (e.stabTarget[i]! < 0 || e.stabTarget[i]! > 100) return `province ${id}: stabTarget ${e.stabTarget[i]} outside 0..100`;
+    if (pop < 0) return `province ${id}: negative population ${pop}`;
+    if (e.stock[i]! < 0) return `province ${id}: negative food stock ${e.stock[i]}`;
+    if (e.harvest[i]! < ECON.HARVEST_MIN - L.F32_EPS || e.harvest[i]! > ECON.HARVEST_MAX + L.F32_EPS) return `province ${id}: harvest ${e.harvest[i]} outside ${ECON.HARVEST_MIN}..${ECON.HARVEST_MAX}`;
+    if (e.foodRatio[i]! < 0 || e.foodRatio[i]! > L.RATIO_MAX + L.F32_EPS) return `province ${id}: foodRatio ${e.foodRatio[i]} outside 0..${L.RATIO_MAX}`;
+    if (e.output[i]! < 0) return `province ${id}: negative output ${e.output[i]}`;
+    if (e.surplus[i]! < -pop * (1 + 1e-6) - 1) return `province ${id}: surplus ${e.surplus[i]} is below minus the population`;
+    if (e.ready === 0) { if (pop !== 0 || e.stock[i]! !== 0) return `province ${id}: population or stock present in an uninitialised economy`; continue; }
+    if (pop > 0 && pop < ECON.POP_FLOOR - 1e-9) return `province ${id}: population ${pop} below the floor ${ECON.POP_FLOOR}`;
+    if (e.stock[i]! > ECON.STOCK_CAP * pop * L.STOCK_SLACK + 1e-3) return `province ${id}: food stock ${e.stock[i]} exceeds the granary cap for population ${pop}`;
+  }
+  return null;
+}
+
+/** Consistency of a loaded economy with the map's economic data (the "province references"): populated provinces must have food capacity and a plausible size. */
+export function econDataError(w: WorldState, d: EconData): string | null {
+  if (w.provinceCount !== d.provinceCount) return `world has ${w.provinceCount} provinces but economic data covers ${d.provinceCount}`;
+  for (let i = 0; i < w.provinceCount; i++) {
+    const pop = w.econ.pop[i]!; if (pop <= 0) continue;
+    const k0max = foodCapacity(d, i, 100);
+    if (k0max <= 0) return `province ${i + 1} has population ${pop} but no food capacity in the economic data`;
+    if (pop > ECON_LIMITS.POP_CEIL_FACTOR * ECON.HARVEST_MAX * k0max) return `province ${i + 1}: population ${pop} exceeds what its land can feed (${Math.round(ECON_LIMITS.POP_CEIL_FACTOR * ECON.HARVEST_MAX * k0max)})`;
+  }
+  return null;
 }
 
 // ---- pure helpers (exported for tests) -------------------------------------------------------------------------------
@@ -153,18 +229,24 @@ function computeTransit(graph: TradeGraph | undefined, state: WorldState, out: F
   }
 }
 
-export interface EconomySystem extends System { data: EconData; settle(state: WorldState): void }
+export interface EconomySystem extends System {
+  data: EconData; settle(state: WorldState): void;
+  /** Advance `state` (a scratch world at tick 0) economy-only to `toTick` using MEAN harvests (1.0): consumes no random numbers, so it can never disturb a campaign's RNG stream. */
+  project(state: WorldState, toTick: number): void;
+}
 export function createEconomySystem(d: EconData, graph?: TradeGraph): EconomySystem {
   const n = d.provinceCount;
   const regional = new Float64Array(d.clusterCount), transit = new Float64Array(n), delta = new Float64Array(n), k0s = new Float64Array(n);   // scratch, fixed size
   const settle = (state: WorldState) => { computeTransit(graph, state, transit); initEconomy(state, d, transit); };
 
+  let projecting = false;   // true only inside project(): harvests stay at their mean and no RNG is used
+
   function annual(state: WorldState): void {
     const e = state.econ;
     const normal = () => (nextRandom(state) + nextRandom(state) + nextRandom(state) - 1.5) / 0.5;   // ~N(0,1), 3 draws
-    for (let c = 0; c < d.clusterCount; c++) regional[c] = normal();   // fixed draw order and count => deterministic RNG consumption
+    if (!projecting) for (let c = 0; c < d.clusterCount; c++) regional[c] = normal();   // fixed draw order and count => deterministic RNG consumption
     for (let i = 0; i < n; i++) {
-      e.harvest[i] = clamp(1 + ECON.HARVEST_SD_REGION * regional[d.cluster[i]!]! + ECON.HARVEST_SD_LOCAL * normal(), ECON.HARVEST_MIN, ECON.HARVEST_MAX);
+      e.harvest[i] = projecting ? 1 : clamp(1 + ECON.HARVEST_SD_REGION * regional[d.cluster[i]!]! + ECON.HARVEST_SD_LOCAL * normal(), ECON.HARVEST_MIN, ECON.HARVEST_MAX);
       const k0 = foodCapacity(d, i, e.dev[i]!); if (k0 <= 0) continue;
       const stab = state.provinceStability[i]!, pressure = e.pop[i]! / k0;
       if (stab >= ECON.DEV_GAIN_STAB && e.foodRatio[i]! >= 1 && pressure >= ECON.DEV_PRESSURE) e.dev[i] = Math.min(100, e.dev[i]! + ECON.DEV_GAIN);
@@ -210,6 +292,12 @@ export function createEconomySystem(d: EconData, graph?: TradeGraph): EconomySys
 
   return {
     name: "economy", data: d, settle,
+    project(state, toTick) {
+      if (state.tick !== 0 || !state.econ.ready) throw new Error("project() needs an initialised world at tick 0");
+      const rng = state.rngState, ev: SimEvent[] = []; projecting = true;
+      try { while (state.tick < toTick) { this.run(state, ev); state.tick++; ev.length = 0; } } finally { projecting = false; }
+      if (state.rngState !== rng) throw new Error("economy projection consumed random numbers");   // invariant: must never happen
+    },
     run(state, events) {
       if (!state.econ.ready || state.tick === 0 || !isMonthStart(state.tick)) return;
       if (state.econ.pop.length !== n) throw new Error("economy data does not match world size");

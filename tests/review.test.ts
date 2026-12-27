@@ -57,7 +57,7 @@ test("migration conserves people and never overfills a receiver (500 random worl
   }
 });
 test("several starving provinces around one receiver cannot overfill it (regression)", () => {
-  const n = 6, d = buildEconData({ provinceCount: n, provinces: Array.from({ length: n }, (_, i) => ({ id: i + 1, pop0: 1000, dev0: 40, capFarm: 1e6, capPastoral: 0, capMarine: 0, capMaterials: 0 })), neighbors: [{ id: 1, neighbors: [2, 3, 4, 5, 6] }] });
+  const n = 6, d = buildEconData({ provinceCount: n, provinces: Array.from({ length: n }, (_, i) => ({ id: i + 1, pop0: 1000, dev0: 40, capFarm: 1e6, capPastoral: 0, capMarine: 0, capMaterials: 0 })), neighbors: [{ id: 1, neighbors: [2, 3, 4, 5, 6] }, ...[2, 3, 4, 5, 6].map((id) => ({ id, neighbors: [1] }))] });
   const pop = new Float64Array(n).fill(2e6), ratio = new Float64Array(n).fill(0.1), k0 = new Float64Array(n).fill(1e6), delta = new Float64Array(n);
   pop[0] = 0.5e6; ratio[0] = 1.2;   // receiver with 0.4e6 of room
   migrateDistress(d, pop, ratio, k0, 1, delta);
@@ -78,7 +78,7 @@ test("damaged or hand-edited saves are rejected, never loaded", () => {
   const bad = (f: (o: any) => void, re: RegExp) => { const o = JSON.parse(JSON.stringify(base)); f(o); assert.throws(() => deserialize(JSON.stringify(o)), re); };
   bad((o) => (o.state.econ.pop[2] = "abc"), /corrupt/); bad((o) => (o.state.econ.pop[2] = -5), /corrupt/); bad((o) => (o.state.provinceStability[0] = 150), /corrupt/);
   bad((o) => (o.state.econ.dev[0] = 101), /corrupt/); bad((o) => o.state.econ.stock.pop(), /corrupt/); bad((o) => (o.state.econ.foodRatio[1] = "x"), /corrupt/);
-  assert.throws(() => buildEconData({ provinceCount: 1, provinces: [{ id: 1, pop0: NaN, dev0: 40, capFarm: 1, capPastoral: 0, capMarine: 0, capMaterials: 0 }], neighbors: [] }), /non-finite/);
+  assert.throws(() => buildEconData({ provinceCount: 1, provinces: [{ id: 1, pop0: NaN, dev0: 40, capFarm: 1, capPastoral: 0, capMarine: 0, capMaterials: 0 }], neighbors: [] }), /pop0 must be a finite number/);
   assert.throws(() => buildEconData({ provinceCount: 1, provinces: [{ id: 1, pop0: 100, dev0: 40, capFarm: 0, capPastoral: 0, capMarine: 0, capMaterials: 0 }], neighbors: [] }), /without any food capacity/);
 });
 

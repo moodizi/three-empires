@@ -1,4 +1,5 @@
 import { STATE_SCHEMA_VERSION, type WorldState } from "../sim/types";
+import { econInvariantError } from "../sim/economy";
 
 export interface SaveFile { format: "three-empires-save"; schemaVersion: number; savedAtTick: number; state: Record<string, unknown> }
 
@@ -34,15 +35,30 @@ function econV3(n: number): Record<string, unknown> {
   return { ready: 0, projected: 0, pop: z(), dev: z(), stock: z(), harvest: one(), foodRatio: one(), output: z(), surplus: z(), stabTarget: new Array(n).fill(50) };
 }
 
-/** Reject saves whose economy or stability contain NaN/Infinity or out-of-range values (hand-edited or damaged files). */
-function validateEcon(w: WorldState): void {
-  const e = w.econ, bad = (what: string): never => { throw new Error(`Save is corrupt: ${what}`); };
-  for (let i = 0; i < w.provinceCount; i++) {
-    const st = w.provinceStability[i]!; if (!Number.isFinite(st) || st < 0 || st > 100) bad("stability out of range");
-    for (const k of ["pop", "stock", "output", "foodRatio", "harvest"] as const) { const v = e[k][i]!; if (!Number.isFinite(v) || v < 0) bad(`${k} invalid`); }
-    for (const k of ["dev", "stabTarget"] as const) { const v = e[k][i]!; if (!Number.isFinite(v) || v < 0 || v > 100) bad(`${k} out of range`); }
-    if (!Number.isFinite(e.surplus[i]!)) bad("surplus invalid");
-  }
+const corrupt = (msg: string): never => { throw new Error(`Save is corrupt: ${msg}`); };
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+function intIn(o: Record<string, unknown>, k: string, lo: number, hi: number, where: string): number {
+  const v = o[k]; if (typeof v !== "number" || !Number.isInteger(v) || v < lo || v > hi) corrupt(`${where}${k} must be an integer ${lo}..${hi}, got ${JSON.stringify(v)}`); return v as number;
+}
+/** A list of exactly `len` finite numbers (checked BEFORE typed-array conversion, which would silently turn null/strings into 0/NaN). */
+function numList(o: Record<string, unknown>, k: string, len: number, where: string, lo = -Infinity, hi = Infinity, int = false): void {
+  const v = o[k]; if (!Array.isArray(v)) corrupt(`${where}${k} is missing or not a list`);
+  const a = v as unknown[]; if (a.length !== len) corrupt(`${where}${k} has ${a.length} entries, expected ${len}`);
+  for (let i = 0; i < a.length; i++) { const x = a[i]; if (typeof x !== "number" || !Number.isFinite(x) || x < lo || x > hi || (int && !Number.isInteger(x))) corrupt(`${where}${k}[${i}] is ${JSON.stringify(x)}, expected ${int ? "an integer" : "a finite number"} in ${lo}..${hi}`); }
+}
+/** Structural validation of a (migrated) save before it is converted to typed arrays. */
+function validateRaw(s: Record<string, unknown>): void {
+  intIn(s, "schemaVersion", STATE_SCHEMA_VERSION, STATE_SCHEMA_VERSION, ""); intIn(s, "seed", 0, 0xffffffff, ""); intIn(s, "rngState", 0, 0xffffffff, ""); intIn(s, "tick", 0, Number.MAX_SAFE_INTEGER, "");
+  const n = intIn(s, "provinceCount", 1, 65535, "");
+  numList(s, "provinceOwner", n, "", 0, 65535, true); numList(s, "provinceStability", n, "", 0, 100);
+  if (!isObj(s.trade)) corrupt("trade block is missing");
+  const t = s.trade as Record<string, unknown>, m = intIn(t, "edgeCount", 0, 1_000_000, "trade.");
+  numList(t, "security", m, "trade.", 0, 100); numList(t, "infra", m, "trade.", 0, 100); numList(t, "closed", m, "trade.", 0, 1, true); numList(t, "flow", m, "trade.", 0, Infinity);
+  if (!Array.isArray(t.routeSig) || t.routeSig.some((x) => typeof x !== "number" || !Number.isInteger(x) || x < 0 || x > 0xffffffff)) corrupt("trade.routeSig is invalid");
+  if (!isObj(s.econ)) corrupt("econ block is missing");
+  const e = s.econ as Record<string, unknown>;
+  intIn(e, "ready", 0, 1, "econ."); intIn(e, "projected", 0, 1, "econ.");
+  for (const k of Object.keys(ECON_TYPED)) numList(e, k, n, "econ.");
 }
 
 export function deserialize(json: string): WorldState {
@@ -55,13 +71,13 @@ export function deserialize(json: string): WorldState {
     if (!m) throw new Error(`No migration from schema ${v}`);
     s = m(s); s.schemaVersion = v + 1;
   }
+  if (!isObj(s)) corrupt("state is missing");
+  validateRaw(s);
   for (const [k, Ctor] of Object.entries(TYPED)) s[k] = Ctor.from(s[k] as number[]);
   const t = s.trade as Record<string, unknown>;
   for (const [k, Ctor] of Object.entries(TRADE_TYPED)) t[k] = Ctor.from(t[k] as number[]);
   const ec = s.econ as Record<string, unknown>;
   for (const [k, Ctor] of Object.entries(ECON_TYPED)) ec[k] = Ctor.from(ec[k] as number[]);
-  const n = Number(s.provinceCount);
-  for (const k of Object.keys(ECON_TYPED)) if ((ec[k] as ArrayLike<number>).length !== n) throw new Error("Save is corrupt: economy size mismatch");
-  validateEcon(s as unknown as WorldState);
+  const bad = econInvariantError(s as unknown as WorldState); if (bad) corrupt(bad);
   return s as unknown as WorldState;
 }

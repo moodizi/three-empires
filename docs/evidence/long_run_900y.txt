@@ -11,4 +11,4 @@ y1210 pop 163.9M  hungry 2  stab 57..72 avg 66.7  dev 95.7 out 241M famines so f
 y1310 pop 170.4M  hungry 3  stab 56..72 avg 65.5  dev 100.0 out 238M famines so far 214
 y1410 pop 172.3M  hungry 2  stab 57..69 avg 65.4  dev 100.0 out 249M famines so far 247
 y1510 pop 171.6M  hungry 1  stab 61..71 avg 66.3  dev 100.0 out 267M famines so far 296
-ms 12643
+ms 9306

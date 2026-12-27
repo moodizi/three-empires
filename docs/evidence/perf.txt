@@ -1,3 +1,14 @@
+Re-run after corrective pass (timings vary; heap numbers are GC-sensitive):
+save bytes at start 17042
+heap after 100y MB 15.9
+heap after 450y MB 13.7
+heap start 16.6 end 900y 19.8 MB
+900y full game: 9381 ms total, 10.4 ms/year, 28.6 us/tick; worst year 31.3 ms
+save bytes at 1510 21939  save+parse ms 0.3
+economy only 900y: 115 ms (0.13 ms/year)
+per-tick ms: median 0.0002 p99 0.363 max 0.605
+
+Previous (bd70bdf):
 save bytes at start 17042
 heap after 100y MB 12.2
 heap after 450y MB 12.2

@@ -1,5 +1,7 @@
 # M2 pre-merge verification — answers and evidence
 
+> Superseded in part by `docs/M2_CORRECTIVE_PASS.md`: the legacy-upgrade RNG behaviour and the save/data validation described below were corrected there (rngState is now preserved; projection uses mean harvests).
+
 Branch `m2-population-economy`. `main` is untouched. Raw outputs are in `docs/evidence/`. Everything below was run in this sandbox (Node 22, Python 3.13, headless Chromium with iPhone emulation). **Not verified:** real iPhone/Safari behaviour, and the user's own IndexedDB saves (not accessible from here; see Q1).
 
 ## Defects found and fixed in this review
@@ -71,7 +73,7 @@ Yes. `tools/build_econ.py` has no randomness, time or environment inputs and rea
 
 ## Q9. Evidence for all reported tests
 
-- `docs/evidence/m2_test_output_tap.txt`: full TAP output: **51 tests, 51 pass, 0 fail** (suites 0, cancelled 0, skipped 0), 57.6 s with coverage instrumentation.
+- `docs/evidence/m2_test_output_tap.txt`: full TAP output: **51 tests, 51 pass, 0 fail** at that time (now 80; see `docs/M2_CORRECTIVE_PASS.md`) (suites 0, cancelled 0, skipped 0), 57.6 s with coverage instrumentation.
 - `docs/evidence/checks.txt`: boundary lint OK, `tsc` (sim and app) OK, the test summary.
 - `docs/evidence/coverage.txt`: all files 95.2 % lines, 94.5 % branches; `economy.ts` 100 % / 87 %; `save.ts` 100 % / 95 %; `game.ts` 95 % / 87 %. UI and renderer are not exercised by the unit tests (covered only by the browser scripts).
 - Browser: `browser_upgrade_e2e.txt`, `browser_import_v2_year811.txt` (Chromium emulation, not Safari).

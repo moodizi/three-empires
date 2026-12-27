@@ -78,7 +78,7 @@ Integration chain: population → food need → shortage → stability → trade
 `MIGRATIONS[2]` adds an `econ` block of correct length with `ready = 0`. `deserialize` rejects a block whose array lengths differ from `provinceCount`, and (added in review) any save with NaN/Infinity/negative/out-of-range economy or stability values. `Game.load` sees `ready == 0` and calls `projectLegacy()`:
 
 - v2 recorded no population, so any number is a model output. Seeding the 610 values under a later date would misrepresent the campaign (this was a defect in the first M2 commit, fixed in review).
-- Instead a scratch world with the same seed is advanced **economy-only from 1 Jan 610 to the save's tick** (trade flows frozen at their initial values; ~0.15 ms per simulated year) and its economy and stability replace the placeholders. The save's own date, owners, trade closures, infrastructure and RNG-independent data are kept; `provinceStability` from v2 (a random walk) is discarded; `rngState` is taken from the scratch world.
+- Instead a scratch world with the same seed is advanced **economy-only from 1 Jan 610 to the save's tick** (trade flows frozen at their initial values; ~0.15 ms per simulated year) and its economy and stability replace the placeholders. The save's own date, owners, trade closures, infrastructure and RNG-independent data are kept; `provinceStability` from v2 (a random walk) is discarded; **`rngState` is kept exactly as saved** (the projection uses mean harvests and consumes no random numbers; corrective pass).
 - The world is flagged `econ.projected = 1` (persists in v3 saves). The UI shows a one-time toast ("Save upgraded: ... model projection from 610 ...") and a permanent note in the province panel.
 - A projection tracks, but is not identical to, a full simulation of the same years (tested within 2 % on total population). It is not a record of what happened in that campaign.
 
@@ -86,7 +86,7 @@ Stability is serialised as Float32 (v2 values were integers). A v1 save migrates
 
 ## 6. Tests (actual results)
 
-`npm run check`: boundary lint OK, both `tsc` projects OK, **51 tests, 51 pass, 0 fail** (25 before M2; 16 economy tests, 11 review tests; one random-walk test removed). Raw TAP output: `docs/evidence/m2_test_output_tap.txt`; line/branch coverage (Node test coverage via tsx): `docs/evidence/coverage.txt` (economy.ts 100 % lines / 87 % branches, save.ts 100 % / 95 %, game.ts 95 % / 87 %; UI and renderer are not imported by tests and are not covered).
+`npm run check`: boundary lint OK, both `tsc` projects OK, **80 tests, 80 pass, 0 fail** (25 before M2; economy, review, RNG-migration and validation tests added; one random-walk test removed). Raw TAP output: `docs/evidence/m2_test_output_tap.txt`; line/branch coverage (Node test coverage via tsx): `docs/evidence/coverage.txt` (economy.ts 100 % lines / 89 % branches, save.ts 100 % / 97 %, game.ts 95 % / 87 %; UI and renderer are not imported by tests and are not covered).
 
 Browser checks (Playwright Chromium with iPhone emulation, **not real Safari**): panel renders and updates live; a v2 app's IndexedDB autosave is upgraded by the M2 build through the real service-worker update path (`docs/evidence/browser_upgrade_e2e.txt`); a genuine year-811 v2 save imports through the UI (`docs/evidence/browser_import_v2_year811.txt`).
 
@@ -138,4 +138,4 @@ Long-run behaviour on the real map (one 900-year seed-610 run): population 124 M
 - How to design the trade ↔ food link (demands from `surplus`) without creating oscillation.
 - Whether monthly granularity and 16 climate clusters are adequate.
 
-**Run it:** `npm install && npm run check` (51 tests); regenerate data with `python3 -I tools/build_web_data.py && python3 -I tools/build_econ.py`; build with `npm run build:web`; serve with `npm run serve`.
+**Run it:** `npm install && npm run check` (80 tests); regenerate data with `python3 -I tools/build_web_data.py && python3 -I tools/build_econ.py`; build with `npm run build:web`; serve with `npm run serve`.
