@@ -1,0 +1,6 @@
+seed 610 tick0 b460d4c0
+after 1 year(s) (tick 365) 990993be
+after 10 year(s) (tick 3650) 2ded93e0
+after 100 year(s) (tick 36500) 70be375b
+after 300 year(s) (tick 109500) e925e24e
+after 900 year(s) (tick 328500) b2a994af
