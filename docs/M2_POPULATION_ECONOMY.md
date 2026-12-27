@@ -86,7 +86,7 @@ Stability is serialised as Float32 (v2 values were integers). A v1 save migrates
 
 ## 6. Tests (actual results)
 
-`npm run check`: boundary lint OK, both `tsc` projects OK, **80 tests, 80 pass, 0 fail** (25 before M2; economy, review, RNG-migration and validation tests added; one random-walk test removed). Raw TAP output: `docs/evidence/m2_test_output_tap.txt`; line/branch coverage (Node test coverage via tsx): `docs/evidence/coverage.txt` (economy.ts 100 % lines / 89 % branches, save.ts 100 % / 97 %, game.ts 95 % / 87 %; UI and renderer are not imported by tests and are not covered).
+`npm run check`: boundary lint OK, both `tsc` projects OK, **83 tests, 83 pass, 0 fail** (25 before M2; economy, review, RNG-migration and validation tests added; one random-walk test removed). Raw TAP output: `docs/evidence/m2_test_output_tap.txt`; line/branch coverage (Node test coverage via tsx): `docs/evidence/coverage.txt` (economy.ts 100 % lines / 89 % branches, save.ts 100 % / 97 %, game.ts 95 % / 87 %; UI and renderer are not imported by tests and are not covered).
 
 Browser checks (Playwright Chromium with iPhone emulation, **not real Safari**): panel renders and updates live; a v2 app's IndexedDB autosave is upgraded by the M2 build through the real service-worker update path (`docs/evidence/browser_upgrade_e2e.txt`); a genuine year-811 v2 save imports through the UI (`docs/evidence/browser_import_v2_year811.txt`).
 
@@ -138,4 +138,4 @@ Long-run behaviour on the real map (one 900-year seed-610 run): population 124 M
 - How to design the trade ↔ food link (demands from `surplus`) without creating oscillation.
 - Whether monthly granularity and 16 climate clusters are adequate.
 
-**Run it:** `npm install && npm run check` (80 tests); regenerate data with `python3 -I tools/build_web_data.py && python3 -I tools/build_econ.py`; build with `npm run build:web`; serve with `npm run serve`.
+**Run it:** `npm install && npm run check` (83 tests); regenerate data with `python3 -I tools/build_web_data.py && python3 -I tools/build_econ.py`; build with `npm run build:web`; serve with `npm run serve`.

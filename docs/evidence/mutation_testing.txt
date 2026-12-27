@@ -1,0 +1,14 @@
+Manual mutation testing of the corrective-pass regression tests (each mutation applied to the source, relevant tests run, source restored).
+Result column = did a test fail (mutant killed)?
+
+M1 remove harvest upper bound (1.35) in econInvariantError ......... KILLED (validation test 11 "harvest")
+M2 remove duplicate-province-id check in buildEconData ............. KILLED (validation tests 24, 29)
+M3 remove cluster 0..32767 range check ............................. KILLED (validation test 26)
+M4 remove foodRatio upper bound ..................................... KILLED (validation test 12)
+M5 projectLegacy: w.rngState = fresh.rngState (the original bug) ... KILLED (rng_migration tests 1-4 and year-810 variants)
+M6 remove raw `typeof x !== "number"` guard only .................... SURVIVED: equivalent mutant (Number.isFinite(null) is false, so the next guard rejects the same input)
+M6b remove BOTH typeof and Number.isFinite guards in numList ........ KILLED (validation tests 7 and 8, "2 fail")
+M7 remove neighbour symmetry check .................................. KILLED (validation test 27)
+
+Also red-first: tests/rng_migration.test.ts run against the pre-fix code: 3 pass / 5 fail; after the fix 19 pass / 0 fail (with the review tests).
+Limits: manual, 8 mutants, three source files. Not an automated mutation framework (none installed; no network).

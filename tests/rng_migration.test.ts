@@ -49,3 +49,17 @@ test("two upgrades of the same legacy save are byte-identical; upgrading is repe
   const d = await loadMapData(loader, "data/");
   for (const f of FIX) { const raw = readFileSync("tests/fixtures/saves/" + f, "utf8"); const a = new Game(d), b = new Game(d); a.load(raw); b.load(raw); a.advance(400); b.advance(400); assert.equal(a.save(), b.save(), f); }
 });
+
+// Final review item C: an upgraded legacy campaign must save/load and continue identically to never having saved.
+for (const f of FIX) {
+  test(`legacy ${f}: after upgrade, save -> load -> continue equals continuing without saving (state hash, 3 years)`, async () => {
+    const d = await loadMapData(loader, "data/"), raw = readFileSync("tests/fixtures/saves/" + f, "utf8");
+    const a = new Game(d); a.load(raw);
+    const b = new Game(d); b.load(a.save());
+    assert.equal(hashState(b.world), hashState(a.world), "identical immediately after reload");
+    assert.equal(b.world.econ.projected, 1, "projected flag survives save/load");
+    a.advance(3 * 365); b.advance(3 * 365);
+    assert.equal(hashState(b.world), hashState(a.world), "identical after continuing");
+    assert.equal(b.world.rngState, a.world.rngState);
+  });
+}
