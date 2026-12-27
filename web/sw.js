@@ -1,5 +1,5 @@
 /* Offline support: the whole game is cached on first visit. VERSION is stamped by tools/assemble_web.mjs (content hash), so a new build replaces the old cache. */
-const VERSION = "aa38fbed70";
+const VERSION = "994af007a5";
 const CACHE = "three-empires-" + VERSION;
 const ASSETS = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "data/map.json", "data/borders.json", "data/basemap.json", "data/trade.json", "data/econ.json", "data/ids.bin"];

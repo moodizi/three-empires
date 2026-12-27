@@ -1,9 +1,18 @@
 # M2 final review package and merge plan
 
-Branch `m2-population-economy`. Corrective commit `198367d` is preserved unchanged; this review adds docs, evidence and one test on top (new commit, no history rewritten, no force-push).
+Branch `m2-population-economy`. Commits `198367d` (corrective pass) and `cf8661b` (review docs) are preserved; the routeSig correction is a new commit on top (no history rewritten, no force-push).
+
+## 0. Owner-requested correction after review: `trade.routeSig` validation
+**Finding.** `validateRaw` checked `security`, `infra`, `closed`, `flow` against `trade.edgeCount` but only checked the *values* of `routeSig`, not its length.
+**One disagreement with the instruction, resolved in favour of the data.** The request said to require exactly `edgeCount` entries. `routeSig` is one signature **per trade demand** (`trade.ts`: `routeSig.length !== demands.length` → reallocated), not per edge. In the real data there are 138 edges and 5 demands; all three genuine v2 fixtures carry 5 entries. An `edgeCount` rule would reject every valid save. The length is therefore checked against the **demand count**.
+**Fix.** `src/persist/save.ts`: `routeSig` must be a list (≤ 65535 entries) of integers in 0..4294967295, validated by `numList` before typed-array conversion. `src/app/game.ts` `Game.load`: length must be 0 or exactly the number of trade demands, checked before the world is replaced (0 is legitimate: a migrated v1 save or a world whose trade system has not run; the trade system then sizes it).
+**Tests (5 new, `tests/validation.test.ts`):** per-demand length on real saves (and demands ≠ edges); shorter, longer, edgeCount-long and +100 arrays rejected; empty accepted and settles to the right length; invalid values (-1, 1.5, 2^32, 2^53, null, "7", true, {}, [1], "NaN"), missing, wrong type and 70,000 entries rejected, 2^32-1 accepted; a rejected save leaves the same world object, identical state hash, and the game then continues for 2 years exactly like a control game that never saw the bad saves.
+**Mutation checks:** removing the length check or the value check each fails 2 tests (`docs/evidence/mutation_testing.txt`, M8, M9).
+**Browser (Chromium, iPhone emulation, `docs/evidence/browser_import_rejected_routesig.txt`):** importing a save with a short routeSig and one with routeSig[0] = -1 each shows an error toast and leaves tick, rngState, total population and routeSig length unchanged.
+**Full suite after the fix:** 88 tests, 88 pass, 0 fail; boundaries OK; both `tsc` projects clean; upgrade and import e2e pass (`browser_upgrade_e2e.txt`, `browser_import_v2_year811.txt`).
 
 ## 1. Verdict
-No new defects were found in the final review. Items A–E below were each checked against code and executed tests. M2 meets the acceptance criteria except one the owner already allowed to stay open: Safari and a physical iPhone are untested. **Recommendation: READY FOR REVIEW**, merge only on the owner's explicit approval.
+One defect was reported by the owner review (routeSig length, section 0, now fixed); no others were found. Items A–E below were each checked against code and executed tests. M2 meets the acceptance criteria except one the owner already allowed to stay open: Safari and a physical iPhone are untested. **Recommendation: READY FOR REVIEW**, merge only on the owner's explicit approval.
 
 ## 2. Defects found over the whole M2 effort
 1. v2 save shown with 610 population under a later date → projection, flagged, announced (bd70bdf).
@@ -13,6 +22,7 @@ No new defects were found in the final review. Items A–E below were each check
 5. Legacy upgrade overwrote the campaign RNG state → RNG-free projection, rngState preserved (198367d).
 6. Weak `validateEcon` (no raw-type check, no upper bounds, no lengths/references) → `validateRaw` + `econInvariantError` + `econDataError` (198367d).
 7. `buildEconData` accepted duplicate/missing ids, out-of-range clusters, bad neighbours → strict (198367d).
+8. `trade.routeSig` length not validated (owner review) → per-demand length in `Game.load`, uint32 values in `validateRaw` (see section 0).
 Hardening only: service-worker precache `cache: "reload"`.
 Not defects, documented: development saturation (M5), Nubia/Byzantine assumptions (no habitable-land field).
 
@@ -24,7 +34,7 @@ Not defects, documented: development saturation (M5), Nubia/Byzantine assumption
 **E. Historical honesty.** Every economic record is `basis: "model"`, confidence "conjectural". Docs state no provincial figure is a sourced estimate. No figures were changed or invented in this review.
 
 ## 4. Tests
-`tsx --test tests/*.test.ts`: 80 pass at 198367d; with the new continuation test: 83 tests, 83 pass, 0 fail. Raw output: `docs/evidence/m2_test_output_tap.txt`. Mutation evidence: `docs/evidence/mutation_testing.txt`. Fixtures: `docs/evidence/v2_fixture_generation.md`.
+`tsx --test tests/*.test.ts`: 80 pass at 198367d; with the continuation test and the routeSig tests: 88 tests, 88 pass, 0 fail. Raw output: `docs/evidence/m2_test_output_tap.txt`. Mutation evidence: `docs/evidence/mutation_testing.txt`. Fixtures: `docs/evidence/v2_fixture_generation.md`.
 
 ## 5. Remaining risks
 Safari/WebKit and physical iPhone untested (Chromium only). Legacy upgrade is a model projection. Tuning constants are unsourced. UI/renderer not unit-tested. Mutation testing was manual (8 mutants). Service worker update latency (~daily, or "Check for updates").

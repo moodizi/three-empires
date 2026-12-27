@@ -6,6 +6,7 @@ import { buildEconData, ECON, ECON_LIMITS, econInvariantError } from "../src/sim
 import { deserialize } from "../src/persist/save";
 import { loadMapData } from "../src/mapdata/types";
 import { Game } from "../src/app/game";
+import { hashState } from "../src/core/hash";
 
 const loader = { loadJSON: async (p: string) => JSON.parse(readFileSync("web/" + p, "utf8")), loadBinary: async (p: string) => { const b = readFileSync("web/" + p); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer; } };
 const DATA = loadMapData(loader, "data/");
@@ -145,4 +146,39 @@ test("real dataset: builds, and every province gets exactly the record for its i
   assert.throws(() => buildEconData({ provinceCount: 150, provinces: rows.slice(0, 149), neighbors: nbs }), /no economic record: 150/, "incomplete real dataset");
   assert.throws(() => buildEconData({ provinceCount: 150, provinces: [...rows.slice(0, 149), { ...rows[0]! }], neighbors: nbs }), /duplicate economic record for province 1/, "duplicate in real dataset");
   assert.equal(ed.clusterCount, 16);
+});
+
+// ============================ trade.routeSig (final review correction) ============================
+// routeSig is one signature PER TRADE DEMAND (5 in the real data; 138 edges), so its length is checked against the demand count in Game.load,
+// and deserialize checks type/range. 0 entries is legitimate (trade system not yet run, e.g. a migrated v1 save).
+test("routeSig: real saves carry one signature per demand (not per edge)", async () => {
+  const { g, json } = await baseSave(); const o = JSON.parse(json);
+  assert.equal(o.state.trade.routeSig.length, g.demands.length); assert.notEqual(g.demands.length, g.graph.edgeCount, "demand count and edge count differ, so the check must use demands");
+});
+test("routeSig: shorter and longer arrays are rejected by Game.load", async () => {
+  const { json } = await baseSave(), d = await DATA, n = JSON.parse(json).state.trade.routeSig.length;
+  for (const [label, f] of [["one short", (o: any) => o.state.trade.routeSig.pop()], ["one long", (o: any) => o.state.trade.routeSig.push(1)], ["edgeCount long", (o: any) => (o.state.trade.routeSig = new Array(o.state.trade.edgeCount).fill(1))], ["much longer", (o: any) => (o.state.trade.routeSig = new Array(n + 100).fill(7))]] as const) {
+    const g = new Game(d); assert.throws(() => g.load(damage(json, f)), /different trade network|route signatures/, label);
+  }
+});
+test("routeSig: empty is accepted (migrated v1 / trade not yet run) and the world then settles to the right length", async () => {
+  const { json } = await baseSave(), d = await DATA, g = new Game(d);
+  g.load(damage(json, (o) => (o.state.trade.routeSig = []))); assert.equal(g.world.trade.routeSig.length, g.demands.length);
+});
+test("routeSig: invalid values, missing or wrong type are rejected by deserialize", async () => {
+  const { json } = await baseSave();
+  for (const bad of [-1, 1.5, 4294967296, 2 ** 53, null, "7", true, {}, [1]]) rejects(damage(json, (o) => (o.state.trade.routeSig[1] = bad)), /routeSig/, `routeSig[1]=${JSON.stringify(bad)}`);
+  rejects(damage(json, (o) => (o.state.trade.routeSig[0] = "NaN")), /routeSig/, "string NaN"); rejects(damage(json, (o) => delete o.state.trade.routeSig), /routeSig/, "missing");
+  for (const bad of [null, "abc", 5, { length: 5 }]) rejects(damage(json, (o) => (o.state.trade.routeSig = bad)), /routeSig/, `routeSig=${JSON.stringify(bad)}`);
+  rejects(damage(json, (o) => (o.state.trade.routeSig = new Array(70000).fill(1))), /routeSig/, "absurd length");
+  const ok = deserialize(damage(json, (o) => { o.state.trade.routeSig[0] = 0; o.state.trade.routeSig[1] = 4294967295; })); assert.equal(ok.trade.routeSig[1], 4294967295, "uint32 maximum is valid");
+});
+test("routeSig: a rejected save leaves the running game untouched, including its future (hash and 2 further years)", async () => {
+  const { json } = await baseSave(), d = await DATA;
+  const run = new Game(d), control = new Game(d); run.load(json); control.load(json); run.advance(200); control.advance(200);
+  const h = hashState(run.world), world = run.world;
+  for (const f of [(o: any) => o.state.trade.routeSig.pop(), (o: any) => o.state.trade.routeSig.push(1), (o: any) => (o.state.trade.routeSig[0] = -3), (o: any) => (o.state.trade.routeSig = "x")])
+    assert.throws(() => run.load(damage(json, f)));
+  assert.equal(run.world, world, "same world object"); assert.equal(hashState(run.world), h, "state hash unchanged");
+  run.advance(2 * 365); control.advance(2 * 365); assert.equal(hashState(run.world), hashState(control.world), "continues exactly like a game that never saw the bad saves");
 });

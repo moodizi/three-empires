@@ -35,6 +35,7 @@ function econV3(n: number): Record<string, unknown> {
   return { ready: 0, projected: 0, pop: z(), dev: z(), stock: z(), harvest: one(), foodRatio: one(), output: z(), surplus: z(), stabTarget: new Array(n).fill(50) };
 }
 
+const MAX_DEMANDS = 65535;
 const corrupt = (msg: string): never => { throw new Error(`Save is corrupt: ${msg}`); };
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 function intIn(o: Record<string, unknown>, k: string, lo: number, hi: number, where: string): number {
@@ -54,7 +55,11 @@ function validateRaw(s: Record<string, unknown>): void {
   if (!isObj(s.trade)) corrupt("trade block is missing");
   const t = s.trade as Record<string, unknown>, m = intIn(t, "edgeCount", 0, 1_000_000, "trade.");
   numList(t, "security", m, "trade.", 0, 100); numList(t, "infra", m, "trade.", 0, 100); numList(t, "closed", m, "trade.", 0, 1, true); numList(t, "flow", m, "trade.", 0, Infinity);
-  if (!Array.isArray(t.routeSig) || t.routeSig.some((x) => typeof x !== "number" || !Number.isInteger(x) || x < 0 || x > 0xffffffff)) corrupt("trade.routeSig is invalid");
+  // routeSig holds one signature per trade DEMAND (not per edge): its length depends on map data, so the exact length is checked in Game.load
+  // (0 is legitimate for a world whose trade system has not run yet, e.g. a migrated v1 save). Here: a list of unsigned 32-bit integers of sane size.
+  if (!Array.isArray(t.routeSig)) corrupt("trade.routeSig is missing or not a list");
+  if ((t.routeSig as unknown[]).length > MAX_DEMANDS) corrupt(`trade.routeSig has ${(t.routeSig as unknown[]).length} entries (more than ${MAX_DEMANDS})`);
+  numList(t, "routeSig", (t.routeSig as unknown[]).length, "trade.", 0, 0xffffffff, true);
   if (!isObj(s.econ)) corrupt("econ block is missing");
   const e = s.econ as Record<string, unknown>;
   intIn(e, "ready", 0, 1, "econ."); intIn(e, "projected", 0, 1, "econ.");

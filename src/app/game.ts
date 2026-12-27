@@ -70,6 +70,8 @@ export class Game {
     const w = deserialize(json), prev = this.world;
     if (w.provinceCount > this.provinceCount) throw new Error("This save has more provinces than the loaded map.");
     if (w.trade.edgeCount !== this.graph.edgeCount) throw new Error("This save was made with a different trade network.");
+    const sigs = w.trade.routeSig.length;   // one per trade demand; 0 = trade system has not run in that save (e.g. migrated v1)
+    if (sigs !== 0 && sigs !== this.demands.length) throw new Error(`This save was made with a different trade network (${sigs} route signatures, expected ${this.demands.length}).`);
     const polities = this.data.countries.length;
     for (let i = 0; i < w.provinceCount; i++) if (w.provinceOwner[i]! > polities) throw new Error(`Save is inconsistent with the map: province ${i + 1} is owned by polity ${w.provinceOwner[i]} but there are ${polities}.`);
     if (w.provinceCount < this.provinceCount) growWorld(w, this.provinceCount);

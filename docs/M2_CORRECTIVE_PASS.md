@@ -1,7 +1,7 @@
 # M2 corrective pass
 
 Branch `m2-population-economy`. `main` untouched, nothing deployed. Raw outputs in `docs/evidence/`.
-Test counts: **83 tests, 83 pass, 0 fail** (was 51). Commands and outputs are listed in the final report and in `docs/evidence/m2_test_output_tap.txt`, `checks.txt`, `coverage.txt`.
+Test counts: **88 tests, 88 pass, 0 fail** (was 51). Commands and outputs are listed in the final report and in `docs/evidence/m2_test_output_tap.txt`, `checks.txt`, `coverage.txt`.
 
 ## Issues, causes, fixes
 

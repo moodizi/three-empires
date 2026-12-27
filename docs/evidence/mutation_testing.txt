@@ -12,3 +12,7 @@ M7 remove neighbour symmetry check .................................. KILLED (va
 
 Also red-first: tests/rng_migration.test.ts run against the pre-fix code: 3 pass / 5 fail; after the fix 19 pass / 0 fail (with the review tests).
 Limits: manual, 8 mutants, three source files. Not an automated mutation framework (none installed; no network).
+
+Final-review correction (trade.routeSig):
+M8 remove the routeSig length check in Game.load ................... KILLED (validation tests 23 and 26)
+M9 remove the routeSig value check (numList) in validateRaw ......... KILLED (validation tests 25 and 26)
