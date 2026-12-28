@@ -1,0 +1,3 @@
+# Terrain relief, first visual milestone (branch `visual-terrain-relief`)
+Screenshots: headless Chromium (software rendering), desktop 1280x800 and iPhone 14 emulation. `before_*` = merged M2 build on `main`, `after_*` = this branch. Benchmark: `benchmark.json` (median of 12 full static repaints; CPU x4 throttling is an emulation, NOT a measurement on a real phone).
+What it is: shaded relief + coastal shelf derived from the real Natural Earth region polygons (117 mountain, 30 plateau, 37 desert) and the land mask. What it is not: an elevation model. The project has no DEM, so heights are a stylised proxy (see src/render/relief.ts). No snow lines, no vegetation, no invented ranges.
