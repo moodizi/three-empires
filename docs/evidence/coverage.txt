@@ -1,0 +1,11 @@
+# Subtest: food shortage: granary is drawn first, then ratio falls below 1 and population declines
+ok 9 - food shortage: granary is drawn first, then ratio falls below 1 and population declines
+# Subtest: baseline: light flow takes the cheaper route only (heavier flow congests it, see below)
+ok 52 - baseline: light flow takes the cheaper route only (heavier flow congests it, see below)
+# tests 88
+# file                    | line % | branch % | funcs % | uncovered lines
+#   game.ts               |  95.05 |    88.24 |   91.67 | 1 56-59
+#   save.ts               | 100.00 |    98.36 |  100.00 | 
+#   economy.ts            | 100.00 |    89.39 |  100.00 | 
+# tests                   |        |          |         | 
+# all files               |  96.07 |    95.32 |   99.26 | 

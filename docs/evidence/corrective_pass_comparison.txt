@@ -1,0 +1,8 @@
+Long-run comparison, 900 simulated years, seed 610, real map (tsx /tmp/exp/run.mts)
+Previous M2 verification (bd70bdf) vs corrective pass: every line identical except wall-clock "ms".
+  previous ms 12643, now 9306 (machine load only).
+Reason: native worlds never touch the changed legacy path; only Game.projectLegacy/EconomySystem.project changed, plus stricter load-time validation.
+Legacy projection now uses mean harvest (=1) instead of the scratch world's random harvests, so projected totals for v2 saves differ slightly from the previous report:
+  v2 import (5 Feb 811): population 140.8 M (previous, random harvests) -> 142.5 M (now, mean harvest): +1.2 %, devMean 58.6 -> 60.1. Expected: the projection no longer carries one random draw sequence.
+Browser (Chromium, iPhone 14 emulation, desktop Chromium engine): upgrade e2e and v2-import e2e both pass with no console errors.
+NOT VERIFIED: Safari/WebKit (not installed) and a physical iPhone.

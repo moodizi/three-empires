@@ -1,0 +1,11 @@
+// Pins M2 behaviour so that M3 can prove bit-identity when its coupling is zero. Run: cp to /tmp/g.mts; tsx /tmp/g.mts  (from the repo root, real map, default seed 610)
+import { readFileSync } from "node:fs";
+import { loadMapData } from "/home/claude/te-repo/src/mapdata/types";
+import { Game } from "/home/claude/te-repo/src/app/game";
+import { hashState } from "/home/claude/te-repo/src/core/hash";
+const loader = { async loadJSON(p: string) { return JSON.parse(readFileSync("/home/claude/te-repo/web/" + p, "utf8")); }, async loadBinary(p: string) { const b = readFileSync("/home/claude/te-repo/web/" + p); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } };
+const d = await loadMapData(loader as any, "data/"); const g = new Game(d);
+// The "M2 subset": exactly the fields that exist in schema v3, so the digest stays comparable after M3 adds a polity block.
+const m2 = () => { const w = g.world; return hashState({ seed: w.seed, rngState: w.rngState, tick: w.tick, provinceOwner: w.provinceOwner, provinceStability: w.provinceStability, econ: w.econ, trade: w.trade }); };
+console.log("seed", g.world.seed, "tick0", m2());
+let t = 0; for (const y of [1, 10, 100, 300, 900]) { g.advance(y * 365 - t); t = y * 365; console.log(`after ${y} year(s) (tick ${g.world.tick})`, m2()); }

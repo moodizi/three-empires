@@ -1,0 +1,52 @@
+INSPECTION OF THE POPULATION INPUTS (all values are model assumptions; nothing here is a historical figure)
+
+pop0 = round_to_1000( start_fill 0.80 x (farm + pastoral + marine) x devMult(40)=0.95 );  farm = area x farm_density[terrain] x region_intensity; marine = 450 x sqrt(area) if coastal + area x terrain extra
+Province AREA is the raster-fill area (km2) of the whole province; each province carries ONE terrain label. The model has no field for habitable/cultivable land.
+
+Share of the world total by farm-driven density class:
+  river     n=  8  area  2.38 M km2  pop   17.5 M  mean density 7.3/km2   (farm density assumed 9/km2)
+  plain     n= 32  area  5.21 M km2  pop   43.0 M  mean density 8.3/km2   (farm density assumed 11/km2)
+  coast     n= 18  area  2.02 M km2  pop   15.6 M  mean density 7.7/km2   (farm density assumed 8/km2)
+  island    n=  6  area  0.24 M km2  pop    1.8 M  mean density 7.6/km2   (farm density assumed 6/km2)
+  hills     n= 23  area  2.88 M km2  pop   12.3 M  mean density 4.3/km2   (farm density assumed 5/km2)
+  plateau   n= 14  area  3.56 M km2  pop    9.7 M  mean density 2.7/km2   (farm density assumed 3/km2)
+  forest    n=  5  area  1.94 M km2  pop    5.1 M  mean density 2.6/km2   (farm density assumed 3.5/km2)
+  marsh     n=  3  area  0.45 M km2  pop    1.6 M  mean density 3.5/km2   (farm density assumed 3/km2)
+  oasis     n=  9  area  2.40 M km2  pop    4.3 M  mean density 1.8/km2   (farm density assumed 3/km2)
+  mountain  n= 15  area  3.86 M km2  pop    6.6 M  mean density 1.7/km2   (farm density assumed 1.5/km2)
+  steppe    n=  6  area  5.85 M km2  pop    4.3 M  mean density 0.7/km2   (farm density assumed 0.3/km2)
+  desert    n= 11  area  3.61 M km2  pop    2.2 M  mean density 0.6/km2   (farm density assumed 0.2/km2)
+
+PROVINCES WHERE THE 'WHOLE AREA IS PRODUCTIVE' ASSUMPTION MATTERS MOST: area >= 400,000 km2 AND a farm density >= 8/km2 (river/plain/coast/island):
+  lev_nubia             LEV river  1,057,316 km2  pop0  7,393,000 ( 6.0% of total)   98% of capacity is 'farm' on the full area
+  chn_sichuan           CHN plain    523,795 km2  pop0  4,936,000 ( 4.0% of total)   98% of capacity is 'farm' on the full area
+  ind_sindh             IND river    402,194 km2  pop0  3,304,000 ( 2.7% of total)   92% of capacity is 'farm' on the full area
+
+SENSITIVITY (linear in the farm term; shows how much the answer depends on an UNKNOWN habitable fraction, not a proposed value):
+  lev_nubia if only 100% of its area were cultivable at the assumed density -> pop0 ~  7,393,000
+  lev_nubia if only  50% of its area were cultivable at the assumed density -> pop0 ~  3,777,000
+  lev_nubia if only  25% of its area were cultivable at the assumed density -> pop0 ~  1,969,000
+  lev_nubia if only  10% of its area were cultivable at the assumed density -> pop0 ~    884,000
+  lev_nubia if only   5% of its area were cultivable at the assumed density -> pop0 ~    522,000
+
+BYZANTINE REGION: terrain mix and implied density
+  byz_thrace            plain       82,091 km2    872,000  10.6/km2   farm density assumed 11
+  byz_asia              coast       91,022 km2    864,000  9.5/km2   farm density assumed 8
+  byz_lycia             coast       49,588 km2    491,000  9.9/km2   farm density assumed 8
+  byz_macedonia         hills       80,773 km2    484,000  6.0/km2   farm density assumed 5
+  byz_hellas            hills       64,566 km2    396,000  6.1/km2   farm density assumed 5
+  byz_cappadocia        plateau    115,036 km2    376,000  3.3/km2   farm density assumed 3
+  byz_galatia           plateau     83,156 km2    370,000  4.4/km2   farm density assumed 3
+  byz_bithynia          hills       49,835 km2    315,000  6.3/km2   farm density assumed 5
+  byz_constantinople    coast       14,647 km2    164,000  11.2/km2   farm density assumed 8
+  byz_lycaonia          plateau     46,888 km2    153,000  3.3/km2   farm density assumed 3
+  byz_pontus            mountain    43,725 km2    143,000  3.3/km2   farm density assumed 1.5
+  byz_crete             island      11,876 km2    126,000  10.6/km2   farm density assumed 6
+  byz_cyprus            island      10,674 km2    115,000  10.8/km2   farm density assumed 6
+  byz_cilicia           mountain    28,385 km2    104,000  3.7/km2   farm density assumed 1.5
+  total 4,973,000 over 772,262 km2 = 6.4/km2; area-weighted terrain density assumed 5.3/km2 before region factor 1.1
+  Each 10% of the BYZ area that is really lowland arable (11/km2) instead of its labelled terrain would add:
+     ~367,000 people (arithmetic on the model's own formula, not an estimate of reality)
+
+REGION TOTALS (M): {'ARB': 3.6, 'BYZ': 5.0, 'CAS': 5.3, 'CAU': 1.4, 'CHN': 28.0, 'EUR': 17.5, 'IND': 24.8, 'IRN': 4.1, 'KOR': 2.2, 'LEV': 13.0, 'MAG': 5.1, 'MES': 4.3, 'PON': 2.1, 'SEA': 1.8, 'STE': 3.6, 'TIB': 2.3}
+Largest 5 provinces by pop0: [('lev_nubia', 7.4), ('chn_sichuan', 4.9), ('ind_magadha', 3.5), ('chn_youzhou', 3.5), ('ind_sindh', 3.3)]

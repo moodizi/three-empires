@@ -1,0 +1,4 @@
+months simulated 10800 (approx 30-day steps)
+min populated pop 50000 | max foodRatio 1.712 (limit 2.25) | min stock 0 | max output per person 5.219 | non-finite 0 | invariant violations 0
+FAMINE events 292 provinces affected 132 max per province 7 | re-fires within 3 months of previous 0 (0.0% of repeat intervals)
+stability steps >0.05: 707537 direction reversals: 60040 (8.5%) | steps >3.01 pts: 16

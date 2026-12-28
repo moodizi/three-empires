@@ -69,7 +69,7 @@ async function main() {
     attachInput(canvas, renderer, (x, y) => { const id = renderer.pick(x, y); ui.select(id === ui.selected ? 0 : id); });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") autosave(); }); window.addEventListener("pagehide", autosave);
     // resume the autosave if there is one
-    try { if ((await store.list()).includes("autosave")) { const s = await store.read("autosave"); if (s) { game.load(s); pushState(); lastYear = game.date().year; lastAutosaveTick = game.world.tick; ui.updateClock(); ui.toast(`Resumed autosave · ${game.date().text}`); } } } catch { /* no saved game or unusable save: start fresh */ }
+    try { if ((await store.list()).includes("autosave")) { const s = await store.read("autosave"); if (s) { game.load(s); pushState(); lastYear = game.date().year; lastAutosaveTick = game.world.tick; ui.updateClock(); ui.toast(game.takeNotice() || `Resumed autosave · ${game.date().text}`); } } } catch { /* no saved game or unusable save: start fresh */ }
     loading.classList.add("done"); setTimeout(() => loading.remove(), 600);
     void registerSW();
     (window as unknown as Record<string, unknown>).__threeEmpires = { game, renderer, ui, data };

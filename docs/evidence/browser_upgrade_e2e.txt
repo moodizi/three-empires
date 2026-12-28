@@ -1,0 +1,11 @@
+OLD APP schema/build: 2
+v2 autosave in IndexedDB: {"schema":2,"tick":197,"keys":["slot","savedAt","tick","dateText","data"]}  live: 197 17 July 610 AD closed edges 1
+visit 1 after deploy (cache-first old assets expected): schema 2
+Check for updates -> Update installed. Reload to use the new version.
+visit 2 (new app): {"schema":3,"projected":1,"ready":1,"tick":197,"date":"17 July 610 AD","totalPopM":124.1}
+toast: Save upgraded: population and economy for 610 AD are a model projection from 610 (older saves had none).
+date preserved: true | owners preserved: true | closed routes preserved: true | infra preserved: true
+panel note shown: true
+autosave after playing on the new build: {"schema":3,"projected":1,"tick":288}
+reload again: projected flag persists 1 | notice not repeated: true
+console/page errors: []

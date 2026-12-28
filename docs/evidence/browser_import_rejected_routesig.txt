@@ -1,0 +1,4 @@
+before {"tick":46,"rng":610,"pop":123978828.1082018,"sig":5}
+bad_short.json -> toast: Could not import: This save was made with a different trade network (4 route signatures, expected 5). | game untouched: true
+bad_value.json -> toast: Could not import: Save is corrupt: trade.routeSig[0] is -1, expected an integer in 0..4294967295 | game untouched: true
+page errors: []

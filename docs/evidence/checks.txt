@@ -1,0 +1,6 @@
+$ node tools/check-boundaries.mjs
+boundaries OK: core/sim/persist are platform-free
+$ tsc -p tsconfig.sim.json
+OK
+$ tsc -p tsconfig.json
+OK

@@ -1,0 +1,14 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { loadMapData } from "/tmp/v2tree/src/mapdata/types";
+import { Game } from "/tmp/v2tree/src/app/game";
+const loader = { async loadJSON(p: string) { return JSON.parse(readFileSync("/tmp/v2tree/web/" + p, "utf8")); }, async loadBinary(p: string) { const b = readFileSync("/tmp/v2tree/web/" + p); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } };
+const d = await loadMapData(loader as any, "data/");
+const out = "/home/claude/te-repo/tests/fixtures/saves/";
+const g = new Game(d);
+const dump = (name: string) => { const s = g.save(); writeFileSync(out + name, s); const o = JSON.parse(s); console.log(name, "schema", o.schemaVersion, o.state.schemaVersion, "tick", o.state.tick, "bytes", s.length, "date", g.date().text); };
+dump("v2_tick0.json");
+g.advance(400); dump("v2_tick400.json");
+g.advance(365 * 20); 
+const edge = d.trade.graph.edges.findIndex((e: any) => e.family && String(e.family).includes("hexi")); 
+g.command({ type: "SET_EDGE_CLOSED", edge: edge >= 0 ? edge : 5, closed: true }); g.advance(365 * 180); dump("v2_tick_year810_closed_edge.json");
+console.log("closed edges", Array.from(g.world.trade.closed).reduce((a: number, b: number) => a + b, 0));

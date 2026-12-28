@@ -1,0 +1,37 @@
+All values are model assumptions. params: farm/km2 {'plain': 11, 'river': 9, 'coast': 8, 'hills': 5, 'plateau': 3, 'forest': 3.5, 'marsh': 3, 'steppe': 0.3, 'oasis': 3, 'island': 6, 'mountain': 1.5, 'desert': 0.2}
+region intensity {'CHN': 1.1, 'IND': 1.1, 'MES': 1.2, 'LEV': 1.0, 'BYZ': 1.1, 'EUR': 0.6, 'IRN': 0.7, 'CAS': 0.6, 'ARB': 0.5, 'MAG': 0.6, 'CAU': 0.7, 'PON': 0.5, 'STE': 1.0, 'TIB': 0.5, 'SEA': 0.7, 'KOR': 0.9}
+marine: 450.0 rations per sqrt(km2) if coastal + terrain extras; start_fill 0.8; devMult(40)=0.95
+
+-- LEV region (contains Nubia) --
+lev_antioch           LEV coast        43,087 km2  farm    344,696 past    8,617 marine  179,582  pop0    405,000  9.4/km2
+lev_damascus          LEV hills        43,032 km2  farm    215,160 past   34,426 marine   93,349  pop0    261,000  6.1/km2
+lev_euphratensis      LEV plain        58,915 km2  farm    648,065 past   17,674 marine        0  pop0    506,000  8.6/km2
+lev_steppe            LEV desert      130,846 km2  farm     26,169 past   39,254 marine        0  pop0     50,000  0.4/km2
+lev_palestine         LEV hills        27,776 km2  farm    138,880 past   22,221 marine   74,998  pop0    179,000  6.4/km2
+lev_transjordan       LEV desert      113,682 km2  farm     22,736 past   34,105 marine  151,725  pop0    159,000  1.4/km2
+lev_alexandria        LEV coast        34,953 km2  farm    279,624 past    6,991 marine  154,037  pop0    335,000  9.6/km2
+lev_pelusium          LEV desert       67,416 km2  farm     13,483 past   20,225 marine  116,841  pop0    114,000  1.7/km2
+lev_babylon           LEV river        29,906 km2  farm    269,154 past    5,981 marine        0  pop0    209,000  7.0/km2
+lev_middle_egypt      LEV river        74,528 km2  farm    670,752 past   14,906 marine        0  pop0    521,000  7.0/km2
+lev_thebaid           LEV river       182,445 km2  farm  1,642,005 past   36,489 marine  192,211  pop0  1,422,000  7.8/km2
+lev_nubia             LEV river     1,057,316 km2  farm  9,515,844 past  211,463 marine        0  pop0  7,393,000  7.0/km2
+lev_axum              LEV mountain    747,391 km2  farm  1,121,086 past  373,696 marine  389,033  pop0  1,432,000  1.9/km2
+
+-- BYZ region --
+byz_constantinople    BYZ coast        14,647 km2  farm    128,894 past    2,929 marine   83,755  pop0    164,000  11.2/km2
+byz_thrace            BYZ plain        82,091 km2  farm    993,301 past   24,627 marine  128,932  pop0    872,000  10.6/km2
+byz_macedonia         BYZ hills        80,773 km2  farm    444,252 past   64,618 marine  127,893  pop0    484,000  6.0/km2
+byz_hellas            BYZ hills        64,566 km2  farm    355,113 past   51,653 marine  114,344  pop0    396,000  6.1/km2
+byz_crete             BYZ island       11,876 km2  farm     78,382 past    2,375 marine   84,668  pop0    126,000  10.6/km2
+byz_bithynia          BYZ hills        49,835 km2  farm    274,092 past   39,868 marine  100,457  pop0    315,000  6.3/km2
+byz_asia              BYZ coast        91,022 km2  farm    800,994 past   18,204 marine  317,808  pop0    864,000  9.5/km2
+byz_galatia           BYZ plateau      83,156 km2  farm    274,415 past   83,156 marine  129,766  pop0    370,000  4.4/km2
+byz_lycaonia          BYZ plateau      46,888 km2  farm    154,730 past   46,888 marine        0  pop0    153,000  3.3/km2
+byz_lycia             BYZ coast        49,588 km2  farm    436,374 past    9,918 marine  199,384  pop0    491,000  9.9/km2
+byz_cilicia           BYZ mountain     28,385 km2  farm     46,835 past   14,192 marine   75,815  pop0    104,000  3.7/km2
+byz_cappadocia        BYZ plateau     115,036 km2  farm    379,619 past  115,036 marine        0  pop0    376,000  3.3/km2
+byz_pontus            BYZ mountain     43,725 km2  farm     72,146 past   21,862 marine   94,097  pop0    143,000  3.3/km2
+byz_cyprus            BYZ island       10,674 km2  farm     70,448 past    2,135 marine   78,514  pop0    115,000  10.8/km2
+BYZ total 4,973,000 area 772,262
+
+Nubia share of LEV total: 57%
