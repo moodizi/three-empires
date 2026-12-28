@@ -1,9 +1,10 @@
 /* Offline support: the whole game is cached on first visit. VERSION is stamped by tools/assemble_web.mjs (content hash), so a new build replaces the old cache. */
-const VERSION = "10f4b7eeac";
+const VERSION = "994af007a5";
 const CACHE = "three-empires-" + VERSION;
 const ASSETS = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
-  "data/map.json", "data/borders.json", "data/basemap.json", "data/trade.json", "data/ids.bin"];
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
+  "data/map.json", "data/borders.json", "data/basemap.json", "data/trade.json", "data/econ.json", "data/ids.bin"];
+// Precache with cache:"reload" so a new version never stores files from the browser's HTTP cache that were fetched minutes ago (stale app.js with a new version stamp).
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("three-empires-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
