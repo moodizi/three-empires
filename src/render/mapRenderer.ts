@@ -28,7 +28,7 @@ export class MapRenderer {
   private patterns: { mountain: CanvasPattern; desert: CanvasPattern; plateau: CanvasPattern } | null = null;
   private seaPattern: CanvasPattern | null = null;
   // relief + coastal shelf (built once, shortly after the first frame; see relief.ts for what they do and do not represent)
-  private relief: HTMLCanvasElement | null = null; private shelf: HTMLCanvasElement | null = null; reliefBuildMs = 0;
+  private relief: CanvasImageSource | null = null; private shelf: CanvasImageSource | null = null; reliefBuildMs = 0; reliefSource: "none" | "baked" | "computed" = "none";
   // vector layers
   private coastLines = new TiledLines(); private coastTiles: TileSet = new Map();
   private borderLines = new TiledLines(); private tileProv: TileSet = new Map(); private tilePolity: TileSet = new Map(); private tileFront: TileSet = new Map();
@@ -62,8 +62,8 @@ export class MapRenderer {
     this.fill = document.createElement("canvas"); this.fill.width = data.raster.width; this.fill.height = data.raster.height;
     this.fillCtx = this.fill.getContext("2d")!;
     this.fillImg = this.fillCtx.createImageData(data.raster.width, data.raster.height); this.fill32 = new Uint32Array(this.fillImg.data.buffer);
-    this.buildVectors(); this.buildPatterns(); const idle = (f: () => void) => { const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback; if (ric) ric(f, { timeout: 2500 }); else setTimeout(f, 1200); };
-    idle(() => { try { this.buildRelief(); } catch { /* relief is cosmetic: never block the map */ } this.cacheDirty = true; this.needs = true; }); this.buildPolityStats();
+    this.buildVectors(); this.buildPatterns(); const compute = () => { const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback, f = () => { try { this.buildRelief(); this.reliefSource = "computed"; } catch { /* relief is cosmetic: never block the map */ } this.cacheDirty = true; this.needs = true; }; if (ric) ric(f, { timeout: 2500 }); else setTimeout(f, 1200); };
+    if (/[?&]nobaked\b/.test(location.search)) compute(); else this.loadBaked().then((ok) => { if (!ok) compute(); })
     this.tradeNodes = data.trade.graph.nodes.map((n) => { const [x, y] = this.proj.toUnits(n.lon, n.lat); return { x, y, name: n.name, kind: n.kind }; });
     this.tradeEdges = data.trade.graph.edges.map((e, i) => {
       const A = this.tradeNodes[e.a]!, B = this.tradeNodes[e.b]!; const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
@@ -99,6 +99,17 @@ export class MapRenderer {
       for (const poly of d.basemap.relief[k]) for (const r of poly) { const P = this.reliefPaths[k]; P.moveTo(r[0]!, r[1]!); for (let i = 2; i < r.length; i += 2) P.lineTo(r[i]!, r[i + 1]!); P.closePath(); }
     }
   }
+  /** Pre-baked relief/shelf images (tools/bake_relief.mjs), served from data/ and precached: decoding costs a few ms instead of the ~0.1-0.5 s computation. Resolves false if either is missing or fails. */
+  private async loadBaked(): Promise<boolean> {
+    const load = (u: string) => new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error(u)); i.src = u; });
+    try {
+      const t0 = performance.now(), [r, sh] = await Promise.all([load("data/relief.png"), load("data/shelf.png")]);
+      if (r.width !== sh.width || r.height !== sh.height) return false;
+      this.relief = r; this.shelf = sh; this.reliefSource = "baked"; this.reliefBuildMs = performance.now() - t0; this.cacheDirty = true; this.needs = true; return true;
+    } catch { return false; }
+  }
+  /** For the bake tool only: force the computation and return both layers as PNG data URLs. */
+  exportRelief(): { relief: string; shelf: string } { this.buildRelief(); return { relief: (this.relief as HTMLCanvasElement).toDataURL("image/png"), shelf: (this.shelf as HTMLCanvasElement).toDataURL("image/png") }; }
   /** Rasterise the real relief regions and the land mask at 1 pixel per map unit and derive the shaded relief layer and the coastal shelf (relief.ts). */
   private buildRelief() {
     const t0 = performance.now(), ppu = 0.5, w = Math.round(this.W * ppu), h = Math.round(this.H * ppu), R = this.data.raster, k = this.S / ppu;   // grid at 0.5 px per map unit: 4x cheaper, the layer is soft anyway
