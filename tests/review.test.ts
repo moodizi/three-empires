@@ -20,7 +20,7 @@ for (const f of FIX) {
   test(`upgrade ${f}: keeps date, owners, closures and infrastructure; economy is a flagged projection, not 610 values under a later date`, async () => {
     const d = await load(), raw = readFileSync("tests/fixtures/saves/" + f, "utf8"), old = JSON.parse(raw).state;
     const g = new Game(d); g.load(raw); const w = g.world;
-    assert.equal(w.schemaVersion, 3); assert.equal(w.tick, old.tick); assert.equal(w.seed, old.seed);
+    assert.equal(w.schemaVersion, 4); assert.equal(w.tick, old.tick); assert.equal(w.seed, old.seed);
     assert.deepEqual(Array.from(w.provinceOwner), old.provinceOwner);
     assert.deepEqual(Array.from(w.trade.closed), old.trade.closed); assert.deepEqual(Array.from(w.trade.infra), old.trade.infra);
     assert.equal(w.econ.ready, 1); assert.equal(w.econ.projected, 1);

@@ -147,15 +147,15 @@ test("schema v2 -> v3 migration: v2 save loads, keeps tick/owners/trade, economy
   const d = await loadMapData({ loadJSON: async (p: string) => JSON.parse(readFileSync("web/" + p, "utf8")), loadBinary: async (p: string) => { const b = readFileSync("web/" + p); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer; } }, "data/");
   const g = new Game(d); g.advance(400);
   // hand-build the exact v2 on-disk shape: Uint8 stability random-walk values, no econ block
-  const v3 = JSON.parse(g.save()); const st = v3.state; delete st.econ; st.provinceStability = st.provinceStability.map((x: number) => Math.round(x)); st.schemaVersion = 2; v3.schemaVersion = 2;
+  const v3 = JSON.parse(g.save()); const st = v3.state; delete st.econ; delete st.polity; st.provinceStability = st.provinceStability.map((x: number) => Math.round(x)); st.schemaVersion = 2; v3.schemaVersion = 2;
   const v2json = JSON.stringify(v3);
   const w = deserialize(v2json);
-  assert.equal(w.schemaVersion, 3); assert.equal(w.econ.ready, 0); assert.equal(w.econ.pop.length, 150); assert.equal(w.tick, g.world.tick);
+  assert.equal(w.schemaVersion, 4); assert.equal(w.econ.ready, 0); assert.equal(w.econ.pop.length, 150); assert.equal(w.tick, g.world.tick);
   const g2 = new Game(d); g2.load(v2json);
   assert.equal(g2.world.econ.ready, 1); assert.equal(g2.world.tick, g.world.tick); assert.deepEqual(Array.from(g2.world.provinceOwner), Array.from(g.world.provinceOwner));
   assert.ok(g2.world.econ.pop.every((p) => p > 0) && g2.world.provinceStability.every((s) => s >= 0 && s <= 100));
   g2.advance(365); assert.ok(g2.world.econ.pop.every((p) => Number.isFinite(p)));
-  assert.throws(() => deserialize(JSON.stringify({ format: "three-empires-save", schemaVersion: 4, savedAtTick: 0, state: {} })), /newer/);
+  assert.throws(() => deserialize(JSON.stringify({ format: "three-empires-save", schemaVersion: 5, savedAtTick: 0, state: {} })), /newer/);
 });
 
 // ---------------- real data ----------------

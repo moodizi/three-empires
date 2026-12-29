@@ -1,6 +1,6 @@
 /** Thin wrapper that wires the portable simulation to loaded map data. No rendering or DOM here. */
 import { dateFromTick } from "../core/calendar";
-import { applyCommand, buildEconData, buildTradeGraph, econDataError, createEconomySystem, createTradeSystem, createWorld, growWorld, run, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
+import { applyCommand, buildEconData, buildTradeGraph, econDataError, createEconomySystem, createTradeSystem, createWorld, growWorld, POLITY, run, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
 import { SYSTEMS } from "../sim/systems";
 import { deserialize, serialize } from "../persist/save";
 import type { MapData } from "../mapdata/types";
@@ -73,6 +73,7 @@ export class Game {
     const sigs = w.trade.routeSig.length;   // one per trade demand; 0 = trade system has not run in that save (e.g. migrated v1)
     if (sigs !== 0 && sigs !== this.demands.length) throw new Error(`This save was made with a different trade network (${sigs} route signatures, expected ${this.demands.length}).`);
     const polities = this.data.countries.length;
+    for (let sl = polities + 1; sl <= POLITY.STATIC_SLOTS; sl++) if (w.polity.status[sl] !== 0) throw new Error(`Save is inconsistent with the map: static polity slot ${sl} is in use but the map has ${polities} polities.`);
     for (let i = 0; i < w.provinceCount; i++) if (w.provinceOwner[i]! > polities) throw new Error(`Save is inconsistent with the map: province ${i + 1} is owned by polity ${w.provinceOwner[i]} but there are ${polities}.`);
     if (w.provinceCount < this.provinceCount) growWorld(w, this.provinceCount);
     if (w.econ.ready) { const bad = econDataError(w, this.econSys.data); if (bad) throw new Error(`Save is inconsistent with the map's economic data: ${bad}`); }

@@ -1,5 +1,6 @@
 /** WorldState: the single source of truth. Plain data only (numbers, strings, typed arrays) so it is portable to any engine. */
-export const STATE_SCHEMA_VERSION = 3;
+import type { PolityState } from "./polity";
+export const STATE_SCHEMA_VERSION = 4;
 
 export interface WorldState {
   schemaVersion: number;
@@ -14,6 +15,8 @@ export interface WorldState {
   econ: EconState;
   /** Dynamic trade-network state. Topology (nodes/edges) is static data; only per-edge conditions live here. */
   trade: TradeState;
+  /** Political structures (M3.0c, schema v4): slots, rulers, houses, claims. Structure only until M3.1; see polity.ts. */
+  polity: PolityState;
 }
 
 /** Provincial economy state (schema v3). All per-province arrays are indexed by province id - 1 and have fixed size: no growth over time.

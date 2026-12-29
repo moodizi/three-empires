@@ -1,3 +1,4 @@
+import { emptyPolity, growPolity } from "./polity";
 import { STATE_SCHEMA_VERSION, type EconState, type TradeState, type WorldState } from "./types";
 
 export function emptyTrade(edgeCount: number): TradeState {
@@ -23,6 +24,7 @@ export function createWorld(seed: number, provinceCount: number, initialOwner?: 
     provinceStability: new Float32Array(provinceCount).fill(50),
     econ: emptyEcon(provinceCount),
     trade: emptyTrade(edgeCount),
+    polity: emptyPolity(provinceCount),
   };
 }
 
@@ -37,5 +39,6 @@ export function growWorld(state: WorldState, newCount: number): void {
   for (const k of ["pop", "dev", "stock", "harvest", "foodRatio", "output", "surplus", "stabTarget"] as const) (e[k] as Float64Array).set(o[k] as Float64Array);
   e.ready = o.ready; e.projected = o.projected; state.econ = e;
   state.provinceOwner = owner; state.provinceStability = stab; state.provinceCount = newCount;
+  growPolity(state.polity, newCount);
   void old;
 }

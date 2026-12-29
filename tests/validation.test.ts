@@ -18,7 +18,7 @@ const damage = (json: string, f: (o: any) => void, raw?: (t: string) => string) 
 const rejects = (json: string, re: RegExp, msg: string) => assert.throws(() => deserialize(json), re, msg);
 
 test("valid saves still load: a fresh v3 save, and every genuine v2 fixture", async () => {
-  const { json } = await baseSave(); const w = deserialize(json); assert.equal(w.schemaVersion, 3); assert.equal(econInvariantError(w), null);
+  const { json } = await baseSave(); const w = deserialize(json); assert.equal(w.schemaVersion, 4); assert.equal(econInvariantError(w), null);
   for (const f of readdirSync("tests/fixtures/saves").filter((x) => x.startsWith("v2_"))) assert.doesNotThrow(() => deserialize(readFileSync("tests/fixtures/saves/" + f, "utf8")), f);
 });
 test("the model's own limits hold for every state a simulation reaches (no false rejection of legitimate saves)", async () => {
@@ -85,7 +85,7 @@ test("incorrect array lengths are rejected (economy, stability, owners, trade)",
 test("inconsistent province / economic records are rejected when loaded against the map", async () => {
   const { json, g } = await baseSave(); const d = (g as any).data;
   assert.throws(() => new Game(d).load(damage(json, (o) => (o.state.provinceOwner[5] = 500))), /owned by polity 500/, "owner is not a polity");
-  assert.throws(() => new Game(d).load(damage(json, (o) => { o.state.provinceCount = 151; for (const k of ["provinceOwner", "provinceStability"]) o.state[k].push(0); for (const k of ["pop", "dev", "stock", "foodRatio", "output", "surplus", "stabTarget"]) o.state.econ[k].push(0); o.state.econ.harvest.push(1); })), /more provinces than the loaded map/);
+  assert.throws(() => new Game(d).load(damage(json, (o) => { o.state.provinceCount = 151; for (const k of ["provinceOwner", "provinceStability"]) o.state[k].push(0); for (const k of ["pop", "dev", "stock", "foodRatio", "output", "surplus", "stabTarget"]) o.state.econ[k].push(0); o.state.econ.harvest.push(1); for (const k of ["stabMod", "unrest", "formMonths"]) o.state.polity[k].push(0); })), /more provinces than the loaded map/);
   const e = new Game(d); const ed = (e as any).econSys.data; ed.capFarm[7] = ed.capPastoral[7] = ed.capMarine[7] = 0;   // a map whose data gives province 8 no land
   assert.throws(() => e.load(json), /no food capacity in the economic data/, "population in a province without capacity");
   const before = new Game(d); const tick = before.world.tick; assert.throws(() => before.load(damage(json, (o) => (o.state.econ.pop[0] = -1)))); assert.equal(before.world.tick, tick, "a rejected save leaves the running game untouched");

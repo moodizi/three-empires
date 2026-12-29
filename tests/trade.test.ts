@@ -80,9 +80,9 @@ test("trade state is deterministic and survives save/load", () => {
 
 test("old v1 saves load (trade state added by migration)", () => {
   const w = createWorld(3, 10); const obj = JSON.parse(serialize(w));
-  obj.schemaVersion = 1; delete obj.state.trade; delete obj.state.econ; obj.state.schemaVersion = 1;
+  obj.schemaVersion = 1; delete obj.state.trade; delete obj.state.econ; delete obj.state.polity; obj.state.schemaVersion = 1;
   const r = deserialize(JSON.stringify(obj));
-  assert.equal(r.trade.edgeCount, 0); assert.equal(r.schemaVersion, 3); assert.equal(r.econ.ready, 0);
+  assert.equal(r.trade.edgeCount, 0); assert.equal(r.schemaVersion, 4); assert.equal(r.econ.ready, 0);
 });
 
 // ---- REAL candidate network (data/trade/graph.json) ----

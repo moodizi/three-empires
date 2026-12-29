@@ -1,4 +1,4 @@
-# M3 design: political simulation (REVISION 2, PROPOSAL, NOT IMPLEMENTED)
+# M3 design: political simulation (REVISION 2, PROPOSAL, NOT IMPLEMENTED beyond M3.0b keyed RNG and M3.0c structures)
 
 Status: revised after owner/ChatGPT review. **No M3 code exists.** M3 starts only after M2 is merged by the owner and this document is approved. Every constant below is a *model assumption* (basis "model", confidence "conjectural") unless a line says otherwise; structure is fixed by this document, constants are tuned inside the stated acceptance bands at each gate.
 
