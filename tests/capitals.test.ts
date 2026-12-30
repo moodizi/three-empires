@@ -14,7 +14,7 @@ const recs = (): CapitalRecord[] => JSON.parse(JSON.stringify(cap.capitals));
 
 test("proposed capital list: 48 states, all valid against 610 ownership, no capital for the stateless commons", () => {
   assert.equal(cap.capitals.length, 48); assert.equal(capitalDataError(recs(), owners, tags), "");
-  assert.ok(!cap.capitals.some((r: CapitalRecord) => r.tag === "TRB")); assert.match(cap.status, /PROPOSED/);
+  assert.ok(!cap.capitals.some((r: CapitalRecord) => r.tag === "TRB")); assert.match(cap.status, /APPROVED by owner 2026-12-30/);
 });
 test("honesty: no record claims a citation it does not have; multi-province choices carry a confidence other than sole_province", () => {
   for (const r of cap.capitals as CapitalRecord[]) { assert.equal(r.basis, "historical_consensus_unreferenced"); assert.equal(r.confidence === "sole_province", owners.get(r.tag)!.length === 1); }

@@ -1,6 +1,6 @@
 {
  "scenario": 610,
- "status": "PROPOSED, awaiting owner approval",
+ "status": "APPROVED by owner 2026-12-30 (choices); per-record citations still to be attached",
  "note": "Capitals of the 48 states at 1 Jan 610. Single-province states are trivial. Multi-province choices carry a confidence label and rationale. basis=historical_consensus_unreferenced means the choice reflects standard historical knowledge but no per-record citation has been attached yet; do not present as documented until citations are added.",
  "capitals": [
   {
