@@ -4,3 +4,4 @@ export * from "./economy";
 export * from "./trade";
 export { step, run, applyCommand } from "./sim";
 export * from "./polity";
+export * from "./polity_data";

@@ -1,0 +1,395 @@
+{
+ "scenario": 610,
+ "status": "PROPOSED, awaiting owner approval",
+ "note": "Capitals of the 48 states at 1 Jan 610. Single-province states are trivial. Multi-province choices carry a confidence label and rationale. basis=historical_consensus_unreferenced means the choice reflects standard historical knowledge but no per-record citation has been attached yet; do not present as documented until citations are added.",
+ "capitals": [
+  {
+   "tag": "BYZ",
+   "capital_province": 31,
+   "seat": "Constantinople",
+   "confidence": "consensus",
+   "rationale": "Constantinople, the imperial capital throughout.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "SAS",
+   "capital_province": 133,
+   "seat": "Ctesiphon (Veh-Ardashir)",
+   "confidence": "consensus",
+   "rationale": "Ctesiphon (Veh-Ardashir) was the royal residence; Khusrow II also resided at Dastagird, but Ctesiphon is the capital of the realm.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "VIS",
+   "capital_province": 3,
+   "seat": "Toletum (Toledo)",
+   "confidence": "consensus",
+   "rationale": "Toledo, the Visigothic royal seat since the later 6th century.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "NEU",
+   "capital_province": 5,
+   "seat": "Paris",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "AUS",
+   "capital_province": 6,
+   "seat": "Metz",
+   "confidence": "approximate",
+   "rationale": "Metz was the principal Austrasian seat; Reims also served as a royal residence.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "BUR",
+   "capital_province": 7,
+   "seat": "Lugdunum (Lyon)",
+   "confidence": "approximate",
+   "rationale": "The Burgundian kingdom was ruled from the Saone-Rhone region (Chalon-sur-Saone, Lyon); the Rhone-corridor province is certain, the exact city within it is not modelled.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "LOM",
+   "capital_province": 15,
+   "seat": "Ticinum (Pavia) and Mediolanum (Milan)",
+   "confidence": "consensus",
+   "rationale": "Pavia (Ticinum) under Agilulf; Milan was used earlier.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "ASX",
+   "capital_province": 11,
+   "seat": "Canterbury and London",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "NOR",
+   "capital_province": 12,
+   "seat": "Bamburgh and York",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "BRY",
+   "capital_province": 13,
+   "seat": "Deganwy (Gwynedd)",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "IRL",
+   "capital_province": 14,
+   "seat": "Tara",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "AVR",
+   "capital_province": 25,
+   "seat": "(Avar ring camps)",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "WTK",
+   "capital_province": 81,
+   "seat": "Suyab",
+   "confidence": "approximate",
+   "rationale": "Suyab in Semirechye, the western khagan's principal centre; a nomadic court moved seasonally.",
+   "basis": "historical_consensus_unreferenced",
+   "alternative_province": 82
+  },
+  {
+   "tag": "ETK",
+   "capital_province": 146,
+   "seat": "Otuken region",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "SUI",
+   "capital_province": 87,
+   "seat": "Daxing (Chang'an)",
+   "confidence": "disputed",
+   "rationale": "Daxing (Chang'an) was the de jure capital; Emperor Yang resided largely at Luoyang (Dongdu) and travelled. Choice follows the de jure capital.",
+   "basis": "historical_consensus_unreferenced",
+   "alternative_province": 88
+  },
+  {
+   "tag": "GOG",
+   "capital_province": 104,
+   "seat": "Pyongyang",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "BAE",
+   "capital_province": 105,
+   "seat": "Sabi (Buyeo)",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "SIL",
+   "capital_province": 106,
+   "seat": "Gyeongju",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "TUY",
+   "capital_province": 149,
+   "seat": "Fusi",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "TIB",
+   "capital_province": 148,
+   "seat": "Yarlung valley",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "KSH",
+   "capital_province": 48,
+   "seat": "Srinagar",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "SND",
+   "capital_province": 45,
+   "seat": "Aror",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "KAB",
+   "capital_province": 46,
+   "seat": "Peshawar and Kabul",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "HAR",
+   "capital_province": 49,
+   "seat": "Sthanvishvara (Thanesar)",
+   "confidence": "approximate",
+   "rationale": "Thanesar (Sthanvishvara), the Pushyabhuti seat; Kanyakubja became the principal capital under Harsha later in his reign.",
+   "basis": "historical_consensus_unreferenced",
+   "alternative_province": 50
+  },
+  {
+   "tag": "LGU",
+   "capital_province": 51,
+   "seat": "Pataliputra",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "GAU",
+   "capital_province": 52,
+   "seat": "Karnasuvarna",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "KAM",
+   "capital_province": 53,
+   "seat": "Pragjyotishpura",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "MAI",
+   "capital_province": 54,
+   "seat": "Valabhi",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "RAJ",
+   "capital_province": 55,
+   "seat": "Ujjayini (Ujjain)",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "CLK",
+   "capital_province": 56,
+   "seat": "Vatapi (Badami)",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "KAL",
+   "capital_province": 57,
+   "seat": "Nagpur region",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "AKP",
+   "capital_province": 58,
+   "seat": "Pishtapura",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "PAL",
+   "capital_province": 59,
+   "seat": "Kanchipuram and Madurai",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "KER",
+   "capital_province": 60,
+   "seat": "Muziris",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "SRI",
+   "capital_province": 61,
+   "seat": "Anuradhapura",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "GAO",
+   "capital_province": 83,
+   "seat": "Gaochang",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "KUC",
+   "capital_province": 84,
+   "seat": "Kucha",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "SHU",
+   "capital_province": 85,
+   "seat": "Shule (Kashgar)",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "KHO",
+   "capital_province": 86,
+   "seat": "Yutian (Khotan)",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "SOG",
+   "capital_province": 75,
+   "seat": "Samarkand",
+   "confidence": "approximate",
+   "rationale": "Sogdian city-states had no single capital; Samarkand was the most prominent.",
+   "basis": "historical_consensus_unreferenced",
+   "alternative_province": 76
+  },
+  {
+   "tag": "KHW",
+   "capital_province": 77,
+   "seat": "Kath",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "FER",
+   "capital_province": 78,
+   "seat": "Kasan and Akhsikath",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "CHH",
+   "capital_province": 79,
+   "seat": "Chach",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "TOK",
+   "capital_province": 80,
+   "seat": "Balkh",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "AXU",
+   "capital_province": 74,
+   "seat": "Axum",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "NUB",
+   "capital_province": 73,
+   "seat": "Dongola",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "BER",
+   "capital_province": 129,
+   "seat": "Altava and Volubilis",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  },
+  {
+   "tag": "GEO",
+   "capital_province": 141,
+   "seat": "Mtskheta and Archaeopolis",
+   "confidence": "sole_province",
+   "rationale": "The state holds exactly one province; the capital is that province.",
+   "basis": "historical_consensus_unreferenced"
+  }
+ ]
+}
