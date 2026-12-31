@@ -1,6 +1,6 @@
 /** Thin wrapper that wires the portable simulation to loaded map data. No rendering or DOM here. */
 import { dateFromTick } from "../core/calendar";
-import { applyCommand, buildEconData, buildTradeGraph, econDataError, createEconomySystem, createTradeSystem, createWorld, growWorld, POLITY, run, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
+import { applyCommand, buildEconData, buildTradeGraph, econDataError, createEconomySystem, createTradeSystem, createPolitySystem, buildPolityData, type PolitySystem, createWorld, growWorld, POLITY, run, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
 import { SYSTEMS } from "../sim/systems";
 import { deserialize, serialize } from "../persist/save";
 import type { MapData } from "../mapdata/types";
@@ -9,7 +9,7 @@ export const MONTHS = ["January", "February", "March", "April", "May", "June", "
 export const SPEEDS = [0, 3, 10, 30];   // game days per real second (index 0 = paused)
 
 export class Game {
-  world: WorldState; graph: TradeGraph; systems: System[]; demands: TradeDemand[]; private tradeSys: TradeSystem; private econSys: EconomySystem;
+  world: WorldState; graph: TradeGraph; systems: System[]; demands: TradeDemand[]; private tradeSys: TradeSystem; private econSys: EconomySystem; polSys: PolitySystem;
   speed = 0; private acc = 0; shifts: { tick: number; text: string }[] = [];
   readonly provinceCount: number;
   constructor(readonly data: MapData, seed = 610) {
@@ -24,7 +24,11 @@ export class Game {
       neighbors: data.provinces.map((p) => ({ id: p.id, neighbors: Object.keys(p.neighbors).map(Number) })) });
     this.econSys = createEconomySystem(econ, this.graph);
     this.tradeSys = createTradeSystem(this.graph, this.demands);
-    this.systems = [...SYSTEMS, this.econSys, this.tradeSys];   // fixed order: economy (stability, food) then trade (reads stability)
+    const nodeProv = this.graph.nodeProvince;
+    this.polSys = createPolitySystem(buildPolityData({ provinceCount: this.provinceCount, countries: data.countries, capitals: data.capitals.capitals,
+      neighbors: data.provinces.map((p) => ({ id: p.id, neighbors: Object.keys(p.neighbors).map(Number) })),
+      tradeLinks: Array.from({ length: this.graph.edgeCount }, (_, e) => [nodeProv[this.graph.edgeA[e]!]!, nodeProv[this.graph.edgeB[e]!]!] as [number, number]).filter(([a, b]) => a > 0 && b > 0) }), this.graph);
+    this.systems = [...SYSTEMS, this.econSys, this.polSys, this.tradeSys];   // fixed order: economy (stability, food), polity (finance; reads output), trade (reads stability)
     this.world = this.newWorld(seed); this.settleNew();
   }
   private tagIndex() { return new Map(this.data.countries.map((c, i) => [c.tag, i + 1] as const)); }
@@ -35,7 +39,7 @@ export class Game {
   }
   reset(seed = 610) { this.world = this.newWorld(seed); this.shifts = []; this.acc = 0; this.settleNew(); }
   /** Initialise a new (or migrated) world: economy from data, then trade, then economy again with trade transit, then trade with final stability. No time passes. */
-  private settleNew() { this.econSys.settle(this.world); this.settleTrade(); this.econSys.settle(this.world); this.settleTrade(); }
+  private settleNew() { this.econSys.settle(this.world); this.settleTrade(); this.econSys.settle(this.world); this.settleTrade(); this.polSys.init(this.world, false); }
   /** Compute current security and flows so overlays are meaningful before time advances. */
   settleTrade() { const ev: SimEvent[] = []; this.tradeSys.update(this.world, ev, false); }
   date() { const d = dateFromTick(this.world.tick); return { ...d, text: `${d.day} ${MONTHS[d.month - 1]} ${d.year} AD` }; }
@@ -77,8 +81,14 @@ export class Game {
     for (let i = 0; i < w.provinceCount; i++) if (w.provinceOwner[i]! > polities) throw new Error(`Save is inconsistent with the map: province ${i + 1} is owned by polity ${w.provinceOwner[i]} but there are ${polities}.`);
     if (w.provinceCount < this.provinceCount) growWorld(w, this.provinceCount);
     if (w.econ.ready) { const bad = econDataError(w, this.econSys.data); if (bad) throw new Error(`Save is inconsistent with the map's economic data: ${bad}`); }
-    try { this.world = w; if (!w.econ.ready) this.projectLegacy(); else this.settleTrade(); }
+    try { this.world = w; if (!w.econ.ready) this.projectLegacy(); else this.settleTrade(); if (!w.polity.ready) this.initPoliticalWorld(); }
     catch (err) { this.world = prev; throw err; }   // a failed upgrade must not leave a half-built world behind
+  }
+  /** A migrated pre-M3 save has no political state. It is GENERATED from the save's own economy at its tick (keyed randomness only; campaign rngState untouched) and flagged projected. */
+  private initPoliticalWorld() {
+    const w = this.world, rng = w.rngState; this.polSys.init(w, w.tick > 0);
+    if (w.rngState !== rng) throw new Error("political initialisation altered the campaign RNG state");
+    if (w.tick > 0 && !this.notice) this.notice = `Save upgraded: rulers, houses and treasuries as of ${this.date().year} AD are generated by the model, not simulated history.`;
   }
   /** Set when load() upgraded a pre-M2 save; read once by the UI via takeNotice(). */
   private notice = "";

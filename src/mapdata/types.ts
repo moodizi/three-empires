@@ -33,6 +33,7 @@ export interface TradeData {
   demands: { _note: string; demands: { from: string; to: string; volume: number }[] };
 }
 export interface EconFile { version: number; basis: string; note: string; fields: string[]; provinces: number[][] }
+export interface CapitalsFile { scenario: number; status: string; capitals: { tag: string; capital_province: number; seat: string; confidence: string; rationale: string; basis: string; alternative_province?: number }[] }
 export interface MapData {
   meta: MapMeta;
   provinces: Province[];                 // index = position; ids are explicit and need not be contiguous
@@ -44,6 +45,7 @@ export interface MapData {
   borders: BorderLine[];
   basemap: Basemap;
   trade: TradeData;
+  capitals: CapitalsFile;                // M3 capitals at the scenario start (proposed/approved list with confidence labels; see data/polity)
   econ: EconFile;                        // M2 provincial economy inputs: modelling assumptions, not sourced estimates
 }
 
@@ -62,9 +64,9 @@ export function decodeRle(buf: ArrayBuffer, total: number): Uint16Array {
 }
 
 export async function loadMapData(loader: AssetLoader, base = "data/"): Promise<MapData> {
-  const [map, borders, basemap, trade, econ] = await Promise.all([
+  const [map, borders, basemap, trade, econ, capitals] = await Promise.all([
     loader.loadJSON<any>(base + "map.json"), loader.loadJSON<any>(base + "borders.json"),
-    loader.loadJSON<Basemap>(base + "basemap.json"), loader.loadJSON<TradeData>(base + "trade.json"), loader.loadJSON<EconFile>(base + "econ.json"),
+    loader.loadJSON<Basemap>(base + "basemap.json"), loader.loadJSON<TradeData>(base + "trade.json"), loader.loadJSON<EconFile>(base + "econ.json"), loader.loadJSON<CapitalsFile>(base + "capitals.json"),
   ]);
   const r = map.raster as MapMeta["raster"];
   const bin = await loader.loadBinary(base + r.file);
@@ -76,7 +78,7 @@ export async function loadMapData(loader: AssetLoader, base = "data/"): Promise<
     meta: { projection: map.projection, raster: r, regions: map.regions, basis_legend: map.basis_legend },
     provinces, provinceById, maxId, countries: map.countries, ownership: map.ownership.records,
     raster: { width: r.width, height: r.height, scale: r.scale, ids: decodeRle(bin, r.width * r.height) },
-    borders: borders.borders, basemap, trade, econ,
+    borders: borders.borders, basemap, trade, econ, capitals,
   };
 }
 

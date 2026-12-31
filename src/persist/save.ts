@@ -37,7 +37,8 @@ const U8 = Uint8Array, U16 = Uint16Array, I32 = Int32Array, F32 = Float32Array, 
 const SLOT_FIELDS: FieldSpec[] = [["status", U8, 0, 2, true], ["gen", U8, 0, 255, true], ["collapsedTick", I32, 0, 2147483647, true], ["capital", U16, 0, 65535, true],
   ["rulerBorn", I32, -2147483648, 2147483647, true], ["rulerAccession", I32, -2147483648, 2147483647, true], ["rulerAdmin", U8, 0, 10, true], ["rulerHouse", U16, 0, POLITY.MAX_HOUSES - 1, true],
   ["regency", U8, 0, 1, true], ["crisis", U8, 0, 1, true], ["legitimacy", F32, 0, 100, false], ["corruption", F32, 0, 1, false], ["taxRate", F32, 0, 1, false],
-  ["balance", F64, -Infinity, Infinity, false], ["revEMA", F64, 0, Infinity, false], ["spendEMA", F64, 0, Infinity, false]];
+  ["balance", F64, -Infinity, Infinity, false], ["revEMA", F64, 0, Infinity, false], ["spendEMA", F64, 0, Infinity, false], ["writtenOff", F64, 0, Infinity, false],
+  ["phi", F32, 0, 1, false], ["arrears", F32, 0, 1, false]];
 const HEIR_FIELDS: FieldSpec[] = [["heirPolity", U16, 1, POLITY.MAX_SLOTS - 1, true], ["heirGen", U8, 0, 255, true], ["heirHouse", U16, 1, POLITY.MAX_HOUSES - 1, true], ["heirBorn", I32, -2147483648, 2147483647, true], ["heirAdmin", U8, 0, 10, true], ["heirOrder", U8, 0, 255, true]];
 const HOUSE_FIELDS: FieldSpec[] = [["houseStatus", U8, 0, 1, true], ["houseGen", U8, 0, 255, true], ["houseFounded", I32, -2147483648, 2147483647, true], ["houseOrigin", U16, 0, POLITY.MAX_SLOTS - 1, true], ["houseMembers", U16, 0, 65535, true], ["houseRuling", U16, 0, 65535, true]];
 const CLAIM_FIELDS: FieldSpec[] = [["claimHolder", U16, 1, POLITY.MAX_SLOTS - 1, true], ["claimHolderGen", U8, 0, 255, true], ["claimProvince", U16, 1, 65535, true], ["claimStrength", F32, 0, 100, false], ["claimTick", I32, -2147483648, 2147483647, true]];
@@ -46,7 +47,7 @@ const COUNTERS = ["capacityOverflow", "personOverflow", "houseOverflow", "claimE
 
 /** Sparse form: slot arrays up to hwm, houses up to houseHwm, pools up to their counts, per-province arrays in full. */
 function polityToPlain(p: PolityState): Record<string, unknown> {
-  const o: Record<string, unknown> = { ready: p.ready, hwm: p.hwm, houseHwm: p.houseHwm, heirCount: p.heirCount, claimCount: p.claimCount };
+  const o: Record<string, unknown> = { ready: p.ready, projected: p.projected, hwm: p.hwm, houseHwm: p.houseHwm, heirCount: p.heirCount, claimCount: p.claimCount };
   const put = (specs: FieldSpec[], len: number) => { for (const [k] of specs) o[k] = Array.from((p as any)[k].subarray(0, len)); };
   put(SLOT_FIELDS, p.hwm + 1); put(HEIR_FIELDS, p.heirCount); put(HOUSE_FIELDS, p.houseHwm + 1); put(CLAIM_FIELDS, p.claimCount); put(PROV_FIELDS, p.stabMod.length);
   for (const k of COUNTERS) o[k] = p[k];
@@ -55,7 +56,7 @@ function polityToPlain(p: PolityState): Record<string, unknown> {
 function validatePolityRaw(s: Record<string, unknown>, n: number): void {
   if (!isObj(s.polity)) corrupt("polity block is missing");
   const q = s.polity as Record<string, unknown>, w = "polity.";
-  intIn(q, "ready", 0, 1, w); const hwm = intIn(q, "hwm", 0, POLITY.MAX_SLOTS - 1, w), hh = intIn(q, "houseHwm", 0, POLITY.MAX_HOUSES - 1, w);
+  intIn(q, "ready", 0, 1, w); intIn(q, "projected", 0, 1, w); const hwm = intIn(q, "hwm", 0, POLITY.MAX_SLOTS - 1, w), hh = intIn(q, "houseHwm", 0, POLITY.MAX_HOUSES - 1, w);
   const hc = intIn(q, "heirCount", 0, POLITY.MAX_PERSONS, w), cc = intIn(q, "claimCount", 0, POLITY.MAX_CLAIMS, w);
   for (const [specs, len] of [[SLOT_FIELDS, hwm + 1], [HEIR_FIELDS, hc], [HOUSE_FIELDS, hh + 1], [CLAIM_FIELDS, cc], [PROV_FIELDS, n]] as const)
     for (const [k, , lo, hi, int] of specs) numList(q, k, len, w, lo, hi, int);
@@ -63,7 +64,7 @@ function validatePolityRaw(s: Record<string, unknown>, n: number): void {
 }
 function polityFromPlain(s: Record<string, unknown>, n: number): PolityState {
   const q = s.polity as Record<string, any>, p = emptyPolity(n) as any;
-  p.ready = q.ready; p.hwm = q.hwm; p.houseHwm = q.houseHwm; p.heirCount = q.heirCount; p.claimCount = q.claimCount;
+  p.ready = q.ready; p.projected = q.projected; p.hwm = q.hwm; p.houseHwm = q.houseHwm; p.heirCount = q.heirCount; p.claimCount = q.claimCount;
   for (const specs of [SLOT_FIELDS, HEIR_FIELDS, HOUSE_FIELDS, CLAIM_FIELDS, PROV_FIELDS]) for (const [k, C] of specs) p[k].set(C.from(q[k]));
   for (const k of COUNTERS) p[k] = q[k];
   return p as PolityState;

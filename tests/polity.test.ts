@@ -14,6 +14,7 @@ const FIX = ["v3_tick0.json", "v3_year730.json", "v3_year810_closed_edge.json"];
 const fx = (f: string) => readFileSync("tests/fixtures/saves/" + f, "utf8");
 const M2 = (w: any) => hashState({ seed: w.seed, rngState: w.rngState, tick: w.tick, provinceOwner: w.provinceOwner, provinceStability: w.provinceStability, econ: w.econ, trade: w.trade });
 const YEAR = 365;
+const blank = async () => { const d = await data(), g = new Game(d); g.world.polity = emptyPolity(g.world.provinceCount); return { d, g, p: g.world.polity }; };
 
 test("v3 fixtures are genuine schema-3 files (no polity block)", () => { for (const f of FIX) { const o = JSON.parse(fx(f)); assert.equal(o.schemaVersion, 3); assert.equal(o.state.polity, undefined); } });
 
@@ -21,8 +22,10 @@ test("v3 -> v4 migration: M2 data, tick and campaign rngState untouched; empty v
   const d = await data();
   for (const f of FIX) {
     const old = JSON.parse(fx(f)).state, g = new Game(d); g.load(fx(f)); const w = g.world;
+    const raw = deserialize(fx(f));   // the migration alone yields an empty, valid block
+    assert.equal(raw.polity.ready, 0); assert.equal(raw.polity.hwm, 0); assert.equal(polityStructureError(raw.polity, raw.provinceCount), "");
     assert.equal(w.schemaVersion, 4); assert.equal(w.tick, old.tick); assert.equal(w.rngState, old.rngState); assert.deepEqual(Array.from(w.provinceOwner), old.provinceOwner);
-    assert.deepEqual(Array.from(w.econ.pop), old.econ.pop); assert.equal(w.polity.ready, 0); assert.equal(w.polity.hwm, 0);
+    assert.deepEqual(Array.from(w.econ.pop), old.econ.pop); assert.equal(w.polity.ready, 1); assert.equal(w.polity.projected, old.tick > 0 ? 1 : 0);   // the host then generates the political world from the save's own economy
     assert.equal(polityStructureError(w.polity, w.provinceCount), ""); assert.equal(w.polity.stabMod.length, w.provinceCount);
     const again = deserialize(serialize(w)); assert.equal(M2(again), M2(w)); assert.equal(hashState(again.polity), hashState(w.polity));
   }
@@ -40,7 +43,7 @@ test("migrated mid-campaign save: random stream continues identically from the s
 
 test("polity block does not exist in the hash-pinned M2 fields: a populated polity block changes none of them", async () => {
   const d = await data(), a = new Game(d), b = new Game(d);
-  activateStatic(b.world.polity, 1); addHouse(b.world.polity, 0, 1); b.world.polity.legitimacy[1] = 60;
+  addHouse(b.world.polity, 0, 1); b.world.polity.legitimacy[1] = 60; b.world.polity.corruption[2] = 0.9;
   a.advance(50 * YEAR); b.advance(50 * YEAR); assert.equal(M2(a.world), M2(b.world));
 });
 
@@ -94,9 +97,9 @@ test("claims: per-holder cap 8 and global cap 1024 evict the weakest by the stat
 });
 
 test("populated structures round-trip through save/load exactly (sparse serialisation) and the size stays inside the budget", async () => {
-  const d = await data(), g = new Game(d), p = g.world.polity;
+  const { d, g, p } = await blank();
   for (let s = 1; s <= 48; s++) activateStatic(p, s); activateStatic(p, POLITY.TRB_SLOT);
-  for (let s = 1; s <= 48; s++) { const h = addHouse(p, 0, s); p.rulerHouse[s] = h; p.rulerAdmin[s] = 1 + (s % 10); p.legitimacy[s] = 40 + s; p.corruption[s] = 0.2; p.taxRate[s] = 0.1; p.balance[s] = -s * 1.5; p.revEMA[s] = s; p.spendEMA[s] = 2 * s; p.capital[s] = s; p.rulerBorn[s] = -9000 - s; p.houseMembers[h] = 1; p.houseRuling[h] = 1; }
+  for (let s = 1; s <= 48; s++) { const h = addHouse(p, 0, s); p.rulerHouse[s] = h; p.rulerAdmin[s] = 1 + (s % 10); p.legitimacy[s] = 40 + s; p.corruption[s] = 0.2; p.taxRate[s] = 0.1; p.balance[s] = -s * 0.5; p.revEMA[s] = s; p.spendEMA[s] = 2 * s; p.capital[s] = s; p.rulerBorn[s] = -9000 - s; p.houseMembers[h] = 1; p.houseRuling[h] = 1; }
   for (let i = 0; i < 40; i++) { addHeir(p, 1 + (i % 48), p.rulerHouse[1 + (i % 48)]!, i, 4, i & 3); }
   for (let i = 0; i < 100; i++) addClaim(p, 1 + (i % 48), 1 + (i * 7) % 150, 55, i);
   p.stabMod[3] = -4.5; p.unrest[3] = 7; p.formMonths[5] = 9; p.ready = 1;
@@ -104,11 +107,11 @@ test("populated structures round-trip through save/load exactly (sparse serialis
   const json = serialize(g.world), back = deserialize(json);
   assert.equal(hashState(back.polity), hashState(p)); assert.equal(back.polity.hwm, 49);
   const kb = json.length / 1024; assert.ok(kb <= 60, `typical populated save is ${kb.toFixed(1)} KB (budget 60 KB)`);
-  console.log(`# populated typical save: ${kb.toFixed(1)} KB; empty: ${(serialize(new Game(d).world).length / 1024).toFixed(1)} KB`);
+  console.log(`# populated typical save: ${kb.toFixed(1)} KB; empty: ${(serialize((await blank()).g.world).length / 1024).toFixed(1)} KB`);
 });
 
 test("worst case: every capacity full still serialises under the 250 KB budget and round-trips", async () => {
-  const d = await data(), g = new Game(d), p = g.world.polity;
+  const { d, g, p } = await blank();
   for (let s = 1; s <= 49; s++) activateStatic(p, s); for (let s = 50; s < POLITY.MAX_SLOTS; s++) issueSlot(p, 0, 1);
   for (let h = 1; h < POLITY.MAX_HOUSES; h++) addHouse(p, 7, 1);
   for (let s = 1; s < POLITY.MAX_SLOTS; s++) { p.rulerHouse[s] = 1 + (s % 100); p.legitimacy[s] = 12.345678; p.balance[s] = -123456.789; p.revEMA[s] = 99999.5; p.spendEMA[s] = 88888.25; p.rulerBorn[s] = -123456; p.rulerAccession[s] = -100000; }
@@ -121,7 +124,7 @@ test("worst case: every capacity full still serialises under the 250 KB budget a
 });
 
 // ---- validation: each rule has a rejection test (and a mutation check, see docs/evidence/m3_0c_mutation_testing.txt) ----
-const base = async () => { const d = await data(), g = new Game(d), p = g.world.polity; activateStatic(p, 1); activateStatic(p, 2); const h = addHouse(p, 0, 1); p.rulerHouse[1] = h; addHeir(p, 1, h, 5, 4, 0); addClaim(p, 2, 10, 50, 1); p.legitimacy[1] = 50; return { d, json: serialize(g.world) }; };
+const base = async () => { const { d, g, p } = await blank(); activateStatic(p, 1); activateStatic(p, 2); const h = addHouse(p, 0, 1); p.rulerHouse[1] = h; addHeir(p, 1, h, 5, 4, 0); addClaim(p, 2, 10, 50, 1); p.legitimacy[1] = 50; return { d, json: serialize(g.world) }; };
 const damage = (json: string, f: (p: any, o: any) => void) => { const o = JSON.parse(json); f(o.state.polity, o); return JSON.stringify(o); };
 const rejects = async (json: string, f: (p: any, o: any) => void, re: RegExp, why: string) => { assert.throws(() => deserialize(damage(json, f)), re, why); };
 test("validation: structural and range rules each reject a damaged polity block", async () => {
@@ -146,11 +149,11 @@ test("validation: structural and range rules each reject a damaged polity block"
   // too many heirs for one polity (pool bound alone would allow it)
   await rejects(json, (p) => { p.heirCount = 4; for (const k of ["heirPolity", "heirGen", "heirHouse", "heirBorn", "heirAdmin", "heirOrder"]) for (let i = 0; i < 3; i++) p[k].push(p[k][0]); }, /more than 3 heirs/, "4 heirs");
   // TRB tombstone
-  await rejects(json, (p) => { p.hwm = 49; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA"]) while (p[k].length < 50) p[k].push(0); p.status[49] = 2; }, /TRB commons cannot be a tombstone/, "TRB tombstone");
+  await rejects(json, (p) => { p.hwm = 49; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA", "writtenOff", "phi", "arrears"]) while (p[k].length < 50) p[k].push(0); p.status[49] = 2; }, /TRB commons cannot be a tombstone/, "TRB tombstone");
   // map consistency (Game.load): a static slot beyond the map's polity count
   const slotCount = d.countries.length - 1;   // a map with one polity fewer than the save's slots allow
   const small = new Game(d); small.data.countries.pop();
-  assert.throws(() => small.load(damage(json, (p) => { p.hwm = slotCount + 1; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA"]) while (p[k].length < slotCount + 2) p[k].push(0); p.status[slotCount + 1] = 1; p.gen[slotCount + 1] = 1; })), /static polity slot/);
+  assert.throws(() => small.load(damage(json, (p) => { p.hwm = slotCount + 1; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA", "writtenOff", "phi", "arrears"]) while (p[k].length < slotCount + 2) p[k].push(0); p.status[slotCount + 1] = 1; p.gen[slotCount + 1] = 1; })), /static polity slot/);
 });
 
 test("a rejected polity block leaves the running game untouched", async () => {

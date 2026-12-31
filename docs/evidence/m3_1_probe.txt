@@ -1,0 +1,9 @@
+mean prov output 1258075 median 798298
+rates min/med/max 0.09 0.108 0.291 in [4,20]%: 45/48 at TAX_MIN 0 at TAX_MAX 0
+[{"tag":"BYZ","n":39,"rate":0.291,"adm":50,"spendPerOut":0.083},{"tag":"SAS","n":22,"rate":0.26,"adm":46,"spendPerOut":0.075},{"tag":"VIS","n":5,"rate":0.151,"adm":62,"spendPerOut":0.065},{"tag":"NEU","n":1,"rate":0.093,"adm":88,"spendPerOut":0.059},{"tag":"AUS","n":2,"rate":0.11,"adm":79,"spendPerOut":0.062},{"tag":"BUR","n":2,"rate":0.115,"adm":76,"spendPerOut":0.062},{"tag":"LOM","n":2,"rate":0.146,"adm":76,"spendPerOut":0.072},{"tag":"ASX","n":1,"rate":0.118,"adm":70,"spendPerOut":0.06},{"tag":"NOR","n":1,"rate":0.106,"adm":76,"spendPerOut":0.06},{"tag":"BRY","n":1,"rate":0.13,"adm":79,"spendPerOut":0.077},{"tag":"IRL","n":1,"rate":0.13,"adm":64,"spendPerOut":0.061},{"tag":"AVR","n":1,"rate":0.092,"adm":85,"spendPerOut":0.057}]
+y1: tax min/med/max 0.090/0.108/0.291  phi<1: 0  arrears>0.05: 0  atMax 0  totalDebt 0 writtenOff 0 corr med 0.183
+y10: tax min/med/max 0.082/0.108/0.291  phi<1: 0  arrears>0.05: 0  atMax 0  totalDebt 0 writtenOff 0 corr med 0.019
+y50: tax min/med/max 0.038/0.100/0.290  phi<1: 0  arrears>0.05: 0  atMax 0  totalDebt 26237 writtenOff 0 corr med 0.000
+y100: tax min/med/max 0.030/0.088/0.254  phi<1: 0  arrears>0.05: 0  atMax 0  totalDebt 104146 writtenOff 0 corr med 0.000
+y300: tax min/med/max 0.030/0.092/0.286  phi<1: 1  arrears>0.05: 1  atMax 0  totalDebt 174320 writtenOff 357 corr med 0.000
+y900: tax min/med/max 0.038/0.086/0.248  phi<1: 0  arrears>0.05: 0  atMax 0  totalDebt 1362753 writtenOff 357 corr med 0.000

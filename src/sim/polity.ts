@@ -6,17 +6,21 @@ export const POLITY = {
   MAX_PERSONS: 1024, MAX_HEIRS: 3, MAX_HOUSES: 512, MAX_CLAIMS: 1024, MAX_CLAIMS_PER_HOLDER: 8,
   TOMB_MIN_YEARS: 30, REIGN_RING: 4,
 } as const;
+/** Finance constants shared by validation and the finance system (MODEL assumptions, see docs/M3_DESIGN.md §5). */
+export const FIN = { DEBT_YEARS: 1.0, TAX_MIN: 0.03, TAX_MAX: 0.30, TAX_STEP: 0.05 } as const;
 export const SLOT_FREE = 0, SLOT_ALIVE = 1, SLOT_TOMB = 2;
 
 /** Slot-indexed arrays (length MAX_SLOTS), pools stored as dense columns with a count (order-preserving removal keeps iteration deterministic). */
 export interface PolityState {
-  ready: number;            // 1 once M3.1 initialisation has run (0 for every world in M3.0c)
+  ready: number;            // 1 once the starting political world has been initialised (M3.1); 0 for a migrated save until the host initialises it
+  projected: number;        // 1 if the political state was GENERATED at a later tick when a pre-M3 save was upgraded (not simulated history)
   hwm: number;              // highest slot ever issued (0 = none); arrays are serialised only up to it
   status: Uint8Array; gen: Uint8Array; collapsedTick: Int32Array;
   capital: Uint16Array;     // province id, 0 = none
   rulerBorn: Int32Array; rulerAccession: Int32Array; rulerAdmin: Uint8Array; rulerHouse: Uint16Array; regency: Uint8Array; crisis: Uint8Array;
   legitimacy: Float32Array; corruption: Float32Array; taxRate: Float32Array;
-  balance: Float64Array; revEMA: Float64Array; spendEMA: Float64Array;
+  balance: Float64Array; revEMA: Float64Array; spendEMA: Float64Array; writtenOff: Float64Array;   // writtenOff: cumulative debt above the cap that was repudiated (conservation term)
+  phi: Float32Array; arrears: Float32Array;   // share of last month's spending demand that was funded; EMA of the unfunded share
   // heirs (dense columns, first heirCount valid)
   heirCount: number; heirPolity: Uint16Array; heirGen: Uint8Array; heirHouse: Uint16Array; heirBorn: Int32Array; heirAdmin: Uint8Array; heirOrder: Uint8Array;
   // houses (indexed id, 0 unused)
@@ -32,10 +36,10 @@ export interface PolityState {
 export function emptyPolity(provinceCount: number): PolityState {
   const S = POLITY.MAX_SLOTS, P = POLITY.MAX_PERSONS, H = POLITY.MAX_HOUSES, C = POLITY.MAX_CLAIMS;
   return {
-    ready: 0, hwm: 0, status: new Uint8Array(S), gen: new Uint8Array(S), collapsedTick: new Int32Array(S),
+    ready: 0, projected: 0, hwm: 0, status: new Uint8Array(S), gen: new Uint8Array(S), collapsedTick: new Int32Array(S),
     capital: new Uint16Array(S), rulerBorn: new Int32Array(S), rulerAccession: new Int32Array(S), rulerAdmin: new Uint8Array(S), rulerHouse: new Uint16Array(S),
     regency: new Uint8Array(S), crisis: new Uint8Array(S), legitimacy: new Float32Array(S), corruption: new Float32Array(S), taxRate: new Float32Array(S),
-    balance: new Float64Array(S), revEMA: new Float64Array(S), spendEMA: new Float64Array(S),
+    balance: new Float64Array(S), revEMA: new Float64Array(S), spendEMA: new Float64Array(S), writtenOff: new Float64Array(S), phi: new Float32Array(S), arrears: new Float32Array(S),
     heirCount: 0, heirPolity: new Uint16Array(P), heirGen: new Uint8Array(P), heirHouse: new Uint16Array(P), heirBorn: new Int32Array(P), heirAdmin: new Uint8Array(P), heirOrder: new Uint8Array(P),
     houseStatus: new Uint8Array(H), houseGen: new Uint8Array(H), houseFounded: new Int32Array(H), houseOrigin: new Uint16Array(H), houseMembers: new Uint16Array(H), houseRuling: new Uint16Array(H), houseHwm: 0,
     claimCount: 0, claimHolder: new Uint16Array(C), claimHolderGen: new Uint8Array(C), claimProvince: new Uint16Array(C), claimStrength: new Float32Array(C), claimTick: new Int32Array(C),
@@ -66,8 +70,8 @@ function take(p: PolityState, s: number): number {
   for (const k of ["capital", "rulerHouse"] as const) p[k][s] = 0;
   for (const k of ["rulerBorn", "rulerAccession"] as const) p[k][s] = 0;
   for (const k of ["rulerAdmin", "regency", "crisis"] as const) p[k][s] = 0;
-  for (const k of ["legitimacy", "corruption", "taxRate"] as const) p[k][s] = 0;
-  for (const k of ["balance", "revEMA", "spendEMA"] as const) p[k][s] = 0;
+  for (const k of ["legitimacy", "corruption", "taxRate", "phi", "arrears"] as const) p[k][s] = 0;
+  for (const k of ["balance", "revEMA", "spendEMA", "writtenOff"] as const) p[k][s] = 0;
   if (s > p.hwm) p.hwm = s; return s;
 }
 /** Make a static slot (1..49) alive. Static slots are never reissued: once tombstoned they stay so. */
@@ -118,6 +122,7 @@ export function polityStructureError(p: PolityState, provinceCount: number): str
   const S = POLITY.MAX_SLOTS;
   if (p.hwm < 0 || p.hwm >= S) return `hwm ${p.hwm} out of range`;
   if (p.ready !== 0 && p.ready !== 1) return "ready flag invalid";
+  if (p.projected !== 0 && p.projected !== 1) return "projected flag invalid";
   for (let s = 0; s < S; s++) {
     const st = p.status[s]!;
     if (st > SLOT_TOMB) return `slot ${s}: bad status ${st}`;
@@ -126,7 +131,13 @@ export function polityStructureError(p: PolityState, provinceCount: number): str
     if (st === SLOT_TOMB && s === POLITY.TRB_SLOT) return "TRB commons cannot be a tombstone";
     if (st === SLOT_ALIVE) {
       if (p.capital[s]! > provinceCount) return `slot ${s}: capital ${p.capital[s]} beyond map`;
-      for (const k of ["legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA"] as const) if (!Number.isFinite(p[k][s]!)) return `slot ${s}: ${k} not finite`;
+      for (const k of ["legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA", "writtenOff", "phi", "arrears"] as const) if (!Number.isFinite(p[k][s]!)) return `slot ${s}: ${k} not finite`;
+      if (p.phi[s]! < 0 || p.phi[s]! > 1 || p.arrears[s]! < 0 || p.arrears[s]! > 1) return `slot ${s}: phi/arrears out of 0..1`;
+      if (p.revEMA[s]! < 0 || p.spendEMA[s]! < 0 || p.writtenOff[s]! < 0) return `slot ${s}: revEMA/spendEMA/writtenOff negative`;
+      if (p.ready && s !== POLITY.TRB_SLOT) {   // finance invariants (M3.1): hard debt cap and tax-rate band
+        if (p.balance[s]! < -FIN.DEBT_YEARS * p.revEMA[s]! - 1e-6 * (1 + p.revEMA[s]!)) return `slot ${s}: debt exceeds the cap`;
+        if (p.taxRate[s]! < FIN.TAX_MIN - 1e-6 || p.taxRate[s]! > FIN.TAX_MAX + 1e-6) return `slot ${s}: taxRate outside its band`;
+      }
       if (p.legitimacy[s]! < 0 || p.legitimacy[s]! > 100) return `slot ${s}: legitimacy out of range`;
       if (p.corruption[s]! < 0 || p.corruption[s]! > 1) return `slot ${s}: corruption out of range`;
       if (p.rulerAdmin[s]! > 10) return `slot ${s}: ruler admin > 10`;
