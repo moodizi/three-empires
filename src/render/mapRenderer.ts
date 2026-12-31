@@ -3,6 +3,7 @@ import { Camera, ease } from "./camera";
 import { TiledLines, type TileSet } from "./tiled";
 import { activeWidth, capacityTiers, idleWidth, type Tier } from "./tradeStyle";
 import { OUTLAND_COLOR, PARCHMENT, TERRAIN, css, hexToRgb, mix, pack, type RGB } from "./palette";
+import { boxBlur, composeRelief, composeShelf, heightProxy, hillshade, type ReliefMasks } from "./relief";
 
 export interface Overlays { political: boolean; terrain: boolean; trade: boolean }
 /** What the trade overlay needs from the simulation, by reference (read-only). */
@@ -26,6 +27,8 @@ export class MapRenderer {
   private fillDirty = true;
   private patterns: { mountain: CanvasPattern; desert: CanvasPattern; plateau: CanvasPattern } | null = null;
   private seaPattern: CanvasPattern | null = null;
+  // relief + coastal shelf (built once, shortly after the first frame; see relief.ts for what they do and do not represent)
+  private relief: CanvasImageSource | null = null; private shelf: CanvasImageSource | null = null; reliefBuildMs = 0; reliefSource: "none" | "baked" | "computed" = "none";
   // vector layers
   private coastLines = new TiledLines(); private coastTiles: TileSet = new Map();
   private borderLines = new TiledLines(); private tileProv: TileSet = new Map(); private tilePolity: TileSet = new Map(); private tileFront: TileSet = new Map();
@@ -59,7 +62,8 @@ export class MapRenderer {
     this.fill = document.createElement("canvas"); this.fill.width = data.raster.width; this.fill.height = data.raster.height;
     this.fillCtx = this.fill.getContext("2d")!;
     this.fillImg = this.fillCtx.createImageData(data.raster.width, data.raster.height); this.fill32 = new Uint32Array(this.fillImg.data.buffer);
-    this.buildVectors(); this.buildPatterns(); this.buildPolityStats();
+    this.buildVectors(); this.buildPatterns(); const compute = () => { const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback, f = () => { try { this.buildRelief(); this.reliefSource = "computed"; } catch { /* relief is cosmetic: never block the map */ } this.cacheDirty = true; this.needs = true; }; if (ric) ric(f, { timeout: 2500 }); else setTimeout(f, 1200); };
+    if (/[?&]nobaked\b/.test(location.search)) compute(); else this.loadBaked().then((ok) => { if (!ok) compute(); })
     this.tradeNodes = data.trade.graph.nodes.map((n) => { const [x, y] = this.proj.toUnits(n.lon, n.lat); return { x, y, name: n.name, kind: n.kind }; });
     this.tradeEdges = data.trade.graph.edges.map((e, i) => {
       const A = this.tradeNodes[e.a]!, B = this.tradeNodes[e.b]!; const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
@@ -94,6 +98,29 @@ export class MapRenderer {
     for (const k of ["mountain", "desert", "plateau"] as const) {
       for (const poly of d.basemap.relief[k]) for (const r of poly) { const P = this.reliefPaths[k]; P.moveTo(r[0]!, r[1]!); for (let i = 2; i < r.length; i += 2) P.lineTo(r[i]!, r[i + 1]!); P.closePath(); }
     }
+  }
+  /** Pre-baked relief/shelf images (tools/bake_relief.mjs), served from data/ and precached: decoding costs a few ms instead of the ~0.1-0.5 s computation. Resolves false if either is missing or fails. */
+  private async loadBaked(): Promise<boolean> {
+    const load = (u: string) => new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error(u)); i.src = u; });
+    try {
+      const t0 = performance.now(), [r, sh] = await Promise.all([load("data/relief.png"), load("data/shelf.png")]);
+      if (r.width !== sh.width || r.height !== sh.height) return false;
+      this.relief = r; this.shelf = sh; this.reliefSource = "baked"; this.reliefBuildMs = performance.now() - t0; this.cacheDirty = true; this.needs = true; return true;
+    } catch { return false; }
+  }
+  /** For the bake tool only: force the computation and return both layers as PNG data URLs. */
+  exportRelief(): { relief: string; shelf: string } { this.buildRelief(); return { relief: (this.relief as HTMLCanvasElement).toDataURL("image/png"), shelf: (this.shelf as HTMLCanvasElement).toDataURL("image/png") }; }
+  /** Rasterise the real relief regions and the land mask at 1 pixel per map unit and derive the shaded relief layer and the coastal shelf (relief.ts). */
+  private buildRelief() {
+    const t0 = performance.now(), ppu = 0.5, w = Math.round(this.W * ppu), h = Math.round(this.H * ppu), R = this.data.raster, k = this.S / ppu;   // grid at 0.5 px per map unit: 4x cheaper, the layer is soft anyway
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const c = cv.getContext("2d", { willReadFrequently: true })!;
+    const maskOf = (path: Path2D): Uint8Array => { c.setTransform(ppu, 0, 0, ppu, 0, 0); c.clearRect(0, 0, this.W, this.H); c.fillStyle = "#000"; c.fill(path, "evenodd"); const d = c.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h); for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3]! > 127 ? 1 : 0; return m; };
+    const land = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) land[y * w + x] = R.ids[Math.min(R.height - 1, Math.floor(y * k)) * R.width + Math.min(R.width - 1, Math.floor(x * k))] ? 1 : 0;
+    const m: ReliefMasks = { mountain: maskOf(this.reliefPaths.mountain), plateau: maskOf(this.reliefPaths.plateau), desert: maskOf(this.reliefPaths.desert), land };
+    const H = heightProxy(m, w, h, ppu), shade = hillshade(H, w, h), des = new Float32Array(w * h); for (let i = 0; i < des.length; i++) des[i] = m.desert[i]! ? 1 : 0; boxBlur(des, w, h, 2, 2);
+    const toCanvas = (rgba: Uint8ClampedArray) => { const o = document.createElement("canvas"); o.width = w; o.height = h; o.getContext("2d")!.putImageData(new ImageData(rgba as unknown as Uint8ClampedArray<ArrayBuffer>, w, h), 0, 0); return o; };
+    this.relief = toCanvas(composeRelief(m, H, shade, des, w, h)); this.shelf = toCanvas(composeShelf(land, w, h, 10 * ppu));
+    this.reliefBuildMs = performance.now() - t0;
   }
   private tile(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); return c; }
   private buildPatterns() {
@@ -205,13 +232,6 @@ export class MapRenderer {
     const ids = this.data.raster.ids, px = this.fill32, lut = this.lut();
     for (let i = 0; i < ids.length; i++) px[i] = lut[ids[i]!]!;
     this.fillCtx.putImageData(this.fillImg, 0, 0);
-    if (this.overlays.terrain && this.patterns) {
-      const c = this.fillCtx; c.save(); c.scale(this.S, this.S); c.globalCompositeOperation = "source-atop";
-      c.fillStyle = "rgba(205,170,100,.20)"; c.fill(this.reliefPaths.desert, "evenodd"); c.fillStyle = this.patterns.desert; c.fill(this.reliefPaths.desert, "evenodd");
-      c.fillStyle = "rgba(110,95,80,.22)"; c.fill(this.reliefPaths.mountain, "evenodd"); c.fillStyle = this.patterns.mountain; c.fill(this.reliefPaths.mountain, "evenodd");
-      c.fillStyle = this.patterns.plateau; c.fill(this.reliefPaths.plateau, "evenodd");
-      c.restore();
-    }
     this.fillDirty = false;
   }
 
@@ -293,9 +313,11 @@ export class MapRenderer {
     ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (vw / 2 - cx * s), dpr * (vh / 2 - cy * s));
     const vx0 = cx - vw / 2 / s, vy0 = cy - vh / 2 / s, vx1 = cx + vw / 2 / s, vy1 = cy + vh / 2 / s;
     ctx.lineJoin = "round"; ctx.lineCap = "round";
+    if (this.shelf) { ctx.imageSmoothingEnabled = true; ctx.drawImage(this.shelf, 0, 0, this.W, this.H); }
     ctx.strokeStyle = "rgba(150,205,225,.16)"; ctx.lineWidth = 9 * px; this.coastLines.draw(this.coastTiles, ctx, vx0, vy0, vx1, vy1);
     ctx.strokeStyle = "rgba(170,220,235,.18)"; ctx.lineWidth = 4.5 * px; this.coastLines.draw(this.coastTiles, ctx, vx0, vy0, vx1, vy1);
     ctx.imageSmoothingEnabled = true; ctx.drawImage(this.fill, 0, 0, this.W, this.H);
+    if (this.relief) { ctx.globalAlpha = this.overlays.terrain ? 1 : 0.55; ctx.drawImage(this.relief, 0, 0, this.W, this.H); ctx.globalAlpha = 1; }
     ctx.fillStyle = SEA_B; ctx.fill(this.lakesPath); ctx.strokeStyle = "rgba(40,30,20,.55)"; ctx.lineWidth = 0.8 * px; ctx.stroke(this.lakesPath);
     ctx.strokeStyle = "rgba(60,110,150,.85)";
     for (const r of this.riverPaths) { if (r.rank > 3 && s < 0.7) continue; if (r.rank > 5 && s < 1.3) continue; ctx.lineWidth = (r.rank <= 3 ? 1.5 : r.rank <= 5 ? 1.0 : 0.7) * px; ctx.stroke(r.path); }

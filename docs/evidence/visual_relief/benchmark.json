@@ -1,0 +1,42 @@
+{
+ "before (main, docs build)": {
+  "desktop 1280x800": {
+   "loadMs": 1420,
+   "paintMedianMs": {
+    "political": 158.1,
+    "terrain": 141.6
+   },
+   "reliefBuildMs": 0,
+   "heapMB": 51
+  },
+  "iPhone 14 emulation, CPU x4 throttle": {
+   "loadMs": 3509,
+   "paintMedianMs": {
+    "political": 767.5,
+    "terrain": 718.2
+   },
+   "reliefBuildMs": 0,
+   "heapMB": 51
+  }
+ },
+ "after (relief)": {
+  "desktop 1280x800": {
+   "loadMs": 1460,
+   "paintMedianMs": {
+    "political": 165.5,
+    "terrain": 145.8
+   },
+   "reliefBuildMs": 117.90000000002328,
+   "heapMB": 61
+  },
+  "iPhone 14 emulation, CPU x4 throttle": {
+   "loadMs": 3044,
+   "paintMedianMs": {
+    "political": 813.1,
+    "terrain": 748.5
+   },
+   "reliefBuildMs": 482.4000000000233,
+   "heapMB": 68.9
+  }
+ }
+}
