@@ -50,6 +50,7 @@ export type Command =
 export type SimEvent =
   | { type: "OWNER_CHANGED"; tick: number; province: number; from: number; to: number }
   | { type: "FAMINE"; tick: number; province: number; ratio: number }
+  | { type: "SUCCESSION"; tick: number; polity: number; cause: number; contested: boolean; newHouse: boolean }
   | { type: "TRADE_ROUTE_SHIFT"; tick: number; demand: number; from: number; to: number; oldSig: number; newSig: number };
 
 export interface System {

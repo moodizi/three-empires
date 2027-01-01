@@ -1,0 +1,9 @@
+y1: ok | L min/med/max 44/61/75 | ruler age med 47 max 70 | crisis 0 regency 0 | heirs 95 houses live 48 | overflow cap/person/house 0/0/0
+y10: ok | L min/med/max 28/56/73 | ruler age med 45 max 71 | crisis 0 regency 0 | heirs 87 houses live 50 | overflow cap/person/house 0/0/0
+y50: ok | L min/med/max 13/56/73 | ruler age med 42 max 64 | crisis 1 regency 2 | heirs 72 houses live 52 | overflow cap/person/house 0/0/0
+y100: ok | L min/med/max 37/55/70 | ruler age med 49 max 61 | crisis 1 regency 1 | heirs 80 houses live 53 | overflow cap/person/house 0/0/0
+y300: ok | L min/med/max 16/55/72 | ruler age med 50 max 74 | crisis 1 regency 0 | heirs 78 houses live 53 | overflow cap/person/house 0/0/0
+y600: ok | L min/med/max 23/54/69 | ruler age med 42 max 66 | crisis 0 regency 1 | heirs 73 houses live 52 | overflow cap/person/house 0/0/0
+y900: ok | L min/med/max 20/53/73 | ruler age med 43 max 66 | crisis 1 regency 2 | heirs 73 houses live 51 | overflow cap/person/house 0/0/0
+{"deaths":2045,"successions":2045,"contested":420,"newHouses":576,"regencies":199,"heirDeaths":578,"births":2025,"heirlessFallbacks":197,"housesFreed":573}
+stability min 35 mean 52.5

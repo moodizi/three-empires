@@ -36,7 +36,7 @@ type FieldSpec = readonly [name: string, ctor: { from(a: ArrayLike<number>): any
 const U8 = Uint8Array, U16 = Uint16Array, I32 = Int32Array, F32 = Float32Array, F64 = Float64Array;
 const SLOT_FIELDS: FieldSpec[] = [["status", U8, 0, 2, true], ["gen", U8, 0, 255, true], ["collapsedTick", I32, 0, 2147483647, true], ["capital", U16, 0, 65535, true],
   ["rulerBorn", I32, -2147483648, 2147483647, true], ["rulerAccession", I32, -2147483648, 2147483647, true], ["rulerAdmin", U8, 0, 10, true], ["rulerHouse", U16, 0, POLITY.MAX_HOUSES - 1, true],
-  ["regency", U8, 0, 1, true], ["crisis", U8, 0, 1, true], ["legitimacy", F32, 0, 100, false], ["corruption", F32, 0, 1, false], ["taxRate", F32, 0, 1, false],
+  ["regency", U8, 0, 1, true], ["crisis", U8, 0, 1, true], ["crisisMonths", U8, 0, 255, true], ["legitimacy", F32, 0, 100, false], ["corruption", F32, 0, 1, false], ["taxRate", F32, 0, 1, false],
   ["balance", F64, -Infinity, Infinity, false], ["revEMA", F64, 0, Infinity, false], ["spendEMA", F64, 0, Infinity, false], ["writtenOff", F64, 0, Infinity, false],
   ["phi", F32, 0, 1, false], ["arrears", F32, 0, 1, false]];
 const HEIR_FIELDS: FieldSpec[] = [["heirPolity", U16, 1, POLITY.MAX_SLOTS - 1, true], ["heirGen", U8, 0, 255, true], ["heirHouse", U16, 1, POLITY.MAX_HOUSES - 1, true], ["heirBorn", I32, -2147483648, 2147483647, true], ["heirAdmin", U8, 0, 10, true], ["heirOrder", U8, 0, 255, true]];

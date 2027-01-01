@@ -90,9 +90,9 @@ test("shock test (§6): a +-10 stability shock applied to every province of a st
   }
 });
 
-test("coupled baseline (M3.2): pinned digests of the new default behaviour at 1, 10, 100, 300, 900 years", async () => {
+test("coupled baseline (M3.3): pinned digests of the default behaviour at 1, 10, 100, 300, 900 years", async () => {
   const g = new Game(await data()); let t = 0; const got: string[] = [];
   for (const y of [1, 10, 100, 300, 900]) { g.advance(y * Y - t); t = y * Y; got.push(`${y}:${M2(g.world)}`); }
   console.log("# coupled baseline", got.join(" ")); assert.equal(got.join(" "), COUPLED_BASELINE);
 });
-const COUPLED_BASELINE = "1:5914764a 10:b75ad9e1 100:3e8375d5 300:de9e6a92 900:10e95cff";   // recorded on the M3.2 code; a deliberate change to any M2 or polity constant must update this and say why
+const COUPLED_BASELINE = "1:ea64d563 10:163c67b0 100:baf421a8 300:87a2f98d 900:ba46d38e";   // recorded on the M3.3 code (rulers, succession and legitimacy dynamics on; the M3.2 digests were 5914764a b75ad9e1 3e8375d5 de9e6a92 10e95cff with static legitimacy); a deliberate change to any M2 or polity constant must update this and say why

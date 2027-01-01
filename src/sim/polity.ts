@@ -17,7 +17,7 @@ export interface PolityState {
   hwm: number;              // highest slot ever issued (0 = none); arrays are serialised only up to it
   status: Uint8Array; gen: Uint8Array; collapsedTick: Int32Array;
   capital: Uint16Array;     // province id, 0 = none
-  rulerBorn: Int32Array; rulerAccession: Int32Array; rulerAdmin: Uint8Array; rulerHouse: Uint16Array; regency: Uint8Array; crisis: Uint8Array;
+  rulerBorn: Int32Array; rulerAccession: Int32Array; rulerAdmin: Uint8Array; rulerHouse: Uint16Array; regency: Uint8Array; crisis: Uint8Array; crisisMonths: Uint8Array;   // crisisMonths: months left in the current crisis (crisis === 1 iff > 0)
   legitimacy: Float32Array; corruption: Float32Array; taxRate: Float32Array;
   balance: Float64Array; revEMA: Float64Array; spendEMA: Float64Array; writtenOff: Float64Array;   // writtenOff: cumulative debt above the cap that was repudiated (conservation term)
   phi: Float32Array; arrears: Float32Array;   // share of last month's spending demand that was funded; EMA of the unfunded share
@@ -38,7 +38,7 @@ export function emptyPolity(provinceCount: number): PolityState {
   return {
     ready: 0, projected: 0, hwm: 0, status: new Uint8Array(S), gen: new Uint8Array(S), collapsedTick: new Int32Array(S),
     capital: new Uint16Array(S), rulerBorn: new Int32Array(S), rulerAccession: new Int32Array(S), rulerAdmin: new Uint8Array(S), rulerHouse: new Uint16Array(S),
-    regency: new Uint8Array(S), crisis: new Uint8Array(S), legitimacy: new Float32Array(S), corruption: new Float32Array(S), taxRate: new Float32Array(S),
+    regency: new Uint8Array(S), crisis: new Uint8Array(S), crisisMonths: new Uint8Array(S), legitimacy: new Float32Array(S), corruption: new Float32Array(S), taxRate: new Float32Array(S),
     balance: new Float64Array(S), revEMA: new Float64Array(S), spendEMA: new Float64Array(S), writtenOff: new Float64Array(S), phi: new Float32Array(S), arrears: new Float32Array(S),
     heirCount: 0, heirPolity: new Uint16Array(P), heirGen: new Uint8Array(P), heirHouse: new Uint16Array(P), heirBorn: new Int32Array(P), heirAdmin: new Uint8Array(P), heirOrder: new Uint8Array(P),
     houseStatus: new Uint8Array(H), houseGen: new Uint8Array(H), houseFounded: new Int32Array(H), houseOrigin: new Uint16Array(H), houseMembers: new Uint16Array(H), houseRuling: new Uint16Array(H), houseHwm: 0,
@@ -69,7 +69,7 @@ function take(p: PolityState, s: number): number {
   p.gen[s] = (p.gen[s]! + 1) & 255; p.status[s] = SLOT_ALIVE; p.collapsedTick[s] = 0;
   for (const k of ["capital", "rulerHouse"] as const) p[k][s] = 0;
   for (const k of ["rulerBorn", "rulerAccession"] as const) p[k][s] = 0;
-  for (const k of ["rulerAdmin", "regency", "crisis"] as const) p[k][s] = 0;
+  for (const k of ["rulerAdmin", "regency", "crisis", "crisisMonths"] as const) p[k][s] = 0;
   for (const k of ["legitimacy", "corruption", "taxRate", "phi", "arrears"] as const) p[k][s] = 0;
   for (const k of ["balance", "revEMA", "spendEMA", "writtenOff"] as const) p[k][s] = 0;
   if (s > p.hwm) p.hwm = s; return s;
@@ -110,10 +110,16 @@ export function addClaim(p: PolityState, holder: number, province: number, stren
   if (p.claimCount >= POLITY.MAX_CLAIMS) { let w = 0; for (let i = 1; i < p.claimCount; i++) if (weaker(i, w)) w = i; removeClaim(p, w); p.claimEvictions++; }
   const i = p.claimCount++; p.claimHolder[i] = holder; p.claimHolderGen[i] = p.gen[holder]!; p.claimProvince[i] = province; p.claimStrength[i] = strength; p.claimTick[i] = tick;
 }
+/** Order-preserving removal of heir `idx` from the pool. */
+export function removeHeir(p: PolityState, idx: number): void {
+  const n = p.heirCount;
+  for (const k of ["heirPolity", "heirGen", "heirHouse", "heirBorn", "heirAdmin", "heirOrder"] as const) { (p[k] as any).copyWithin(idx, idx + 1, n); (p[k] as any)[n - 1] = 0; }   // the vacated tail is zeroed so the state is canonical (saves and hashes compare equal)
+  p.heirCount = n - 1;
+}
 /** Order-preserving removal (so iteration order stays a pure function of history). */
 export function removeClaim(p: PolityState, idx: number): void {
   const n = p.claimCount;
-  for (const k of ["claimHolder", "claimHolderGen", "claimProvince", "claimStrength", "claimTick"] as const) (p[k] as any).copyWithin(idx, idx + 1, n);
+  for (const k of ["claimHolder", "claimHolderGen", "claimProvince", "claimStrength", "claimTick"] as const) { (p[k] as any).copyWithin(idx, idx + 1, n); (p[k] as any)[n - 1] = 0; }
   p.claimCount = n - 1;
 }
 
@@ -142,6 +148,7 @@ export function polityStructureError(p: PolityState, provinceCount: number): str
       if (p.corruption[s]! < 0 || p.corruption[s]! > 1) return `slot ${s}: corruption out of range`;
       if (p.rulerAdmin[s]! > 10) return `slot ${s}: ruler admin > 10`;
       if (p.regency[s]! > 1 || p.crisis[s]! > 1) return `slot ${s}: flag not 0/1`;
+      if ((p.crisis[s]! === 1) !== (p.crisisMonths[s]! > 0)) return `slot ${s}: crisis flag and crisisMonths disagree`;
       if (p.rulerHouse[s]! >= POLITY.MAX_HOUSES || (p.rulerHouse[s]! && !p.houseStatus[p.rulerHouse[s]!])) return `slot ${s}: ruler house ${p.rulerHouse[s]} is not an issued house`;
     }
   }
@@ -169,5 +176,18 @@ export function polityStructureError(p: PolityState, provinceCount: number): str
     if (!Number.isFinite(p.stabMod[i]!) || p.stabMod[i]! < -25 || p.stabMod[i]! > 10) return `province ${i + 1}: stabMod out of bounds`;
   }
   for (const k of ["capacityOverflow", "personOverflow", "houseOverflow", "claimEvictions"] as const) if (!Number.isInteger(p[k]) || p[k] < 0) return `${k} invalid`;
+  return "";
+}
+
+/** Cross-table consistency (ready worlds): house counters equal the real members (ruler + living heirs) and rulers; every alive non-TRB state has a ruler house. "" if consistent. */
+export function polityConsistencyError(p: PolityState): string {
+  const members = new Uint32Array(POLITY.MAX_HOUSES), ruling = new Uint32Array(POLITY.MAX_HOUSES);
+  for (let s = 1; s < POLITY.MAX_SLOTS; s++) if (p.status[s] === SLOT_ALIVE && s !== POLITY.TRB_SLOT) { const h = p.rulerHouse[s]!; if (!h) return `slot ${s}: alive state without a ruler house`; members[h] = members[h]! + 1; ruling[h] = ruling[h]! + 1; }
+  for (let i = 0; i < p.heirCount; i++) members[p.heirHouse[i]!] = members[p.heirHouse[i]!]! + 1;
+  for (let h = 1; h < POLITY.MAX_HOUSES; h++) {
+    if (!p.houseStatus[h]) { if (members[h]) return `house ${h}: members but not issued`; continue; }
+    if (p.houseMembers[h] !== members[h]) return `house ${h}: houseMembers ${p.houseMembers[h]} but ${members[h]} real members`;
+    if (p.houseRuling[h] !== ruling[h]) return `house ${h}: houseRuling ${p.houseRuling[h]} but ${ruling[h]} rulers`;
+  }
   return "";
 }

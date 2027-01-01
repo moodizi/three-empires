@@ -150,11 +150,11 @@ test("validation: structural and range rules each reject a damaged polity block"
   // too many heirs for one polity (pool bound alone would allow it)
   await rejects(json, (p) => { p.heirCount = 4; for (const k of ["heirPolity", "heirGen", "heirHouse", "heirBorn", "heirAdmin", "heirOrder"]) for (let i = 0; i < 3; i++) p[k].push(p[k][0]); }, /more than 3 heirs/, "4 heirs");
   // TRB tombstone
-  await rejects(json, (p) => { p.hwm = 49; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA", "writtenOff", "phi", "arrears"]) while (p[k].length < 50) p[k].push(0); p.status[49] = 2; }, /TRB commons cannot be a tombstone/, "TRB tombstone");
+  await rejects(json, (p) => { p.hwm = 49; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "crisisMonths", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA", "writtenOff", "phi", "arrears"]) while (p[k].length < 50) p[k].push(0); p.status[49] = 2; }, /TRB commons cannot be a tombstone/, "TRB tombstone");
   // map consistency (Game.load): a static slot beyond the map's polity count
   const slotCount = d.countries.length - 1;   // a map with one polity fewer than the save's slots allow
   const small = new Game(d); small.data.countries.pop();
-  assert.throws(() => small.load(damage(json, (p) => { p.hwm = slotCount + 1; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA", "writtenOff", "phi", "arrears"]) while (p[k].length < slotCount + 2) p[k].push(0); p.status[slotCount + 1] = 1; p.gen[slotCount + 1] = 1; })), /static polity slot/);
+  assert.throws(() => small.load(damage(json, (p) => { p.hwm = slotCount + 1; for (const k of ["status", "gen", "collapsedTick", "capital", "rulerBorn", "rulerAccession", "rulerAdmin", "rulerHouse", "regency", "crisis", "crisisMonths", "legitimacy", "corruption", "taxRate", "balance", "revEMA", "spendEMA", "writtenOff", "phi", "arrears"]) while (p[k].length < slotCount + 2) p[k].push(0); p.status[slotCount + 1] = 1; p.gen[slotCount + 1] = 1; })), /static polity slot/);
 });
 
 test("a rejected polity block leaves the running game untouched", async () => {

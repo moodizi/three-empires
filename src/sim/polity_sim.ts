@@ -3,10 +3,10 @@
  *  so M2 results are unchanged (golden digests). Every constant is a MODEL assumption, not a sourced figure; generated rulers and houses carry no names. */
 import { isMonthStart, prevMonthDays } from "../core/calendar";
 import { RNG_DOMAIN, keyed01, keyedNormal } from "../core/keyed_rng";
-import { POLITY, FIN, SLOT_ALIVE, SLOT_FREE, SLOT_TOMB, activateStatic, addHeir, addHouse, tombstone, polityStructureError, type PolityState } from "./polity";
+import { POLITY, FIN, SLOT_ALIVE, SLOT_FREE, SLOT_TOMB, activateStatic, addHeir, addHouse, removeHeir, tombstone, polityStructureError, type PolityState } from "./polity";
 import type { CapitalRecord } from "./polity_data";
 import type { TradeGraph } from "./trade";
-import type { System, WorldState } from "./types";
+import type { SimEvent, System, WorldState } from "./types";
 
 export const PFIN = {
   ADM_BASE: 70, DIST_LOSS: 0.5, CORR_MAX: 0.5, KAPPA: 0.04, DELTA: 0.15, GAMMA: 0.015, D_MAX: 8, TAU_YEARS: 1.0,
@@ -18,6 +18,13 @@ export const PFIN = {
 export interface Coupling { TAX_REF: number; L_REF: number; ADM_REF: number; KT: number; KL: number; KC: number; KF: number; KA: number; MOD_BIAS: number; MOD_MIN: number; MOD_MAX: number }
 export const COUPLING: Coupling = { TAX_REF: 0.10, L_REF: 60, ADM_REF: 60, KT: 10, KL: 20, KC: 8, KF: 10, KA: 10, MOD_BIAS: -1.44, MOD_MIN: -25, MOD_MAX: 10 };   // MOD_BIAS chosen once (M3.2): per-state median of the unbiased modifier at the 610 start was +1.443, so the biased median is ~0
 export const COUPLING_OFF: Coupling = { ...COUPLING, KT: 0, KL: 0, KC: 0, KF: 0, KA: 0, MOD_BIAS: 0 };
+/** Ruler/succession constants (design §8; MODEL assumptions, not sourced demography). */
+export const RULE = { H0: 0.004, H1: 0.085, ADULT: 16, BIRTH_P_HEREDITARY: 0.12, BIRTH_P_ELECTIVE: 0.06, BIRTH_MIN_AGE: 20, BIRTH_MAX_AGE: 50,
+  L_SUCCESSION: 8, L_CONTEST: 10, P_BASE: 0.05, P_LEG: 0.25, P_RIVAL: 0.10, P_MAX: 0.6, NOTABLE_MIN_AGE: 25, NOTABLE_SPAN: 30 } as const;
+/** Succession cause codes carried by SUCCESSION events. */
+export const CAUSE = { DEATH: 1 } as const;
+/** Annual death probability at a given age (Gompertz-like; MODEL assumption, not demographic data). */
+export const annualDeathProbability = (ageYears: number) => 1 - Math.exp(-RULE.H0 * Math.exp(RULE.H1 * (ageYears - 20)));
 const YEAR = 365;
 /** Non-finite or negative inputs count as zero: a corrupted value can never propagate into the ledger. */
 const fin = (x: number) => (Number.isFinite(x) && x > 0 ? x : 0);
@@ -71,6 +78,7 @@ export interface PolitySystem extends System {
   /** Finance read-out for one slot (panel and tests). */
   finance(state: WorldState, slot: number): FinanceView | null;
   /** Cumulative diagnostics since this system object was created (NOT saved): per slot inflow, paid and written-off debt, for the conservation tests. */
+  stats: { deaths: number; successions: number; contested: number; newHouses: number; regencies: number; heirDeaths: number; births: number; heirlessFallbacks: number; housesFreed: number };
   coupling: Coupling; rawMods(state: WorldState, out: number[]): void;
   audit: { inflow: Float64Array; paid: Float64Array; writtenOff: Float64Array };
 }
@@ -82,7 +90,7 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph, coupling: 
   const dist = new Uint8Array(n), snapOwner = new Uint16Array(n);
   let distValid = false;
   // scratch (fixed size, no allocation in the tick loop)
-  const cnt = new Float64Array(S), devSum = new Float64Array(S), base = new Float64Array(S), adminEffA = new Float64Array(S), gross = new Float64Array(S), spend = new Float64Array(S);
+  const stabSum = new Float64Array(S), cnt = new Float64Array(S), devSum = new Float64Array(S), base = new Float64Array(S), adminEffA = new Float64Array(S), gross = new Float64Array(S), spend = new Float64Array(S);
   const audit = { inflow: new Float64Array(S), paid: new Float64Array(S), writtenOff: new Float64Array(S) };
   const cost = new Uint8Array(n);
 
@@ -122,8 +130,8 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph, coupling: 
   /** Per-slot aggregates for the current month. Reductions run in ascending province id (determinism rule). */
   function aggregate(state: WorldState): void {
     const e = state.econ, o = state.provinceOwner, p = state.polity;
-    cnt.fill(0); devSum.fill(0); base.fill(0);
-    for (let i = 0; i < n; i++) { const s = o[i]!; if (!s) continue; cnt[s] = cnt[s]! + 1; devSum[s] = devSum[s]! + fin(e.dev[i]!); base[s] = base[s]! + fin(e.output[i]!); }
+    cnt.fill(0); devSum.fill(0); base.fill(0); stabSum.fill(0);
+    for (let i = 0; i < n; i++) { const s = o[i]!; if (!s) continue; stabSum[s] = stabSum[s]! + state.provinceStability[i]!; cnt[s] = cnt[s]! + 1; devSum[s] = devSum[s]! + fin(e.dev[i]!); base[s] = base[s]! + fin(e.output[i]!); }
     for (let s = 1; s <= d.slotCount; s++) {
       if (!cnt[s]) { adminEffA[s] = 0; continue; }
       adminEffA[s] = clamp(PFIN.ADM_BASE + 3 * (p.rulerAdmin[s]! - 5.5) - 6 * Math.log2(cnt[s]!) + 0.1 * (devSum[s]! / cnt[s]!) - 15 * p.regency[s]! - 10 * p.crisis[s]!, 0, 100);
@@ -187,13 +195,14 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph, coupling: 
     const bad = polityStructureError(p, n); if (bad) throw new Error(`polity init produced an invalid state: ${bad}`);
   }
 
+  const fiscalPressure = (p: PolityState, s: number) => Math.max(clamp(Math.max(0, -p.balance[s]!) / Math.max(FIN.DEBT_YEARS * p.revEMA[s]!, PFIN.EPS), 0, 1), p.arrears[s]!);
   /** Step 6 (design §6): recompute stabMod for every province from the FINAL state of this month; read by economy next month (intentional one-month lag). */
   function computeStabMod(state: WorldState): void {
     const p = state.polity, o = state.provinceOwner, c = coupling, mod = p.stabMod;
     for (let i = 0; i < n; i++) {
       const s = o[i]!;
       if (!s || s === POLITY.TRB_SLOT || p.status[s] !== SLOT_ALIVE) { mod[i] = 0; continue; }
-      const cap = FIN.DEBT_YEARS * p.revEMA[s]!, fp = Math.max(clamp(Math.max(0, -p.balance[s]!) / Math.max(cap, PFIN.EPS), 0, 1), p.arrears[s]!);
+      const fp = fiscalPressure(p, s);
       const dTax = (p.taxRate[s]! - c.TAX_REF) / (FIN.TAX_MAX - c.TAX_REF);
       const raw = -c.KT * dTax + c.KL * (p.legitimacy[s]! - c.L_REF) / 100 - c.KC * p.crisis[s]! - c.KF * fp + c.KA * (adminEffA[s]! - c.ADM_REF) / 100 + c.MOD_BIAS;
       mod[i] = clamp(raw, c.MOD_MIN, c.MOD_MAX);
@@ -201,6 +210,85 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph, coupling: 
   }
   /** Unbiased modifiers at the current state (for the one-off MOD_BIAS calibration and the report). */
   function rawMods(state: WorldState, out: number[]): void { const save = coupling.MOD_BIAS; coupling.MOD_BIAS = 0; aggregate(state); computeStabMod(state); coupling.MOD_BIAS = save; const p = state.polity; for (let i = 0; i < n; i++) if (state.provinceOwner[i] && state.provinceOwner[i] !== POLITY.TRB_SLOT) out.push(p.stabMod[i]!); }
+
+  // ---- annual step: ageing, death, succession, births (design §8) ----
+  const stats = { deaths: 0, successions: 0, contested: 0, newHouses: 0, regencies: 0, heirDeaths: 0, births: 0, heirlessFallbacks: 0, housesFreed: 0 };
+  const hazard = annualDeathProbability;
+  function annual(state: WorldState, events: SimEvent[]): void {
+    const p = state.polity, tick = state.tick, year = Math.floor(tick / YEAR), seed = state.seed;
+    aggregate(state);
+    for (let s = 1; s <= d.slotCount; s++) {
+      if (p.status[s] !== SLOT_ALIVE || s === POLITY.TRB_SLOT || !cnt[s]) continue;
+      const key = s | (p.gen[s]! << 8), rule = successionRule(d.kinds[s - 1]!)!;
+      // heirs die (same hazard, adult age 16 is only a succession rule)
+      for (let i = 0; i < p.heirCount; ) {
+        if (p.heirPolity[i] === s && keyed01(seed, RNG_DOMAIN.DEATH, key, year, 1 + p.heirOrder[i]!) < hazard((tick - p.heirBorn[i]!) / YEAR)) {
+          const h = p.heirHouse[i]!; p.houseMembers[h] = p.houseMembers[h]! - 1; removeHeir(p, i); stats.heirDeaths++;
+        } else i++;
+      }
+      // regency ends when the child ruler reaches adulthood
+      if (p.regency[s] && (tick - p.rulerBorn[s]!) / YEAR >= RULE.ADULT) p.regency[s] = 0;
+      // ruler dies?
+      const age = (tick - p.rulerBorn[s]!) / YEAR;
+      if (keyed01(seed, RNG_DOMAIN.DEATH, key, year, 0) < hazard(age)) { stats.deaths++; succeed(state, s, key, year, rule, events); }
+      // births: a living ruler of child-bearing age may have an heir, up to MAX_HEIRS
+      else if (age >= RULE.BIRTH_MIN_AGE && age <= RULE.BIRTH_MAX_AGE) {
+        let have = 0, maxOrder = -1; for (let i = 0; i < p.heirCount; i++) if (p.heirPolity[i] === s) { have++; maxOrder = Math.max(maxOrder, p.heirOrder[i]!); }
+        const cap = rule === "hereditary" ? POLITY.MAX_HEIRS : 2, pb = rule === "hereditary" ? RULE.BIRTH_P_HEREDITARY : RULE.BIRTH_P_ELECTIVE;
+        if (have < cap && keyed01(seed, RNG_DOMAIN.HEIR, key, year, 0) < pb) {
+          const adm = clamp(Math.round(5.5 + 2 * keyedNormal(seed, RNG_DOMAIN.HEIR, key, year, 1)), 1, 10);
+          if (addHeir(p, s, p.rulerHouse[s]!, tick, adm, (maxOrder + 1) & 255)) { p.houseMembers[p.rulerHouse[s]!] = p.houseMembers[p.rulerHouse[s]!]! + 1; stats.births++; }
+        }
+      }
+    }
+    sweepHouses(p);
+  }
+  /** Free extinct houses (no members, no ruler). Claims do not exist until M3.4. Lowest id first, so the order is fixed. */
+  function sweepHouses(p: PolityState): void { for (let h = 1; h < POLITY.MAX_HOUSES; h++) if (p.houseStatus[h] && !p.houseMembers[h] && !p.houseRuling[h]) { p.houseStatus[h] = 0; stats.housesFreed++; } }
+
+  function succeed(state: WorldState, s: number, key: number, year: number, rule: SuccessionRule, events: SimEvent[]): void {
+    const p = state.polity, tick = state.tick, seed = state.seed, L = p.legitimacy[s]!;
+    const oldHouse = p.rulerHouse[s]!; p.houseMembers[oldHouse] = p.houseMembers[oldHouse]! - 1; p.houseRuling[oldHouse] = p.houseRuling[oldHouse]! - 1;
+    // candidates: living adult heirs (eldest first) and, for elective rules, one generated notable
+    let eldest = -1, eldestMinor = -1, adults = 0;
+    for (let i = 0; i < p.heirCount; i++) if (p.heirPolity[i] === s) {
+      if ((tick - p.heirBorn[i]!) / YEAR >= RULE.ADULT) { adults++; if (eldest < 0 || p.heirBorn[i]! < p.heirBorn[eldest]!) eldest = i; }
+      else if (eldestMinor < 0 || p.heirBorn[i]! < p.heirBorn[eldestMinor]!) eldestMinor = i;
+    }
+    let winner = -1, newHouse = false, regency = 0, fallback = false, notableAdmin = 0, notableAge = 0;
+    const notable = () => { notableAge = RULE.NOTABLE_MIN_AGE + Math.floor(keyed01(seed, RNG_DOMAIN.ELECT, key, year, 0) * RULE.NOTABLE_SPAN); notableAdmin = clamp(Math.round(5.5 + 2 * keyedNormal(seed, RNG_DOMAIN.ELECT, key, year, 1)), 1, 10); };
+    if (rule === "hereditary") {
+      if (eldest >= 0) winner = eldest;
+      else if (eldestMinor >= 0) { winner = eldestMinor; regency = 1; stats.regencies++; }
+      else { fallback = true; stats.heirlessFallbacks++; notable(); newHouse = true; }   // claims-based reunification arrives with M3.4; for now the elective fallback
+    } else {
+      notable();
+      // highest administration (+0.05·L is identical for all candidates of one polity, so only ability ranks them), keyed tiebreak
+      let best = -1, bestScore = -Infinity; const score = (adm: number, tb: number) => adm + tb * 1e-3;
+      for (let i = 0; i < p.heirCount; i++) if (p.heirPolity[i] === s && (tick - p.heirBorn[i]!) / YEAR >= RULE.ADULT) { const sc = score(p.heirAdmin[i]!, keyed01(seed, RNG_DOMAIN.ELECT, key, year, 10 + p.heirOrder[i]!)); if (sc > bestScore) { bestScore = sc; best = i; } }
+      const nsc = score(notableAdmin, keyed01(seed, RNG_DOMAIN.ELECT, key, year, 9));
+      if (best < 0 || nsc > bestScore) { newHouse = true; winner = -1; } else winner = best;
+    }
+    const rivals = Math.max(0, adults - (winner >= 0 && regency === 0 ? 1 : 0));
+    const pContest = clamp(RULE.P_BASE + RULE.P_LEG * (1 - L / 100) + RULE.P_RIVAL * rivals, 0, RULE.P_MAX);
+    const contested = keyed01(seed, RNG_DOMAIN.CONTEST, key, year, 0) < pContest;
+    // install the new ruler
+    let adm: number, born: number, house: number;
+    if (winner >= 0) { adm = p.heirAdmin[winner]!; born = p.heirBorn[winner]!; house = p.heirHouse[winner]!; removeHeir(p, winner); }   // an heir is already counted as a member of his house
+    else {
+      adm = notableAdmin; born = tick - notableAge * YEAR; house = addHouse(p, tick, s);   // addHouse counts houseOverflow itself when the table is full
+      if (house) { stats.newHouses++; p.houseMembers[house] = 1; } else { house = oldHouse; newHouse = false; p.houseMembers[house] = p.houseMembers[house]! + 1; }   // overflow: the predecessor's house continues (design §3.3)
+    }
+    p.rulerHouse[s] = house; p.rulerBorn[s] = born; p.rulerAccession[s] = tick; p.rulerAdmin[s] = adm; p.regency[s] = regency;
+    p.houseRuling[house] = p.houseRuling[house]! + 1;
+    let Ln = L - RULE.L_SUCCESSION + 3 * (adm - 5.5);
+    if (contested || fallback) {
+      stats.contested += contested ? 1 : 0; p.crisis[s] = 1; p.crisisMonths[s] = clamp(6 + Math.floor(24 * (1 - adminEffA[s]! / 100)), 1, 30);
+      if (contested) Ln -= RULE.L_CONTEST;
+    }
+    p.legitimacy[s] = clamp(Ln, 0, 100); stats.successions++;
+    events.push({ type: "SUCCESSION", tick, polity: s, cause: CAUSE.DEATH, contested, newHouse });
+  }
 
   function monthly(state: WorldState): void {
     const p = state.polity, dt = prevMonthDays(state.tick) / YEAR;
@@ -228,14 +316,19 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph, coupling: 
         if (phi < 1 - 1e-9 || bal < 0) p.taxRate[s] = clamp(p.taxRate[s]! + FIN.TAX_STEP * dt, FIN.TAX_MIN, FIN.TAX_MAX);
         else if (bal > 1.0 * p.spendEMA[s]!) p.taxRate[s] = clamp(p.taxRate[s]! - 0.5 * FIN.TAX_STEP * dt, FIN.TAX_MIN, FIN.TAX_MAX);
       }
-      // corruption: slow state; legitimacy is static in M3.1
+      // crisis countdown, then legitimacy toward its target (design §8): uses this month's mean stability and fiscal pressure
+      if (p.crisisMonths[s]! > 0) { p.crisisMonths[s] = p.crisisMonths[s]! - 1; if (p.crisisMonths[s] === 0) p.crisis[s] = 0; }
+      const reignYears = Math.max(0, (state.tick - p.rulerAccession[s]!) / YEAR), meanStab = stabSum[s]! / cnt[s]!;
+      const Lt = clamp(50 + 3 * (p.rulerAdmin[s]! - 5.5) + Math.min(10, reignYears / 3) + 0.25 * (meanStab - 60) - 20 * p.crisis[s]! - 15 * fiscalPressure(p, s), 0, 100);
+      p.legitimacy[s] = clamp(p.legitimacy[s]! + clamp(0.10 * (Lt - p.legitimacy[s]!), -2, 2) * (dt * 12), 0, 100);
+      // corruption: slow state
       p.corruption[s] = clamp(p.corruption[s]! + (PFIN.C_UP * (1 - p.legitimacy[s]! / 100) - PFIN.C_DOWN * adminEffA[s]! / 100) * dt, 0, 1);
     }
     computeStabMod(state);
   }
 
   return {
-    name: "polity", data: d, init, audit, coupling, rawMods,
+    name: "polity", data: d, init, audit, stats, coupling, rawMods,
     distance: (province) => dist[province - 1] ?? PFIN.D_MAX,
     finance(state, s) {
       const p = state.polity; if (!p.ready || s < 1 || s > d.slotCount || p.status[s] !== SLOT_ALIVE || s === POLITY.TRB_SLOT) return null;
@@ -243,8 +336,9 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph, coupling: 
       const rev = p.taxRate[s]! * gross[s]!;
       return { provinces: cnt[s]!, base: base[s]!, revenue: rev, spendDemand: spend[s]!, taxRate: p.taxRate[s]!, balance: p.balance[s]!, debt: Math.max(0, -p.balance[s]!), cap: FIN.DEBT_YEARS * p.revEMA[s]!, phi: p.phi[s]!, arrears: p.arrears[s]!, corruption: p.corruption[s]!, adminEff: adminEffA[s]! };
     },
-    run(state) {
+    run(state, events) {
       if (!state.polity.ready || !state.econ.ready || state.tick === 0 || !isMonthStart(state.tick)) return;
+      if (state.tick % YEAR === 0) annual(state, events);   // 1 January, after economy's annual step (economy is registered first)
       monthly(state);
     },
   };
