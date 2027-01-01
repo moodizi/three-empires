@@ -1,6 +1,6 @@
 /** Thin wrapper that wires the portable simulation to loaded map data. No rendering or DOM here. */
 import { dateFromTick } from "../core/calendar";
-import { applyCommand, buildEconData, buildTradeGraph, econDataError, createEconomySystem, createTradeSystem, createPolitySystem, buildPolityData, type PolitySystem, createWorld, growWorld, POLITY, run, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
+import { applyCommand, buildEconData, buildTradeGraph, econDataError, createEconomySystem, createTradeSystem, createPolitySystem, buildPolityData, COUPLING, type Coupling, type PolitySystem, createWorld, growWorld, POLITY, run, step, type Command, type SimEvent, type System, type TradeGraph, type TradeDemand, type TradeSystem, type EconomySystem, type WorldState } from "../sim";
 import { SYSTEMS } from "../sim/systems";
 import { deserialize, serialize } from "../persist/save";
 import type { MapData } from "../mapdata/types";
@@ -12,7 +12,7 @@ export class Game {
   world: WorldState; graph: TradeGraph; systems: System[]; demands: TradeDemand[]; private tradeSys: TradeSystem; private econSys: EconomySystem; polSys: PolitySystem;
   speed = 0; private acc = 0; shifts: { tick: number; text: string }[] = [];
   readonly provinceCount: number;
-  constructor(readonly data: MapData, seed = 610) {
+  constructor(readonly data: MapData, seed = 610, opts: { coupling?: Coupling } = {}) {
     this.provinceCount = data.maxId;
     const g = data.trade.graph;
     this.graph = buildTradeGraph({ nodeProvince: g.nodes.map((n) => n.province), edges: g.edges });
@@ -27,7 +27,7 @@ export class Game {
     const nodeProv = this.graph.nodeProvince;
     this.polSys = createPolitySystem(buildPolityData({ provinceCount: this.provinceCount, countries: data.countries, capitals: data.capitals.capitals,
       neighbors: data.provinces.map((p) => ({ id: p.id, neighbors: Object.keys(p.neighbors).map(Number) })),
-      tradeLinks: Array.from({ length: this.graph.edgeCount }, (_, e) => [nodeProv[this.graph.edgeA[e]!]!, nodeProv[this.graph.edgeB[e]!]!] as [number, number]).filter(([a, b]) => a > 0 && b > 0) }), this.graph);
+      tradeLinks: Array.from({ length: this.graph.edgeCount }, (_, e) => [nodeProv[this.graph.edgeA[e]!]!, nodeProv[this.graph.edgeB[e]!]!] as [number, number]).filter(([a, b]) => a > 0 && b > 0) }), this.graph, opts.coupling ?? { ...COUPLING });
     this.systems = [...SYSTEMS, this.econSys, this.polSys, this.tradeSys];   // fixed order: economy (stability, food), polity (finance; reads output), trade (reads stability)
     this.world = this.newWorld(seed); this.settleNew();
   }

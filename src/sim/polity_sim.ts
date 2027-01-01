@@ -14,6 +14,10 @@ export const PFIN = {
   C_UP: 0.05, C_DOWN: 0.05,          // corruption drift per year
   CORRUPTION0: 0.2, CASH_MONTHS: 3, EPS: 1e-9,
 } as const;
+/** Stability coupling constants (design §6; MODEL assumptions). All zero reproduces M2 exactly (zero-modifier regression, item 3). */
+export interface Coupling { TAX_REF: number; L_REF: number; ADM_REF: number; KT: number; KL: number; KC: number; KF: number; KA: number; MOD_BIAS: number; MOD_MIN: number; MOD_MAX: number }
+export const COUPLING: Coupling = { TAX_REF: 0.10, L_REF: 60, ADM_REF: 60, KT: 10, KL: 20, KC: 8, KF: 10, KA: 10, MOD_BIAS: -1.44, MOD_MIN: -25, MOD_MAX: 10 };   // MOD_BIAS chosen once (M3.2): per-state median of the unbiased modifier at the 610 start was +1.443, so the biased median is ~0
+export const COUPLING_OFF: Coupling = { ...COUPLING, KT: 0, KL: 0, KC: 0, KF: 0, KA: 0, MOD_BIAS: 0 };
 const YEAR = 365;
 /** Non-finite or negative inputs count as zero: a corrupted value can never propagate into the ledger. */
 const fin = (x: number) => (Number.isFinite(x) && x > 0 ? x : 0);
@@ -67,11 +71,12 @@ export interface PolitySystem extends System {
   /** Finance read-out for one slot (panel and tests). */
   finance(state: WorldState, slot: number): FinanceView | null;
   /** Cumulative diagnostics since this system object was created (NOT saved): per slot inflow, paid and written-off debt, for the conservation tests. */
+  coupling: Coupling; rawMods(state: WorldState, out: number[]): void;
   audit: { inflow: Float64Array; paid: Float64Array; writtenOff: Float64Array };
 }
 export interface FinanceView { provinces: number; base: number; revenue: number; spendDemand: number; taxRate: number; balance: number; debt: number; cap: number; phi: number; arrears: number; corruption: number; adminEff: number }
 
-export function createPolitySystem(d: PolityData, graph?: TradeGraph): PolitySystem {
+export function createPolitySystem(d: PolityData, graph?: TradeGraph, coupling: Coupling = COUPLING): PolitySystem {
   void graph;
   const n = d.provinceCount, S = POLITY.MAX_SLOTS;
   const dist = new Uint8Array(n), snapOwner = new Uint16Array(n);
@@ -182,6 +187,21 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph): PolitySys
     const bad = polityStructureError(p, n); if (bad) throw new Error(`polity init produced an invalid state: ${bad}`);
   }
 
+  /** Step 6 (design §6): recompute stabMod for every province from the FINAL state of this month; read by economy next month (intentional one-month lag). */
+  function computeStabMod(state: WorldState): void {
+    const p = state.polity, o = state.provinceOwner, c = coupling, mod = p.stabMod;
+    for (let i = 0; i < n; i++) {
+      const s = o[i]!;
+      if (!s || s === POLITY.TRB_SLOT || p.status[s] !== SLOT_ALIVE) { mod[i] = 0; continue; }
+      const cap = FIN.DEBT_YEARS * p.revEMA[s]!, fp = Math.max(clamp(Math.max(0, -p.balance[s]!) / Math.max(cap, PFIN.EPS), 0, 1), p.arrears[s]!);
+      const dTax = (p.taxRate[s]! - c.TAX_REF) / (FIN.TAX_MAX - c.TAX_REF);
+      const raw = -c.KT * dTax + c.KL * (p.legitimacy[s]! - c.L_REF) / 100 - c.KC * p.crisis[s]! - c.KF * fp + c.KA * (adminEffA[s]! - c.ADM_REF) / 100 + c.MOD_BIAS;
+      mod[i] = clamp(raw, c.MOD_MIN, c.MOD_MAX);
+    }
+  }
+  /** Unbiased modifiers at the current state (for the one-off MOD_BIAS calibration and the report). */
+  function rawMods(state: WorldState, out: number[]): void { const save = coupling.MOD_BIAS; coupling.MOD_BIAS = 0; aggregate(state); computeStabMod(state); coupling.MOD_BIAS = save; const p = state.polity; for (let i = 0; i < n; i++) if (state.provinceOwner[i] && state.provinceOwner[i] !== POLITY.TRB_SLOT) out.push(p.stabMod[i]!); }
+
   function monthly(state: WorldState): void {
     const p = state.polity, dt = prevMonthDays(state.tick) / YEAR;
     if (ownersChanged(state)) recomputeDistances(state);
@@ -211,10 +231,11 @@ export function createPolitySystem(d: PolityData, graph?: TradeGraph): PolitySys
       // corruption: slow state; legitimacy is static in M3.1
       p.corruption[s] = clamp(p.corruption[s]! + (PFIN.C_UP * (1 - p.legitimacy[s]! / 100) - PFIN.C_DOWN * adminEffA[s]! / 100) * dt, 0, 1);
     }
+    computeStabMod(state);
   }
 
   return {
-    name: "polity", data: d, init, audit,
+    name: "polity", data: d, init, audit, coupling, rawMods,
     distance: (province) => dist[province - 1] ?? PFIN.D_MAX,
     finance(state, s) {
       const p = state.polity; if (!p.ready || s < 1 || s > d.slotCount || p.status[s] !== SLOT_ALIVE || s === POLITY.TRB_SLOT) return null;

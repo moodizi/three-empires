@@ -172,9 +172,9 @@ export function growthRate(ratio: number, crowd: number): number {
   return g - ECON.CROWD_MORT * crowd;
 }
 /** The stability the causes pull toward. Causes: food shortage, population crowding, economic conditions. Taxation, legitimacy, war: not modelled (no data/mechanics yet). */
-export function stabilityTarget(ratio: number, crowd: number, outputPerCapita: number): number {
+export function stabilityTarget(ratio: number, crowd: number, outputPerCapita: number, mod = 0): number {
   const econ = clamp(outputPerCapita / ECON.OUT_REF - 1, -0.5, 0.5);
-  return clamp(ECON.STAB_TARGET_BASE - ECON.STAB_FOOD * clamp(1 - ratio, 0, 1) - ECON.STAB_CROWD * crowd + ECON.STAB_ECON * econ, 0, 100);
+  return clamp(ECON.STAB_TARGET_BASE - ECON.STAB_FOOD * clamp(1 - ratio, 0, 1) - ECON.STAB_CROWD * crowd + ECON.STAB_ECON * econ + mod, 0, 100);   // `mod` = polity stability modifier (M3.2); 0 reproduces M2 exactly
 }
 
 /** Fill a new (or migrated) world's economy from data, with derived values and stability at their balance point. No time passes. */
@@ -283,7 +283,7 @@ export function createEconomySystem(d: EconData, graph?: TradeGraph): EconomySys
       const lab = labourFactor(pop, k0), sm = stabMult(state.provinceStability[i]!), dv = devMult(e.dev[i]!);
       const prod = k0 * lab * sm * e.harvest[i]!, mat = d.capMaterials[i]! * dv * lab * sm;
       e.output[i] = prod + ECON.MAT_VALUE * mat + ECON.TRADE_VALUE_PER_FLOW * transit[i]!;
-      const tgt = stabilityTarget(e.foodRatio[i]!, crowding(pop, k0), e.output[i]! / pop);
+      const tgt = stabilityTarget(e.foodRatio[i]!, crowding(pop, k0), e.output[i]! / pop, state.polity.stabMod[i]!);   // the ONLY channel from polity into M2
       e.stabTarget[i] = tgt;
       const s = state.provinceStability[i]!;
       state.provinceStability[i] = clamp(s + clamp((tgt - s) * ECON.STAB_RATE, -ECON.STAB_MAX_STEP, ECON.STAB_MAX_STEP), 0, 100);

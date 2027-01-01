@@ -7,6 +7,7 @@ import { hashState } from "../src/core/hash";
 import { deserialize, serialize } from "../src/persist/save";
 import { loadMapData } from "../src/mapdata/types";
 import { Game } from "../src/app/game";
+import { COUPLING_OFF } from "../src/sim/polity_sim";
 import { synthWorld, synthData } from "./helpers";
 
 const loader = { loadJSON: async (p: string) => JSON.parse(readFileSync("web/" + p, "utf8")), loadBinary: async (p: string) => { const b = readFileSync("web/" + p); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer; } };
@@ -27,7 +28,8 @@ for (const f of FIX) {
     const fresh = new Game(d); const sameAs610 = Array.from(w.econ.pop).filter((p, i) => Math.abs(p / fresh.world.econ.pop[i]! - 1) < 0.001).length;
     if (old.tick >= 365 * 20) assert.ok(sameAs610 < 10, `${sameAs610} of 150 provinces still equal their 610 value after ${old.tick} ticks`); else if (old.tick === 0) assert.equal(sameAs610, 150);
     // projection tracks the full simulation of the same years (economy-only vs full game differ only through trade transit)
-    fresh.advance(old.tick); let a = 0, b = 0; for (let i = 0; i < 150; i++) { a += w.econ.pop[i]!; b += fresh.world.econ.pop[i]!; }
+    const m2only = new Game(d, 610, { coupling: COUPLING_OFF });   // the projection is an M2 (pre-political) model, so it is compared with M2 behaviour, not with the coupled game
+    m2only.advance(old.tick); let a = 0, b = 0; for (let i = 0; i < 150; i++) { a += w.econ.pop[i]!; b += m2only.world.econ.pop[i]!; }
     assert.ok(Math.abs(a / b - 1) < 0.02, `projected total ${a} vs full-sim total ${b}`);
     const g2 = new Game(d); g2.load(raw); assert.equal(hashState(g2.world), hashState(w), "projection is deterministic");
     const note = g.takeNotice(); if (old.tick > 0) assert.match(note, /model projection/); assert.equal(g.takeNotice(), "");

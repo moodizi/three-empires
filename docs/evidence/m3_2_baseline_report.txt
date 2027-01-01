@@ -1,0 +1,6 @@
+y1: mod min -11.1 (SUI) median -0.1 max 5.2; stability min 57 mean 63.6 provinces<35: 0
+y10: mod min -13.8 (SUI) median -0.1 max 6.5; stability min 50 mean 60.8 provinces<35: 0
+y50: mod min -14.4 (SUI) median 0.3 max 6.2; stability min 49 mean 60.8 provinces<35: 0
+y100: mod min -12.5 (SUI) median -0.1 max 6.5; stability min 49 mean 61.8 provinces<35: 0
+y300: mod min -24.4 (SUI) median -0.7 max 7.7; stability min 29 mean 60.1 provinces<35: 1
+y900: mod min -24.4 (SUI) median 0.4 max 7.3; stability min 36 mean 60.8 provinces<35: 0

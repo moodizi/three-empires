@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadMapData } from "../src/mapdata/types";
 import { Game } from "../src/app/game";
+import { COUPLING_OFF } from "../src/sim/polity_sim";
 import { hashState } from "../src/core/hash";
 import { serialize, deserialize } from "../src/persist/save";
 import { POLITY, SLOT_ALIVE, SLOT_TOMB, emptyPolity, issueSlot, activateStatic, tombstone, isCurrent, addHeir, addHouse, addClaim, removeClaim, polityStructureError } from "../src/sim/polity";
@@ -32,7 +33,7 @@ test("v3 -> v4 migration: M2 data, tick and campaign rngState untouched; empty v
 });
 
 test("migrated v3 tick-0 save continues exactly like a fresh game (M2 digest at 100 years is the golden value)", async () => {
-  const d = await data(), g = new Game(d); g.load(fx("v3_tick0.json")); g.advance(100 * YEAR);
+  const d = await data(), g = new Game(d, 610, { coupling: COUPLING_OFF }); g.load(fx("v3_tick0.json")); g.advance(100 * YEAR);
   assert.equal(M2(g.world), "70be375b");
 });
 
@@ -42,7 +43,7 @@ test("migrated mid-campaign save: random stream continues identically from the s
 });
 
 test("polity block does not exist in the hash-pinned M2 fields: a populated polity block changes none of them", async () => {
-  const d = await data(), a = new Game(d), b = new Game(d);
+  const d = await data(), a = new Game(d, 610, { coupling: COUPLING_OFF }), b = new Game(d, 610, { coupling: COUPLING_OFF });
   addHouse(b.world.polity, 0, 1); b.world.polity.legitimacy[1] = 60; b.world.polity.corruption[2] = 0.9;
   a.advance(50 * YEAR); b.advance(50 * YEAR); assert.equal(M2(a.world), M2(b.world));
 });

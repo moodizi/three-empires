@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { loadMapData } from "../src/mapdata/types";
 import { Game } from "../src/app/game";
+import { COUPLING_OFF } from "../src/sim/polity_sim";
 import { hashState } from "../src/core/hash";
 import { createWorld } from "../src/sim/state";
 import { POLITY, FIN, polityStructureError, SLOT_ALIVE } from "../src/sim/polity";
@@ -51,8 +52,8 @@ test("succession rules by kind: table is complete for every kind in the data; he
 });
 
 test("M2 is untouched with the polity system registered: 100 years from a fresh game reaches the golden digest; polity never writes M2 state", async () => {
-  const g = new Game(await data()); g.advance(100 * YEAR); assert.equal(M2(g.world), "70be375b");
-  assert.ok(g.world.polity.stabMod.every((x) => x === 0), "stabMod stays 0 until M3.2");
+  const g = new Game(await data(), 610, { coupling: COUPLING_OFF }); g.advance(100 * YEAR); assert.equal(M2(g.world), "70be375b");
+  assert.ok(g.world.polity.stabMod.every((x) => x === 0), "with the coupling constants at 0, stabMod is exactly 0");
 });
 
 test("finance invariants and conservation over 150 years on the real map (checked every year)", async () => {
